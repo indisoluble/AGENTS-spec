@@ -15,7 +15,7 @@ from engine.runtime.auth import PROFILE_CONFIG
 
 
 # Resolve the staged contract independently of the selector exercised by the CLI tests.
-EXPECTED_CANDIDATE_PATH = Path(__file__).resolve().parents[5] / "04-candidate" / "pre_AGENTS.md"
+EXPECTED_CANDIDATE_PATH = Path(__file__).resolve().parents[5] / "04-candidate" / "deliverables" / "pre_AGENTS.md"
 
 
 class FakeCodexCLI:

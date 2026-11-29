@@ -73,4 +73,4 @@ Instruction files cannot guarantee compliance. The tool's controls govern permis
 
 ## License
 
-Licensed under [MIT No Attribution (MIT-0)](../LICENSE).
+Licensed under [MIT No Attribution (MIT-0)](../../LICENSE).

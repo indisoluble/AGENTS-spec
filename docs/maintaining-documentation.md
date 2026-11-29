@@ -29,7 +29,7 @@ Start where the intended reader would start. Follow the affected path and see wh
 
 Check affected links and anchors as well as the names a reader would copy or search for. Where two accounts cover the same fact, verify that only one needs to maintain its definition.
 
-For a consumer link, first resolve the path and heading from the staged source. To check installation, copy the five files into an empty temporary directory using the installed paths ([`docs/architecture.md` § Staged sources and release-relative references](architecture.md#staged-sources-and-release-relative-references)). Keep their contents intact and follow the same reference from its installed file. For a failure, record the layout, referring file, literal target, and whether the path is missing, leaves the package, or reaches a file without the requested heading.
+For a packaged deliverable, resolve links and headings from both the staged and intended installed locations. For the Candidate package, follow its artifact-specific procedure ([`04-candidate/docs/delivery.md` § Check staged and installed references](../04-candidate/docs/delivery.md#check-staged-and-installed-references)).
 
 Limit conclusions to the evidence from the reader-task check. Use [`docs/traceability.md` § What evidence can establish](traceability.md#what-evidence-can-establish) if the edited document makes claims about behavior or evaluator correctness.
 

@@ -4,6 +4,14 @@ These records explain the rationale and scope of choices that affect multiple st
 
 ## Architecture decisions
 
+### Conventional Candidate stage with a five-file staging boundary
+
+**Accepted.** The requester approved and authorized the incremental Candidate migration. This decision supersedes the root-level placement in the [Candidate staging exception](#stage-deliverables-and-the-candidate-staging-exception). The other provisions of the seven-stage architecture still apply.
+
+Give Candidate the same engineering layout as the other stages. Its README and supporting documentation sit beside `deliverables/`, which stages exactly the five consumer artifacts. The separation gives maintainers a single place to find package knowledge and keeps engineering material out of the consumer package. The former flat layout made the stage and the package share a boundary.
+
+Move the staged files under their existing names and retain their installed destinations. The authorization preserves their bytes except for the adoption guide's relative link to the repository license, which is adjusted for the new staging depth. The installed-package defects retain their open status. The current stage interface and package boundary are defined in [`docs/architecture.md` § Candidate stage and consumer package](architecture.md#candidate-stage-and-consumer-package).
+
 ### Seven-stage pipeline and shared evaluation engine
 
 **Accepted.** The requester approved the seven-stage architecture after independent review and accepted its implementation and documentation. Product acceptance, release and subsequent engineering work each require their own authorization.
@@ -18,7 +26,7 @@ These records explain the rationale and scope of choices that affect multiple st
 | Direction of dependencies | Keep the earlier-stage and shared-foundation rule. Apply it to executable and indirect dependencies as well as documentation. The engine is independent of every numbered stage. Legacy behavioral definitions retain the exceptions identified in [`03.1-conformance/deliverables/coverage.md` § Remaining dependency exceptions](../03.1-conformance/deliverables/coverage.md#remaining-dependency-exceptions). |
 | Product authority and delivery | Retain requester decisions, accepted intent, selected mechanisms and recorded trace gaps, historical rationale, and the self-contained five-file Candidate staging exception. Preserve evaluator obligations, case semantics, human-review requirements and historical evidence. |
 
-The current interfaces and the limits of this project's BDD adaptation are maintained in [`docs/architecture.md` § Stage interfaces](architecture.md#stage-interfaces) and [`docs/pipeline.md` § Applying the three practices](pipeline.md#applying-the-three-practices).
+The [conventional Candidate stage decision](#conventional-candidate-stage-with-a-five-file-staging-boundary) later superseded the staging exception's root placement. The current interfaces and the limits of this project's BDD adaptation are maintained in [`docs/architecture.md` § Stage interfaces](architecture.md#stage-interfaces) and [`docs/pipeline.md` § Applying the three practices](pipeline.md#applying-the-three-practices).
 
 ### Ownership of integrated evaluator requirements
 
@@ -104,9 +112,9 @@ Root and engineering stage READMEs orient readers. A flat structure would save n
 
 ### Stage deliverables and the Candidate staging exception
 
-**Historical decision.** The requester approved the layout and authorized the package rename. The five-file Candidate exception remains in force under the seven-stage architecture.
+**Historical decision.** The requester approved the layout and authorized the package rename. The seven-stage architecture retained the five-file Candidate exception until the [conventional Candidate stage decision](#conventional-candidate-stage-with-a-five-file-staging-boundary) superseded its root placement.
 
-Under the original decision, Behavior, Design, and Evaluations each had a README for orientation, `docs/` for supporting explanations, and `deliverables/` for substantive artifacts. Prescriptions stay with the rationale needed to apply them. Candidate stages exactly five consumer files at its root. Engineering navigation or an extra container there would obscure the delivery boundary. The [five-stage decision](#five-stage-bdd-aligned-engineering-pipeline) extended these roles to Discovery and Formulation. See the documentation layout ([`docs/documentation.md` § Choosing the owner](documentation.md#choosing-the-owner)).
+Under the original decision, Behavior, Design, and Evaluations each had a README for orientation, `docs/` for supporting explanations, and `deliverables/` for substantive artifacts. Prescriptions stay with the rationale needed to apply them. Candidate staged exactly five consumer files at its root. At the time, engineering navigation or an extra container there was considered likely to obscure the delivery boundary. The [five-stage decision](#five-stage-bdd-aligned-engineering-pipeline) extended these roles to Discovery and Formulation. See the documentation layout ([`docs/documentation.md` § Choosing the owner](documentation.md#choosing-the-owner)).
 
 Under this earlier decision the evaluation package was named `deliverables`. At the time, wrapping a package named `evaluations` in a `deliverables/` directory would have added a level with no distinct responsibility. The requester explicitly authorized the import-interface change from `evaluations.*` to `deliverables.*` without compatibility packages, launchers, aliases, or symlinks. Callers then used the renamed package. Stable depth preserved relative contract lookups, subprocess working directories and evidence paths. The [seven-stage successor](#seven-stage-pipeline-and-shared-evaluation-engine) replaced that package and its lookup arrangement while retaining the five-file staging exception. The operations guide documents the invocation ([`05-evaluation/docs/running-and-reviewing.md` § Setup and running evaluations](../05-evaluation/docs/running-and-reviewing.md#setup-and-running-evaluations)) and retained evidence locations ([`05-evaluation/docs/running-and-reviewing.md` § Retained evidence](../05-evaluation/docs/running-and-reviewing.md#retained-evidence)).
 

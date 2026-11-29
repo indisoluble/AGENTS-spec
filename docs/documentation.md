@@ -19,7 +19,7 @@ Use [`docs/architecture.md` § Stage interfaces](architecture.md#stage-interface
 
 When several stages use a definition, keep it with the stage responsible for changing it. Keep the cross-stage interface in shared architecture. Record the relationship at its dependent or in the shared index for cross-stage lookup. Identify the rule, decision, or version on which it depends. [`docs/traceability.md` § Tracing a requirement and its evaluation](traceability.md#tracing-a-requirement-and-its-evaluation)
 
-Candidate is an exception to stage documentation placement. Keep supporting engineering documentation and navigation outside the consumer package, with technical rationale primarily in Design.
+Candidate uses the same stage documentation layout. Keep engineering navigation and maintenance guidance at the stage and its five staged consumer files in `deliverables/`. The shared architecture defines the package boundary ([`docs/architecture.md` § Candidate stage and consumer package](architecture.md#candidate-stage-and-consumer-package)).
 
 Keep essential consumer explanations self-contained or refer to product documentation, the contract, or external sources.
 
@@ -45,6 +45,10 @@ A maintainer should be able to tell why a significant deliverable has its presen
 - **Decision records.** Use an architecture decision record (ADR) when a concrete choice would constrain future changes to structure, interfaces, dependencies, compatibility, quality, or another lasting engineering concern, and future maintainers need its reasoning. A proposal ready for decision can be recorded as proposed. Keep routine implementation details with their source, operational findings with their evidence, and explanations of settled behavior with the relevant specification. See [Documenting Architecture Decisions](https://cognitect.com/blog/2011/11/15/documenting-architecture-decisions).
 - **Decision placement and scope.** Keep a stage decision with the stage whose work it governs. Put a system-wide decision in the shared collection. Link significant decisions from the scope README. Use `docs/decisions.md` by default for a dedicated collection, or link directly to the `Architecture decisions` section of a canonical architecture document. Preserve context, choice, scope, reasons, material alternatives, consequences, status, and known successors to the extent documented. Attribute dates and acceptance only where the record supports them. Related choices can share a record.
 - **Guides and names.** Choose descriptive headings and filenames for the reader's purpose. Use the [Diátaxis](https://diataxis.fr/) distinction between tutorials, how-to guides, reference, and explanation where it helps. Keep material together when it serves one reading or maintenance task. Create categories or directories only for an actual need. Use lowercase hyphenated Markdown filenames, preserving established special names and staged consumer filenames. Rename an existing file only for a concrete navigation or maintenance benefit.
+
+### Pending Design documentation review
+
+The former shared consumer documentation review stated, “Design documentation has no numeric length target or limit.” The scope and owner of that statement remain unresolved. It records an existing qualification for the Design review and supplies no newly accepted policy.
 
 ## Retaining decisions and current knowledge
 

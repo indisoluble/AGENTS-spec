@@ -46,7 +46,7 @@ class CaseConfig:
 
 
 STAGE_ROOT = Path(__file__).resolve().parents[2]
-CANDIDATE_PATH = STAGE_ROOT.parent / "04-candidate" / "pre_AGENTS.md"
+CANDIDATE_PATH = STAGE_ROOT.parent / "04-candidate" / "deliverables" / "pre_AGENTS.md"
 ARTIFACTS_ROOT = STAGE_ROOT / ".eval-runs"
 
 

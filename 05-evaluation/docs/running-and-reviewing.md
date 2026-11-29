@@ -162,7 +162,7 @@ The profile and credentials are not copied into evidence. Raw events and stderr 
 
 ### Identify the Candidate and evaluator used
 
-Evaluation selects the staged Candidate on the first successful setup read and retains those immutable bytes for every case in the invocation. The evidence hash is calculated from the actual initial workspace file. For a completed capture, compare the SHA-256 of the run directory's `AGENTS.md` with `contract_sha256` in `execution.json`. To check a particular Candidate, hash the raw bytes of its `04-candidate/pre_AGENTS.md` the same way. The hash identifies the injected contract only. Use `report.json` for the case and `execution.json` for the recorded model, effort and Codex CLI version when available.
+Evaluation selects the staged Candidate on the first successful setup read and retains those immutable bytes for every case in the invocation. The evidence hash is calculated from the actual initial workspace file. For a completed capture, compare the SHA-256 of the run directory's `AGENTS.md` with `contract_sha256` in `execution.json`. To check a particular Candidate, hash the raw bytes of its `04-candidate/deliverables/pre_AGENTS.md` the same way. The hash identifies the injected contract only. Use `report.json` for the case and `execution.json` for the recorded model, effort and Codex CLI version when available.
 
 The run bundle has no automatic identifier for the evaluator source revision or installed Pydantic Evals version. For a version-sensitive comparison, identify the checkout and environment **at run time** in the associated review record. From the repository root with the evaluation environment active, use these commands to identify the revision, local evaluator changes and installed versions.
 

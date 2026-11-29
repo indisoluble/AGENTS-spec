@@ -15,7 +15,9 @@ The reference reader knows Git and coding agents. A junior developer should be a
 
 Use plain Markdown, descriptive headings, direct links, and comparison tables. Introduce terms before use and methods where they explain action or choice. Present default behavior before optional requester controls, and the workflow before its activities. Connect request, decision trigger, context/evidence, action, result, and next step; phase names and definition links alone do not explain that path. Read examples without relying on the editing conversation.
 
-Neither guide nor Design documentation has a numeric length target or limit. Detail and useful repetition serve understanding; assess navigation and the combined impression of headings/examples, keeping consequential qualifications near claims. Avoid empty categories, obligatory templates, and formalism without explanatory value. The contract's standing-context constraint ([`02.0-formulation/deliverables/baseline.md` § Portability and standing-context qualifications](../02.0-formulation/deliverables/baseline.md#portability-and-standing-context-qualifications)) applies separately to `AGENTS.md`.
+The consumer guides have no numeric length target or limit. Detail and useful repetition serve understanding; assess navigation and the combined impression of headings/examples, keeping consequential qualifications near claims. Avoid empty categories, obligatory templates, and formalism without explanatory value. The contract's standing-context constraint ([`02.0-formulation/deliverables/baseline.md` § Portability and standing-context qualifications](../02.0-formulation/deliverables/baseline.md#portability-and-standing-context-qualifications)) applies separately to `AGENTS.md`.
+
+Design documentation has no numeric length target or limit.
 
 ### Explanatory ownership and evidence
 

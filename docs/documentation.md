@@ -19,7 +19,7 @@ Use [`docs/architecture.md` § Stage interfaces](architecture.md#stage-interface
 
 When several stages use a definition, keep it with the stage responsible for changing it. Keep the cross-stage interface in shared architecture. Record the relationship at its dependent or in the shared index for cross-stage lookup. Identify the rule, decision, or version on which it depends. [`docs/traceability.md` § Tracing a requirement and its evaluation](traceability.md#tracing-a-requirement-and-its-evaluation)
 
-The six stages other than Candidate use the stage layout, with supporting directories where needed. Candidate contains only its five consumer files ([`docs/architecture.md` § Staged sources and release-relative references](architecture.md#staged-sources-and-release-relative-references)) at the directory root. Its technical rationale belongs primarily in Design, and engineering navigation stays outside the package.
+Candidate is an exception to stage documentation placement. Keep supporting engineering documentation and navigation outside the consumer package, with technical rationale primarily in Design.
 
 Keep essential consumer explanations self-contained or refer to product documentation, the contract, or external sources.
 

@@ -12,71 +12,38 @@ The numbered stages show the conceptual order of work. The arrows show what each
 ---
 title: How AGENTS-spec develops AGENTS.md for coding agents
 config:
-  themeVariables:
-    fontSize: 14px
-  themeCSS: |
-    .edgeLabel .label {
-      transform-box: fill-box;
-    }
-    .edgeLabel .label[data-id$="-F-D"],
-    .edgeLabel .label[data-id$="-M-F"],
-    .edgeLabel .label[data-id$="-K-M"],
-    .edgeLabel .label[data-id$="-E-K"] {
-      translate: calc(-50% - 8px) 0;
-    }
-    .edgeLabel .label[data-id$="-A-C"],
-    .edgeLabel .label[data-id$="-M-C"] {
-      font-size: 12.5px;
-    }
-    .edgeLabel .label[data-id$="-A-C"] {
-      translate: calc(-50% - 34px) 0;
-    }
-    .edgeLabel .label[data-id$="-M-C"] {
-      translate: calc(50% + 33px) 0;
-    }
-    .edgeLabel .label[data-id$="-E-X"] {
-      translate: calc(50% + 8px) 0;
-    }
+  layout: elk
+  elk:
+    nodePlacementAlignment: LEFTDOWN
+    mergeEdges: true
   flowchart:
-    curve: stepBefore
-  block:
-    padding: 24
+    curve: rounded
 ---
-block-beta
-  columns 3
-  block:Lead:3
-    columns 3
-    D["<b>01 Discovery</b><br/>Explore needs and questions"] space:2
-    F["<b>02.0 Formulation</b><br/>Record the requirements<br/>the requester accepts"] space:2
-  end
-  block:Automation:3
-    columns 3
-    M["<b>03.0 Design</b><br/>Select and specify<br/>mechanisms"] Heading["Automation"] A["<b>02.1 Acceptance</b><br/>How will we tell if a<br/>requirement is met?"]
-    K["<b>04 Candidate</b><br/>Stage AGENTS.md<br/>and companion files"] C["<b>03.1 Conformance</b><br/>What else must we check<br/>about the selected mechanism?"] space
-    space:3
-    E(["<b>05 Evaluation</b><br/>Run checks,<br/>assess evidence<br/>and draw conclusions"]) space:2
-  end
-  block:EngineLane:3
-    columns 3
-    X(["<b>Shared engine</b><br/>Reusable evaluation<br/>infrastructure"]) space:2
+flowchart TB
+  D["<b>01 Discovery</b><br/>Explore needs and questions"]
+  F["<b>02.0 Formulation</b><br/>Record the requirements<br/>the requester accepts"]
+
+  subgraph Automation
+    M["<b>03.0 Design</b><br/>Select and specify<br/>mechanisms"]
+    C["<b>03.1 Conformance</b><br/>What else must we check<br/>about the selected mechanism?"]
+    A["<b>02.1 Acceptance</b><br/>How will we tell if a<br/>requirement is met?"]
+    K["<b>04 Candidate</b><br/>Stage AGENTS.md<br/>and companion files"]
+    E(["<b>05 Evaluation</b><br/>Run checks,<br/>assess evidence<br/>and draw conclusions"])
   end
 
-  style Lead fill:transparent,stroke:transparent
-  style Heading fill:transparent,stroke:transparent,font-weight:bold
-  style Automation stroke:#8793a3
-  style C rx:12px,ry:12px
-  style EngineLane fill:transparent,stroke:transparent
+  X(["<b>Shared engine</b><br/>Reusable evaluation<br/>infrastructure"])
 
-  F -- "proposals" <--- D
-  F -- "required outcomes" --> A
-  M -- "requirements and constraints" <--- F
-  M -- "mechanism prescriptions" --> C
-  K -- "mechanisms to realize" <--- M
-  A -- "coverage to consider" --> C
-  A -- "requirements checks" --> E
-  E -- "artifact under evaluation" <--- K
-  C -- "mechanism checks" --> E
-  E -- "execution and evidence capture" <--- X
+  D -->|proposals| F
+  F -->|requirements and constraints| M
+  F -->|required outcomes| A
+  M -->|mechanisms to realize| K
+  M -->|mechanism prescriptions| C
+  A -->|coverage to consider| C
+  A -->|requirements checks| E
+  K -->|artifact under evaluation| E
+  C -->|mechanism checks| E
+  E ~~~ X
+  X -->|execution and evidence capture| E
 ```
 
 **Current coverage.** One registered smoke case checks the infrastructure. Nine behavioral cases exercise existing Candidate clauses, and eight require human judgment. There are zero independently derived requirements-Acceptance cases. The nine cases have provisional Conformance ownership pending review of their basis in Design and their complementary coverage.

@@ -1,10 +1,8 @@
 # System-wide engineering decisions and rationale
 
-These records explain the rationale and scope of choices that affect multiple stages. The current architecture in [`docs/architecture.md`](architecture.md) defines their interfaces. The authority rules ([`docs/authority.md`](authority.md)) identify who may decide changes.
+These records explain the rationale and scope of choices that affect multiple stages.
 
 ## Architecture decisions
-
-Design decisions are recorded in [`03.0-design/docs/decisions.md` § Architecture decisions](../03.0-design/docs/decisions.md#architecture-decisions). The engine owns decisions about reusable execution boundaries, and Evaluation owns decisions about integrated execution and assessment. [`engine/docs/framework-design.md` § Architecture decisions](../engine/docs/framework-design.md#architecture-decisions) · [`05-evaluation/docs/framework-design.md` § Architecture decisions](../05-evaluation/docs/framework-design.md#architecture-decisions)
 
 ### Seven-stage pipeline and shared evaluation engine
 
@@ -64,9 +62,9 @@ The earlier decisions retain their recorded authorization and acceptance status.
 
 ### Engineering authority and the runtime contract
 
-Under both the [five-stage decision](#five-stage-bdd-aligned-engineering-pipeline) and its [seven-stage successor](#seven-stage-pipeline-and-shared-evaluation-engine), the authority model ([`docs/authority.md` § Development decisions](authority.md#development-decisions)) assigns Discovery ownership of the established objectives and rationale ([`01-discovery/deliverables/objectives-and-rationale.md`](../01-discovery/deliverables/objectives-and-rationale.md)) and Formulation ownership of the accepted requirements and constraints ([`02.0-formulation/deliverables/baseline.md`](../02.0-formulation/deliverables/baseline.md)). [`03.0-design/deliverables/contract-design.md`](../03.0-design/deliverables/contract-design.md) owns their selected realization. The delivered `AGENTS.md` retains self-contained runtime authority within the consuming tool's instruction hierarchy and permissions.
-
 The requester authorized the transfer of engineering authority from the frozen contract to `contract-design.md` after an independent migration-fidelity review. The requester-supplied review checked byte-for-byte preservation of the contract, preservation of its operating semantics in the specification, and consistency across documents, including evaluation relationships. The requester authorized the transfer on that basis. Its scope excluded product redesign, acceptance of provisional requirements, and selection of design alternatives. Live-agent compliance and token savings require evidence beyond either the review or the authorization.
+
+The [five-stage decision](#five-stage-bdd-aligned-engineering-pipeline) and its [seven-stage successor](#seven-stage-pipeline-and-shared-evaluation-engine) retained the engineering authority model and the self-contained runtime authority of delivered `AGENTS.md`. [`docs/authority.md` § Development decisions](authority.md#development-decisions) · [`docs/authority.md` § Runtime authority](authority.md#runtime-authority)
 
 ### Integrated engineering architecture with focused detailed owners
 

@@ -22,20 +22,20 @@ config:
     .edgeLabel .label[data-id$="-M-F"],
     .edgeLabel .label[data-id$="-K-M"],
     .edgeLabel .label[data-id$="-E-K"] {
-      translate: calc(50% + 8px) 0;
+      translate: calc(-50% - 8px) 0;
     }
     .edgeLabel .label[data-id$="-A-C"],
     .edgeLabel .label[data-id$="-M-C"] {
       font-size: 12.5px;
     }
     .edgeLabel .label[data-id$="-A-C"] {
-      translate: calc(50% + 34px) 0;
+      translate: calc(-50% - 34px) 0;
     }
     .edgeLabel .label[data-id$="-M-C"] {
-      translate: calc(-50% - 33px) 0;
+      translate: calc(50% + 33px) 0;
     }
     .edgeLabel .label[data-id$="-E-X"] {
-      translate: calc(-50% - 8px) 0;
+      translate: calc(50% + 8px) 0;
     }
   flowchart:
     curve: stepBefore
@@ -46,19 +46,19 @@ block-beta
   columns 3
   block:Lead:3
     columns 3
-    space:2 D["<b>01 Discovery</b><br/>Explore needs and questions"]
-    space:2 F["<b>02.0 Formulation</b><br/>Record the requirements<br/>the requester accepts"]
+    D["<b>01 Discovery</b><br/>Explore needs and questions"] space:2
+    F["<b>02.0 Formulation</b><br/>Record the requirements<br/>the requester accepts"] space:2
   end
   block:Automation:3
     columns 3
-    A["<b>02.1 Acceptance</b><br/>How will we tell if a<br/>requirement is met?"] Heading["Automation"] M["<b>03.0 Design</b><br/>Select and specify<br/>mechanisms"]
-    space C["<b>03.1 Conformance</b><br/>What else must we check<br/>about the selected mechanism?"] K["<b>04 Candidate</b><br/>Stage AGENTS.md<br/>and companion files"]
+    M["<b>03.0 Design</b><br/>Select and specify<br/>mechanisms"] Heading["Automation"] A["<b>02.1 Acceptance</b><br/>How will we tell if a<br/>requirement is met?"]
+    K["<b>04 Candidate</b><br/>Stage AGENTS.md<br/>and companion files"] C["<b>03.1 Conformance</b><br/>What else must we check<br/>about the selected mechanism?"] space
     space:3
-    space:2 E(["<b>05 Evaluation</b><br/>Run checks,<br/>assess evidence<br/>and draw conclusions"])
+    E(["<b>05 Evaluation</b><br/>Run checks,<br/>assess evidence<br/>and draw conclusions"]) space:2
   end
   block:EngineLane:3
     columns 3
-    space:2 X(["<b>Shared engine</b><br/>Reusable evaluation<br/>infrastructure"])
+    X(["<b>Shared engine</b><br/>Reusable evaluation<br/>infrastructure"]) space:2
   end
 
   style Lead fill:transparent,stroke:transparent

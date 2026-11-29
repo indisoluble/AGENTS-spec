@@ -39,7 +39,6 @@ config:
     }
   flowchart:
     curve: stepBefore
-    subGraphTitleMargin: { top: 0, bottom: 0 }
   block:
     padding: 24
 ---

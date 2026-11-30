@@ -1,17 +1,30 @@
 # Shared engineering documentation
 
+The project overview introduces `AGENTS.md` and the pipeline that develops it. [`README.md`](../README.md)
+
+This collection explains the engineering concepts and practices shared across the stages. It gives you context for reading about an individual stage and a place to look up cross-stage guidance directly.
+
+## Foundations
+
+Stage dependencies describe what engineering work can rely on. For reading, choose an entry point based on what you want to understand.
+
+| What it explains | Where to read |
+| --- | --- |
+| How the stages, shared engine, and consumer package fit together, including each stage's inputs, outputs, and responsibilities. | [`docs/architecture.md`](architecture.md) · [`docs/architecture.md` § Stage interfaces](architecture.md#stage-interfaces) |
+| How behavior-driven development builds shared expectations from concrete examples and guides iteration with checks. | [`docs/pipeline.md`](pipeline.md) |
+| Who can make development decisions, how records get their authority, and what governs an agent when the contract is in use. | [`docs/authority.md`](authority.md) |
+| How to follow a requirement through design, instructions, and evaluation, and what the available evidence can establish. | [`docs/traceability.md`](traceability.md) |
+
 ## Cross-stage changes
 
-Use [`docs/changing-the-contract.md` § Find the owner and the decision](changing-the-contract.md#find-the-owner-and-the-decision) to start a change or [`docs/changing-the-contract.md` § Route a finding](changing-the-contract.md#route-a-finding) to investigate a result. For installation or instruction loading, see [`docs/changing-the-contract.md` § Route a delivery or loading issue](changing-the-contract.md#route-a-delivery-or-loading-issue).
+- Start a contract change by identifying who maintains the affected knowledge and which decision governs it. [`docs/changing-the-contract.md` § Find the owner and the decision](changing-the-contract.md#find-the-owner-and-the-decision)
+- Investigate an evaluation result and find who can address it. [`docs/changing-the-contract.md` § Route a finding](changing-the-contract.md#route-a-finding)
+- Investigate an installation or instruction-loading issue. [`docs/changing-the-contract.md` § Route a delivery or loading issue](changing-the-contract.md#route-a-delivery-or-loading-issue)
 
 ## Shared references and procedures
 
 | What do you need to know or do? | Where to start |
 | --- | --- |
-| Find a stage's inputs, outputs, and boundary with the other stages. | [`docs/architecture.md` § Stage interfaces](architecture.md#stage-interfaces) |
-| Work through a BDD iteration or resolve a methodology question. | [`docs/pipeline.md`](pipeline.md) |
-| Identify who can accept a proposal and what governs development or runtime. | [`docs/authority.md`](authority.md) |
-| Trace a requirement, identify coverage gaps, or interpret evidence. | [`docs/traceability.md`](traceability.md) |
 | Look up a Candidate clause or the mechanism behind a proposed example. | [`docs/contract-traces.md`](contract-traces.md) |
 | Review the adoption and practical guides. | [`04-candidate/docs/maintaining-candidate.md` § Reviewing consumer documentation](../04-candidate/docs/maintaining-candidate.md#reviewing-consumer-documentation) |
 | Find the owner for a specification, its rationale, or a decision record. | [`docs/documentation.md`](documentation.md) |

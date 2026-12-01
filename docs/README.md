@@ -1,33 +1,20 @@
 # Shared engineering documentation
 
-The project overview introduces `AGENTS.md` and the pipeline that develops it. [`README.md`](../README.md)
+This documentation describes the engineering system used to develop AGENTS-spec. It contains the knowledge necessary to understand, maintain and evolve that system, independently of the work performed within each engineering stage.
 
-This collection explains the engineering concepts and practices shared across the stages. It gives you context for reading about an individual stage and a place to look up cross-stage guidance directly.
+Each stage maintains its own documentation for the engineering work it performs. The shared engine similarly maintains its own documentation for the reusable evaluation infrastructure.
 
-## Foundations
+## Engineering documentation
 
-Stage dependencies describe what engineering work can rely on. For reading, choose an entry point based on what you want to understand.
-
-| What it explains | Where to read |
+| Document | Purpose |
 | --- | --- |
-| How the stages, shared engine, and consumer package fit together, including each stage's inputs, outputs, and responsibilities. | [`docs/architecture.md`](architecture.md) · [`docs/architecture.md` § Stage interfaces](architecture.md#stage-interfaces) |
-| How behavior-driven development builds shared expectations from concrete examples and guides iteration with checks. | [`docs/pipeline.md`](pipeline.md) |
-| Who can make development decisions, how records get their authority, and what governs an agent when the contract is in use. | [`docs/authority.md`](authority.md) |
-| How to follow a requirement through design, instructions, and evaluation, and what the available evidence can establish. | [`docs/traceability.md`](traceability.md) |
-
-## Cross-stage changes
-
-- Start a contract change by identifying who maintains the affected knowledge and which decision governs it. [`docs/changing-the-contract.md` § Find the owner and the decision](changing-the-contract.md#find-the-owner-and-the-decision)
-- Investigate an evaluation result and find who can address it. [`docs/changing-the-contract.md` § Route a finding](changing-the-contract.md#route-a-finding)
-- Investigate an installation or instruction-loading issue. [`docs/changing-the-contract.md` § Route a delivery or loading issue](changing-the-contract.md#route-a-delivery-or-loading-issue)
-
-## Shared references and procedures
-
-| What do you need to know or do? | Where to start |
-| --- | --- |
-| Look up a Candidate clause or the mechanism behind a proposed example. | [`docs/contract-traces.md`](contract-traces.md) |
-| Review the adoption and practical guides. | [`04-candidate/docs/maintaining-candidate.md` § Reviewing consumer documentation](../04-candidate/docs/maintaining-candidate.md#reviewing-consumer-documentation) |
-| Find the owner for a specification, its rationale, or a decision record. | [`docs/documentation.md`](documentation.md) |
-| Decide what to write, which concerns matter, and whether it needs a separate file. | [`docs/writing-documentation.md`](writing-documentation.md) |
-| Find documentation affected by a change or verify that a reader can use it. | [`docs/maintaining-documentation.md`](maintaining-documentation.md) |
-| Find the rationale, status, or successor of an architectural decision. | [`docs/decisions.md` § Architecture decisions](decisions.md#architecture-decisions) · [`03.0-design/docs/decisions.md` § Architecture decisions](../03.0-design/docs/decisions.md#architecture-decisions) · [`engine/docs/framework-design.md` § Architecture decisions](../engine/docs/framework-design.md#architecture-decisions) · [`05-evaluation/docs/framework-design.md` § Architecture decisions](../05-evaluation/docs/framework-design.md#architecture-decisions) |
+| [`docs/architecture.md`](architecture.md) | Structure of the engineering system, stage responsibilities, interfaces and dependencies. |
+| [`docs/pipeline.md`](pipeline.md) | Engineering methodology and its application throughout the pipeline. |
+| [`docs/authority.md`](authority.md) | Decision authority and the scope within which engineering records and product instructions govern activities. |
+| [`docs/traceability.md`](traceability.md) | Relationships between engineering records, the contract and evaluation evidence. |
+| [`docs/changing-the-contract.md`](changing-the-contract.md) | Procedures for changing the contract and addressing engineering findings. |
+| [`docs/contract-traces.md`](contract-traces.md) | Traceability index for the contract and its underlying engineering decisions. |
+| [`docs/documentation.md`](documentation.md) | Organization, ownership and conventions of engineering documentation. |
+| [`docs/writing-documentation.md`](writing-documentation.md) | Principles and procedures for creating engineering documentation. |
+| [`docs/maintaining-documentation.md`](maintaining-documentation.md) | Procedures for maintaining and verifying engineering documentation. |
+| [`docs/decisions.md`](decisions.md) | System-wide architectural decisions and their rationale. |

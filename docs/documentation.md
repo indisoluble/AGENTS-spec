@@ -17,7 +17,7 @@ Give each fact, rule, interface, procedure, explanation, or decision one owner a
 
 Use [`docs/architecture.md` § Stage interfaces](architecture.md#stage-interfaces) to identify the stage that produces the deliverable. For example, place a case definition or executable check with its definition owner and the explanation of how to revise it in that owner's supporting documentation. The reusable infrastructure smoke definition belongs to the engine ([`engine/cases/smoke.md`](../engine/cases/smoke.md)).
 
-When several stages use a definition, keep it with the stage responsible for changing it. Keep the cross-stage interface in shared architecture. Record the relationship at its dependent or in the shared index for cross-stage lookup. Identify the rule, decision, or version on which it depends. [`docs/traceability.md` § Tracing a requirement and its evaluation](traceability.md#tracing-a-requirement-and-its-evaluation)
+When several stages use a definition, keep it with the stage responsible for changing it. Keep the cross-stage interface in shared architecture. Record the relationship at its dependent or in the shared index for cross-stage lookup. Use exact identifiers and references for the related rules or decisions, preserving applicable versions and qualifications. When two passages use the same term, check whether their content supports the relationship.
 
 Candidate uses the same stage documentation layout. Keep engineering navigation and maintenance guidance at the stage and its five staged consumer files in `deliverables/`. The shared architecture defines the package boundary ([`docs/architecture.md` § Candidate stage and consumer package](architecture.md#candidate-stage-and-consumer-package)).
 

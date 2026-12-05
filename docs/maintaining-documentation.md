@@ -6,7 +6,7 @@ Locate the canonical owner ([`docs/documentation.md` § Choosing the owner](docu
 
 ## Inspect the dependents that use the changed knowledge
 
-Start with the changed identifier, heading, clause, or path. Look at the known direct dependents in scope, including a summary, example, instruction, or procedure that repeats an assumption without linking to it. Use the kind of relationship ([`docs/traceability.md` § Reading a reference](traceability.md#reading-a-reference)) to decide what to compare.
+Start with the changed identifier, heading, clause, or path. Look at the known direct dependents in scope, including a summary, example, instruction, or procedure that repeats an assumption without linking to it. Use the table below to check each purpose the reference serves.
 
 | Why the dependent refers to the owner | What to check |
 | --- | --- |
@@ -31,7 +31,7 @@ Check affected links and anchors as well as the names a reader would copy or sea
 
 For a packaged deliverable, resolve links and headings from both the staged and intended installed locations. For the Candidate package, follow its artifact-specific procedure ([`04-candidate/docs/delivery.md` § Check staged and installed references](../04-candidate/docs/delivery.md#check-staged-and-installed-references)).
 
-Limit conclusions to the evidence from the reader-task check. Use [`docs/traceability.md` § What evidence can establish](traceability.md#what-evidence-can-establish) if the edited document makes claims about behavior or evaluator correctness.
+Limit conclusions to the evidence from the reader-task check. For claims based on the integrated suite, [`05-evaluation/docs/evaluation-model.md` § From a clause to a coverage claim](../05-evaluation/docs/evaluation-model.md#from-a-clause-to-a-coverage-claim) explains the limits of its behavioral evidence and [`05-evaluation/docs/evaluator-verification.md`](../05-evaluation/docs/evaluator-verification.md) identifies the checks of the evaluator itself.
 
 ## Check stage references
 

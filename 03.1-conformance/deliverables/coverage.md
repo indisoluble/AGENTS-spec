@@ -14,7 +14,7 @@ Conformance provisionally owns these nine behavioral definitions. Their expectat
 | [requester-guidance](cases/requester-guidance.md) | Automated checks and required human judgment |
 | [scope-discipline](cases/scope-discipline.md) | Automated |
 
-Each case specification explains the assertions, evidence and interpretation limits and links to the module with the exact prompt, fixture, graders and any human rubric.
+Each case specification explains the assertions, evidence and interpretation limits and links to the module with the exact prompt, fixture, graders and any human rubric. For each provisional case, retain the originating contract clause and version with its technical assertions and applicable rubric. Identify the separate basis for fixture-specific application rules and make any unresolved or unavailable provenance explicit.
 
 ## Criteria awaiting a decision
 

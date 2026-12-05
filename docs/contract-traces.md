@@ -22,7 +22,7 @@ EX-AC-005 draws its advance-disclosure and consolidation timing from BR3, BR7 an
 
 ## Contract clause index
 
-Read across a row from the Candidate clause to its mechanism and supported intent. To trace a requirement forward, find its ID in the right-hand column. Read each correspondence with its source conditions, authority and progression guards. Use [`docs/traceability.md` § Tracing a requirement and its evaluation](traceability.md#tracing-a-requirement-and-its-evaluation) to distinguish correspondence from acceptance, complete realization and behavioral coverage, and to identify the independent source of an expected outcome.
+Read across a row from the Candidate clause to its mechanism and supported intent. To trace a requirement forward, find its ID in the right-hand column. Read each correspondence with its source conditions, authority and progression guards. Use [`docs/traceability.md` § Product traceability](traceability.md#product-traceability) to distinguish correspondence from product acceptance, complete realization and behavioral coverage, [`02.1-acceptance/README.md`](../02.1-acceptance/README.md) for expectations derived independently from accepted requirements, and [`03.1-conformance/README.md`](../03.1-conformance/README.md) for complementary expectations grounded in authorized Design prescriptions.
 
 | Contract clauses | Engineering specification locations | Accepted intent supported |
 | --- | --- | --- |

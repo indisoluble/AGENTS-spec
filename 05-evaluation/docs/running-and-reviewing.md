@@ -164,7 +164,7 @@ The profile and credentials are not copied into evidence. Raw events and stderr 
 
 Evaluation selects the staged Candidate on the first successful setup read and retains those immutable bytes for every case in the invocation. The evidence hash is calculated from the actual initial workspace file. For a completed capture, compare the SHA-256 of the run directory's `AGENTS.md` with `contract_sha256` in `execution.json`. To check a particular Candidate, hash the raw bytes of its `04-candidate/deliverables/pre_AGENTS.md` the same way. The hash identifies the injected contract only. Use `report.json` for the case and `execution.json` for the recorded model, effort and Codex CLI version when available.
 
-The run bundle has no automatic identifier for the evaluator source revision or installed Pydantic Evals version. For a version-sensitive comparison, identify the checkout and environment **at run time** in the associated review record. From the repository root with the evaluation environment active, use these commands to identify the revision, local evaluator changes and installed versions.
+For a requirements-led conclusion, identify the applicable versions of the accepted requirement, the evaluation expectation and the evaluator in the record or review reference associated with that run. The run bundle has no automatic identifier for the evaluator source revision or installed Pydantic Evals version. For a version-sensitive comparison, identify the checkout and environment **at run time** in the associated review record. From the repository root with the evaluation environment active, use these commands to identify the revision, local evaluator changes and installed versions.
 
 ```sh
 git rev-parse HEAD
@@ -173,7 +173,7 @@ python --version
 python -m pip show pydantic-evals
 ```
 
-If the evaluator has local edits, retain the relevant changes with that reference so the case and grading code can be identified. Preserve an older run in place and associate any contemporaneous review reference with its evidence. A matching contract hash or case name alone cannot recover the evaluator revision. Qualify comparisons when its version is unknown. An evidence gap remains open until the corresponding verification is recorded or its limitation is explicitly accepted. Run and expectation traceability ([`docs/traceability.md` § Tracing a requirement and its evaluation](../../docs/traceability.md#tracing-a-requirement-and-its-evaluation))
+If the evaluator has local edits, retain the relevant changes with that reference so the case and grading code can be identified. Preserve an older run in place and associate any contemporaneous review reference with its evidence. A matching contract hash or case name alone cannot recover the evaluator revision. Qualify comparisons when its version is unknown. An evidence gap remains open until the corresponding verification is recorded or its limitation is explicitly accepted.
 
 ### Investigate a failure or incomplete result
 

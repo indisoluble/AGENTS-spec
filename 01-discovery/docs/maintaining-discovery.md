@@ -27,4 +27,4 @@ An ID records the example’s originating namespace and stays with the example t
 
 ## Record a requester decision
 
-Record who decided, when, the reviewed proposal or version, the scope, conditions, exceptions, affected examples and any remaining uncertainty. Keep the original ID traceable. Move a settled distinction out of the unresolved list even if requirements review is pending. Identify any example the requester expressly accepted as defining. Agreement on an outcome alone leaves its examples proposed.
+Record who decided, when, the reviewed proposal or version, the scope, conditions, exceptions, affected examples and any remaining uncertainty. Keep the original ID traceable. When a proposal is replaced, link its successor and preserve the earlier proposal’s status. Move a settled distinction out of the unresolved list even if requirements review is pending. Identify any example the requester expressly accepted as defining. Agreement on an outcome alone leaves its examples proposed.

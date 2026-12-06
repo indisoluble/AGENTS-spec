@@ -18,25 +18,24 @@ Binding design prescriptions retain their modality, actor, trigger, timing, scop
 
 Acceptance covers the recorded outcomes and qualifications. Intent inferred from rationale, examples, or contract clauses remains provisional pending independent evidence of acceptance. Agreement in principle and selection for planning are limited to their recorded scope. A proposed example remains proposed until an explicit decision accepts it as defining, even when it illustrates an accepted requirement.
 
-For the behavioral baseline, editors used design accounts and contract wording to recover qualifications and exceptions. The owner’s account establishes the scope of acceptance. [`02.0-formulation/docs/acceptance-record.md` § Behavioral acceptance and editorial provenance](../02.0-formulation/docs/acceptance-record.md#behavioral-acceptance-and-editorial-provenance)
+The behavioral baseline's historical editorial provenance is recorded in [`02.0-formulation/docs/acceptance-record.md` § Behavioral acceptance and editorial provenance](../02.0-formulation/docs/acceptance-record.md#behavioral-acceptance-and-editorial-provenance).
 
 ## Runtime authority
 
-Engineering records govern development of AGENTS-spec. Delivered `AGENTS.md` is the complete normative operating contract for consumers within the tool’s actual instruction hierarchy and permissions. Engineering requirements and rationale add no consumer operating duties. A mismatch between the engineering records and the delivered contract requires human review and authorized correction.
+The consumer package boundary is defined in [`docs/architecture.md` § Candidate stage and consumer package](architecture.md#candidate-stage-and-consumer-package). Use of the delivered contract remains subject to the tool's actual instruction hierarchy and permissions. A mismatch between the engineering records and the delivered contract requires human review and authorized correction.
 
 ## Repository development and instruction loading
 
-Established engineering direction adopts the following practices for AGENTS-spec development. The linked Design sections specify what each practice prescribes.
+The independence of engineering and product and the applicability of instructions are defined in [`docs/architecture.md` § Independence between engineering and product](architecture.md#independence-between-engineering-and-product).
 
-- Bounded work with sufficient depth. [`03.0-design/deliverables/mechanisms/work-cycle.md` § Small commitments with sufficient depth](../03.0-design/deliverables/mechanisms/work-cycle.md#small-commitments-with-sufficient-depth)
-- Adequate validation. [`03.0-design/deliverables/mechanisms/engineering-and-validation.md` § Validation and test evidence](../03.0-design/deliverables/mechanisms/engineering-and-validation.md#validation-and-test-evidence)
-- Behavior preservation. [`03.0-design/deliverables/mechanisms/engineering-and-validation.md` § Component boundaries, refactoring, and validation](../03.0-design/deliverables/mechanisms/engineering-and-validation.md#component-boundaries-refactoring-and-validation)
+Bounded engineering work and adequate validation are maintained in [`docs/pipeline.md` § Bounded engineering work](pipeline.md#bounded-engineering-work) and [`docs/pipeline.md` § Adequate validation](pipeline.md#adequate-validation). Behavior preservation when changing knowledge or deliverables is addressed in [`docs/changing-the-contract.md` § Assess and address the consequences of a change](changing-the-contract.md#assess-and-address-the-consequences-of-a-change).
+
+Canonical knowledge ownership and conventions for documentation and decision records are maintained in [`docs/documentation.md` § Choosing the owner](documentation.md#choosing-the-owner) and [`docs/documentation.md` § Architecture, decisions, and guides](documentation.md#architecture-decisions-and-guides).
+
+The following Design descriptions were previously cited for those practices and are retained for subsequent review. They do not prescribe how those practices apply to engineering work:
+
 - Canonical knowledge ownership. [`03.0-design/deliverables/mechanisms/knowledge-and-documentation.md` § DRY: keeping knowledge consistent as work progresses](../03.0-design/deliverables/mechanisms/knowledge-and-documentation.md#dry-keeping-knowledge-consistent-as-work-progresses)
 - Appropriate documentation. [`03.0-design/deliverables/mechanisms/knowledge-and-documentation.md` § Documentation choices](../03.0-design/deliverables/mechanisms/knowledge-and-documentation.md#documentation-choices)
 - Decision records. [`03.0-design/deliverables/mechanisms/knowledge-and-documentation.md` § ADRs: preserving the reasons for lasting choices](../03.0-design/deliverables/mechanisms/knowledge-and-documentation.md#adrs-preserving-the-reasons-for-lasting-choices)
 
-Local adoption is limited to these practices and is subject to developer direction, higher-priority instructions, and actual permissions. Consumer-specific loading and protected-file rules have no automatic application here.
-
-Development instructions take effect through an actual supported instruction or task mechanism. Reading the staged consumer contract for reference or supplying it to an evaluation session does not activate it for repository development. Documentation alone neither activates nor deactivates instructions.
-
-Authorized redesign can reconsider selected mechanisms. Loaded instructions still apply. A necessary engineering-process change must be explicitly authorized and technically effective.
+Authorized redesign can reconsider selected mechanisms. A necessary engineering-process change must be explicitly authorized and technically effective.

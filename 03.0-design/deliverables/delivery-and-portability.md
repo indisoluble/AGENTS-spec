@@ -4,7 +4,7 @@ Contract architecture ([`03.0-design/deliverables/contract-design.md`](contract-
 
 ## Context and Scope
 
-These loading and instruction rules describe installed files in an adopting project. Development authority ([`docs/authority.md` § Repository development and instruction loading](../../docs/authority.md#repository-development-and-instruction-loading)) determines their applicability to this repository.
+These loading and instruction rules describe installed files in an adopting project.
 
 The provider discovery guidance was checked on September 25, 2026, and the Claude import syntax on October 3, 2026. Actual support depends on the provider and adopting environment.
 

@@ -20,7 +20,7 @@ The agent is the subject of operating rules unless another actor is explicit. Up
 
 ## Context and Scope
 
-The contract governs agent conduct in adopting projects. [`03.0-design/deliverables/delivery-and-portability.md` § Context and Scope](delivery-and-portability.md#context-and-scope) explains provider integration; shared authority ([`docs/authority.md` § Repository development and instruction loading](../../docs/authority.md#repository-development-and-instruction-loading)) defines applicability to AGENTS-spec development.
+The contract governs agent conduct in adopting projects. Delivery and portability ([`03.0-design/deliverables/delivery-and-portability.md` § Context and Scope](delivery-and-portability.md#context-and-scope)) explains provider integration.
 
 ## Solution Strategy
 

@@ -12,7 +12,7 @@ Each stage maintains its own documentation for the engineering work it performs.
 | [`docs/pipeline.md`](pipeline.md) | Engineering methodology and its application throughout the pipeline. |
 | [`docs/authority.md`](authority.md) | Decision authority and the scope within which engineering records and product instructions govern activities. |
 | [`docs/traceability.md`](traceability.md) | Relationships between contract instructions and the objectives, requirements, constraints and design choices that justify them. |
-| [`docs/changing-the-contract.md`](changing-the-contract.md) | Procedures for changing the contract and addressing engineering findings. |
+| [`docs/changing-the-contract.md`](changing-the-contract.md) | Identifying affected knowledge, addressing the consequences of changes and investigating engineering findings. |
 | [`docs/contract-traces.md`](contract-traces.md) | Traceability index for the contract and its underlying engineering decisions. |
 | [`docs/documentation.md`](documentation.md) | Organization, ownership and conventions of engineering documentation. |
 | [`docs/writing-documentation.md`](writing-documentation.md) | Principles and procedures for creating engineering documentation. |

@@ -44,11 +44,23 @@ The dependency direction does not prevent feedback from later stages. For exampl
 
 Some existing behavioral evaluation definitions provisionally owned by Conformance still depend on Candidate or Evaluation. These dependencies remain documented exceptions to the architectural constraint. [`03.1-conformance/deliverables/coverage.md` § Remaining dependency exceptions](../03.1-conformance/deliverables/coverage.md#remaining-dependency-exceptions)
 
+## Independence between engineering and product
+
+The engineering practices used to develop AGENTS-spec and the practices prescribed by its operating contract are defined and maintained independently.
+
+Both may adopt the same engineering practices without establishing a dependency between their respective specifications. Changing a practice in one does not imply changing it in the other.
+
+The operating contract under development is an engineering artifact. Reading, modifying or supplying it for evaluation does not, by itself, establish it as instructions governing the engineering work.
+
+Engineering work remains subject to the instructions and permissions actually applicable to it.
+
 ## Candidate stage and consumer package
 
 The Candidate engineering stage is [`04-candidate/`](../04-candidate/). Its [`04-candidate/deliverables/`](../04-candidate/deliverables/) directory contains only the five staged consumer files. The stage README and supporting engineering documentation remain outside that directory. See the accepted layout decision ([`docs/decisions.md` § Conventional Candidate stage with a five-file staging boundary](decisions.md#conventional-candidate-stage-with-a-five-file-staging-boundary)).
 
-The delivered `AGENTS.md` contains the complete operating instructions. Tool bridges load the contract or direct tools to it, while consumer guides explain its adoption and use.
+The delivered `AGENTS.md` contains the complete operating contract for consumers. The documentation governing the development of AGENTS-spec establishes no additional operating obligations for agents adopting the delivered contract.
+
+Tool bridges load the contract or direct tools to it, while consumer guides explain its adoption and use.
 
 Candidate maintains the mapping between the staged files and their installed locations in the adopting repository ([`04-candidate/docs/delivery.md` § Staged and installed files](../04-candidate/docs/delivery.md#staged-and-installed-files)).
 

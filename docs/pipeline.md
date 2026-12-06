@@ -53,13 +53,33 @@ Implement executable checks as soon as technically feasible and exercise them du
 
 Evaluation (05) provides feedback for subsequent iterations. Its findings may reveal shortcomings in the contract, an unsuitable mechanism, an ambiguous requirement or a problem with the evaluation itself.
 
-Route findings according to [`docs/changing-the-contract.md` § Route a finding](changing-the-contract.md#route-a-finding). Evaluation findings may justify reconsidering earlier decisions but do not authorize changing them.
+Route findings according to [`docs/changing-the-contract.md` § Investigate and address findings](changing-the-contract.md#investigate-and-address-findings). Engineering findings may justify reconsidering established decisions. Examples, evaluation definitions and evaluation results do not independently establish or modify accepted requirements or selected mechanisms. Changes to established decisions require explicit direction or existing authorization covering the change.
 
 Not all aspects of coding-agent behavior can be reliably assessed through executable checks. Where human assessment is necessary, define the qualitative criteria before implementation and use qualified human judgment to assess the evidence.
 
 For example, an executable check can establish that an agent produced a response, regardless of whether it asked for a missing timezone or guessed it. Human assessment is required to determine whether the agent sought clarification and deferred the dependent implementation. See [`03.1-conformance/deliverables/cases/requester-guidance.md` § Human review and interpretation](../03.1-conformance/deliverables/cases/requester-guidance.md#human-review-and-interpretation).
 
 Report what executable checks cannot establish. If the available evidence remains insufficient after review, record what remains unverified. Address the resulting verification gaps through the same finding-routing procedure.
+
+## Bounded engineering work
+
+Organize engineering work into focused, manageable increments. Adjust the depth of investigation, reasoning, implementation and validation to the complexity and consequences of the work.
+
+Keep each increment focused on its intended objective, including the changes and verification necessary to achieve it correctly and consistently. Identify consequential problems outside its scope for subsequent consideration.
+
+Prefer coherent, independently reviewable increments. Record temporary inconsistencies and unfinished work that remain to be addressed. When developing executable components, maintain a working and testable state between increments wherever feasible.
+
+Correctness, completeness and consistency take precedence over minimizing the amount of work or resources consumed.
+
+## Adequate validation
+
+Validate engineering changes according to their nature, scope and consequences. Establish that the intended outcome has been achieved and that unaffected behavior and guarantees have been preserved.
+
+Establish executable checks wherever reasonably and technically feasible. Exercise applicable checks frequently during development to obtain early feedback and detect regressions. Complement executable checks with other verification methods where necessary.
+
+Assess the sufficiency of the evidence obtained. Identify failed, unavailable or omitted necessary checks and distinguish pre-existing failures from those introduced by the change. Properties for which sufficient evidence is unavailable remain unverified.
+
+Validation failures and implementation difficulties do not justify weakening requirements or evaluation criteria merely to obtain passing results.
 
 ## Resolving methodological questions
 

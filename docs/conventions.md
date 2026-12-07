@@ -1,6 +1,11 @@
 # Shared engineering conventions
 
-This is the common discovery point for generally applicable engineering conventions and their known alternatives. Mandatory conventions apply directly wherever relevant; stages do not need to adopt or restate them. Recommended conventions are preferred where suitable. Stages may adopt them by reference or choose more appropriate alternatives, and establish specialized conventions within their responsibilities. The shared methodology governs the selection and evolution of conventions. [`docs/methodology.md` § Engineering conventions](methodology.md#engineering-conventions)
+This document is the common place to find generally applicable engineering conventions and their known alternatives. Shared conventions are either mandatory or recommended:
+
+- **Mandatory conventions** apply directly wherever relevant; stages do not need to adopt or restate them.
+- **Recommended conventions** are preferred where suitable. Stages may adopt them by reference or choose more appropriate alternatives.
+
+Stages may also establish specialized conventions within their responsibilities. The shared methodology governs the selection and evolution of conventions. [`docs/methodology.md` § Engineering conventions](methodology.md#engineering-conventions)
 
 The documentation practices below primarily address supporting engineering documentation. They may also be useful for documentation-based deliverables. Each stage determines the specialized conventions its deliverables need, subject to mandatory shared conventions, engineering principles and architectural constraints. Consumer documentation remains independent of the engineering repository. [`docs/architecture.md` § Candidate stage and consumer package](architecture.md#candidate-stage-and-consumer-package)
 
@@ -36,6 +41,12 @@ Actual Markdown destinations are relative to the referring document. In engineer
 
 For a section in another document, follow the inline-code path with ` § ` and the section's actual heading text, including its capitalization, in one clickable label. Keep distinct purposes, qualifications and identifiers that the label does not convey in the surrounding prose.
 
+For example, a link from `docs/architecture.md` to a section of the methodology is written as:
+
+```markdown
+[`docs/methodology.md` § Test-first iteration](methodology.md#test-first-iteration)
+```
+
 Keep the existing treatment of same-document and external references. Consumer documentation displays paths relative to the intended adopting repository and installed locations, and its references remain usable without the engineering tree.
 
 ### Historical references
@@ -50,7 +61,9 @@ This restriction does not apply to temporary working records, implementation rep
 
 The obligation to record significant decisions belongs to the methodology. These conventions govern their representation, organization and discovery. [`docs/methodology.md` § Recording and respecting decisions](methodology.md#recording-and-respecting-decisions)
 
-Significant decisions must be discoverable and preserve their scope, rationale, material alternatives, consequences and status. Record source and qualifications where material; identify unknown history rather than inventing it. Preserve events and dates where they establish decision provenance, compatibility or evidence validity. System-wide decisions belong in shared documentation. Local decisions belong with their responsible scope, including the shared engine.
+Significant decisions must be discoverable and preserve their scope, rationale, material alternatives, consequences and status. Record source and qualifications where material; identify unknown history rather than inventing it. Preserve events and dates where they establish decision provenance, compatibility or evidence validity.
+
+System-wide decisions belong in shared documentation; their current collection is [`docs/decisions.md`](decisions.md). Local decisions belong with their responsible scope, including the shared engine. Each scope may organize its own records as appropriate; no shared filename is prescribed.
 
 Use the following conventional statuses:
 
@@ -64,8 +77,6 @@ Decision status and implementation status are independent: an accepted decision 
 Retain consequential rejected and superseded decisions, their rationale, material alternatives and successor relationships. Identify which provisions were superseded and which remain applicable. Correct editorial inaccuracies without rewriting historical decisions as though subsequent thinking existed originally. Current specifications must be understandable without reconstructing those decisions. Obsolete development narratives may be retired once their lasting knowledge is preserved at its current owner.
 
 Make relevant records discoverable without processing an entire historical collection, and consult the records relevant to the work. Collections may be reorganized as they grow; no particular archive or index is required. The aim is to minimize the knowledge processed for a task, not the knowledge retained by the project.
-
-The current collection of system-wide records is [`docs/decisions.md`](decisions.md). Each scope may organize its own records as appropriate; no shared filename is prescribed.
 
 ## Recommended conventions
 

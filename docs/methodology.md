@@ -2,7 +2,7 @@
 
 Behavior-driven development (BDD) uses concrete examples to establish a shared understanding of the desired behavior. Agreed examples are documented and automated as tests to guide implementation through short feedback cycles.
 
-AGENTS-spec adapts [Cucumber's three iterative practices](https://cucumber.io/docs/bdd/#three-practices)—Discovery, Formulation and Automation—to the seven engineering stages introduced in [`README.md` § Development pipeline](../README.md#development-pipeline). Their detailed responsibilities and interfaces are described in [`docs/architecture.md` § Stage interfaces](architecture.md#stage-interfaces).
+AGENTS-spec adapts [Cucumber's three iterative practices](https://cucumber.io/docs/bdd/#three-practices)—Discovery, Formulation and Automation—to the seven engineering stages introduced in [`README.md` § Development pipeline](../README.md#development-pipeline). This document explains how engineering work is approached and performed across those stages. Their precise responsibilities and interfaces are defined in [`docs/architecture.md` § Stage interfaces](architecture.md#stage-interfaces).
 
 ## Applying the three practices
 
@@ -16,27 +16,39 @@ Express agreed behavior as precise rules and distinguishing examples suitable fo
 
 Review conditions and exceptions not covered by the examples before accepting a requirement.
 
-Proposals remain open until accepted as requirements. Acceptance of a rule does not automatically establish its illustrative examples as defining correct behavior.
+Proposals remain open until accepted as requirements. Accepting a rule does not automatically establish its illustrative examples as defining correct behavior; an example defines correct behavior only when it is expressly accepted as doing so.
 
 The accepted product requirements, applicable constraints and any examples expressly accepted as defining correct behavior are recorded in [`02.0-formulation/deliverables/baseline.md`](../02.0-formulation/deliverables/baseline.md).
 
 ### Automation (02.1, 03.0, 03.1, 04 and 05)
 
-Automation turns agreed behavioral expectations into executable tests that guide implementation and provide feedback.
+Automation turns agreed behavioral expectations into executable tests that guide implementation and provide feedback. In reference BDD, these tests come from the agreed, documented examples. AGENTS-spec keeps this test-first approach while distinguishing what a requirement demands from how the selected solution meets it.
 
-Acceptance (02.1) defines evaluation criteria from accepted requirements and constraints independently of selected mechanisms and Candidate wording. It pursues coverage of all accepted product requirements and applicable constraints as far as reasonably and technically feasible, independently of checks defined elsewhere. Its criteria must respect any expressly accepted defining examples.
+The distinction matters because a requirement can outlast the mechanism selected to satisfy it. As a hypothetical illustration, not an accepted product example, suppose a requirement says that an agent's investigations must stay bounded. Design might select a procedure that includes announcing an investigation limit, then later replace it with a different procedure. The expectation that investigations stay bounded remains valid throughout; an expectation about announcing a limit applies only while that mechanism is selected. AGENTS-spec therefore keeps expectations derived from requirements separate from expectations about the selected solution.
 
-Design (03.0) determines how the selected solution addresses applicable accepted requirements and constraints, respecting their scope and decision authority. It specifies mechanisms where needed or may rely on the canonical requirement or constraint for direct realization.
+Contributors use the Automation stages together:
 
-Conformance (03.1) defines complementary evaluation criteria from the selected Design and applicable requirements where Acceptance coverage is insufficient for the selected Design. Conformance alone determines which mechanism-specific checks would be redundant given the applicable Acceptance coverage and justifies their omission.
+- **Acceptance (02.1)** defines evaluation criteria from accepted requirements and constraints, independently of selected mechanisms and Candidate wording. It pursues coverage of all accepted product requirements and applicable constraints as far as reasonably and technically feasible, independently of checks defined elsewhere. Its criteria must respect any expressly accepted defining examples.
+- **Design (03.0)** determines how the selected solution addresses applicable accepted requirements and constraints, respecting their scope and decision authority. It specifies mechanisms where needed. Where Design decides that a requirement or constraint as recorded in Formulation is sufficient, it may rely on it directly instead (*direct realization*).
+- **Conformance (03.1)** defines complementary evaluation criteria from the selected Design and applicable requirements where Acceptance coverage is insufficient for the selected Design. Conformance alone determines which mechanism-specific checks would be redundant given the applicable Acceptance coverage and justifies their omission.
+- **Candidate (04)** realizes the selected solution specification in the staged consumer artifacts, guided by the applicable Acceptance and Conformance criteria. It may consult Formulation directly and retains appropriate discretion within established decisions and authorization.
+- **Evaluation (05)** selects and executes checks against an identified Candidate using the shared evaluation engine and assesses the resulting evidence.
 
-Candidate (04) realizes the selected solution specification in the staged consumer artifacts, guided by the applicable Acceptance and Conformance criteria. It may consult Formulation directly and retains appropriate discretion within established decisions and authorization.
+The work connects expectations to conclusions, rather than treating every evaluation as an automated test:
 
-Evaluation (05) selects and executes checks against an identified Candidate using the shared evaluation engine and assesses the resulting evidence.
+- An *expectation* states what should be observed if a requirement is met or the selected Design is correctly realized. *Evaluation criteria* make it assessable through assertions or qualitative criteria.
+- An *evaluation definition* brings together the criteria and any scenario or fixtures needed to apply them. *Executable checks* automate the parts that can be run and assessed automatically.
+- Executing evaluations against a Candidate produces *evidence* of what happened. An *assessment* applies the criteria to that evidence; Evaluation draws findings and engineering conclusions from the assessments.
+
+Not every criterion can be assessed automatically. Qualified human judgment complements executable checks during test-first iteration.
+
+The architecture defines these responsibilities and their boundaries precisely. [`docs/architecture.md` § Design and realization](architecture.md#design-and-realization) · [`docs/architecture.md` § Evaluation definitions](architecture.md#evaluation-definitions)
 
 ### Example: an open question
 
-For a concrete Discovery question, suppose the requester has settled the consequential choices and the agent is authorized to make an easily reversible routine implementation choice. Is proceeding without asking merely permitted, recommended or required? This remains an open product question ([`01-discovery/deliverables/open-questions.md` § Routine local choices](../01-discovery/deliverables/open-questions.md#routine-local-choices)). Discovery links proposed examples by subject ([`01-discovery/deliverables/example-coverage.md`](../01-discovery/deliverables/example-coverage.md)) to the questions and requester conclusions ([`01-discovery/deliverables/open-questions.md`](../01-discovery/deliverables/open-questions.md)).
+An unresolved Discovery question shows why proposed behavior must remain distinct from accepted requirements. Suppose the requester has settled the consequential choices, and the agent is authorized to make an easily reversible routine implementation choice. Is proceeding without asking merely permitted, or under some conditions also recommended or even required? And would asking for approval in that situation fall short of the intended behavior, even if the agent completes the work correctly?
+
+This remains an open product question ([`01-discovery/deliverables/open-questions.md` § Routine local choices](../01-discovery/deliverables/open-questions.md#routine-local-choices)). Neither a proposed example nor an evaluation result can settle it in the requester's place or establish an accepted requirement. Discovery links proposed examples by subject ([`01-discovery/deliverables/example-coverage.md`](../01-discovery/deliverables/example-coverage.md)) to the questions and requester conclusions ([`01-discovery/deliverables/open-questions.md`](../01-discovery/deliverables/open-questions.md)).
 
 ## Test-first iteration
 
@@ -47,7 +59,9 @@ AGENTS-spec applies this practice at two points:
 - **Acceptance (02.1):** Establish how to determine whether a requirement is satisfied before Design (03.0) selects how to address it.
 - **Conformance (03.1):** Establish how to determine whether the contract conforms to the selected Design before Candidate (04) realizes it, complementing the applicable Acceptance coverage.
 
-This does not require completing all Acceptance work before starting Design, or all Conformance work before starting Candidate. Engineering activities can overlap and repeat. Design's complete responsibility is exercised incrementally: it does not require complete upfront specification, a single comprehensive Design document, frozen handoffs, or a separate Design entry, disposition record or ADR for every requirement. Candidate need not receive specifications for every routine realization detail.
+These points order the work for each requirement or part of the solution, not for whole stages. One increment might establish Acceptance expectations for a requirement, decide in Design how the solution addresses it, add Conformance expectations where Acceptance coverage is insufficient for that decision, realize the result in Candidate and evaluate it. Increments can overlap and repeat, and later work can reopen earlier work. This does not require completing all Acceptance work before starting Design, or all Conformance work before starting Candidate.
+
+Working incrementally does not divide responsibility for the solution. Design remains responsible for the complete specification of the selected solution and exercises that responsibility incrementally: it does not require complete upfront specification, a single comprehensive Design document, frozen handoffs, or a separate Design entry, disposition record or ADR for every requirement. Candidate need not receive specifications for every routine realization detail. When realization reaches a requirement that the selected solution does not yet address, however, deciding how to address it is Design work rather than an independent Candidate choice. [`docs/architecture.md` § Design and realization](architecture.md#design-and-realization)
 
 Implement executable checks as soon as technically feasible and exercise them during development to guide implementation. If the existing contract already satisfies a newly established expectation, no contract change is needed solely to satisfy that expectation.
 
@@ -83,15 +97,25 @@ Validation failures and implementation difficulties do not justify weakening req
 
 ## Canonical knowledge ownership
 
-Determine the owner of engineering knowledge from its responsibility and scope, regardless of whether the knowledge is represented in documentation, code, tests, fixtures, configuration or another artifact. The architecture defines the responsibilities of the engineering system. [`docs/architecture.md` § Stage interfaces](architecture.md#stage-interfaces)
+Each piece of engineering knowledge has a canonical owner: the scope responsible for maintaining it. Knowing the owner tells contributors where the knowledge is maintained and where a change to it belongs. Determine the owner from the knowledge's responsibility and scope, regardless of whether the knowledge is represented in documentation, code, tests, fixtures, configuration or another artifact. The architecture defines the responsibilities of the engineering system. [`docs/architecture.md` § Stage interfaces](architecture.md#stage-interfaces)
 
-Prefer reuse, references or derivation over independently maintained duplication. Requirements, evaluation expectations, mechanism specifications and implementations can coexist as distinct representations serving different responsibilities. Necessary copies are also appropriate when their canonical ownership and maintenance relationships are clear.
+Ownership identifies who maintains knowledge, not who decides it. For example, Formulation owns the record of accepted product requirements, but the requester or an authorized delegate accepts them. Do not impose a universal precedence among artifact types.
 
-Do not introduce abstractions merely because artifacts resemble one another, or create Markdown representations solely to duplicate knowledge already maintained adequately elsewhere. Do not impose a universal precedence among artifact types.
+Related knowledge can take several forms. Requirements, evaluation expectations, mechanism specifications and implementations can coexist as distinct representations serving different responsibilities. Prefer reuse, references or derivation over independently maintained duplication: separate copies of the same knowledge, maintained without clear canonical ownership or maintenance relationships, can silently diverge. Necessary copies are also appropriate when their canonical ownership and maintenance relationships are clear.
 
-Maintain the relationships between engineering knowledge so that its origins, rationale and affected dependents can be identified. These relationships arise from the system's responsibilities and interfaces; their navigability supports understanding, investigation and change-impact analysis. Each owner maintains the actual relationships of its knowledge to applicable upstream knowledge, preserving their source scope, conditions and qualifications. Relationships can be traversed in either direction without making earlier work depend on later stages.
+Do not introduce abstractions merely because artifacts resemble one another, or create Markdown representations solely to duplicate knowledge already maintained adequately elsewhere.
 
-Distinguish engineering relationships from historical provenance, navigation references and evidence supporting satisfaction. A correspondence does not establish requirement satisfaction, complete realization or achievement of an objective. Keep missing traceability explicit; it does not invalidate an established decision.
+Maintain the relationships between engineering knowledge so that contributors can trace it backward to its origins and rationale, and forward to the dependents a change may affect. These relationships arise from the system's responsibilities and interfaces; their navigability supports understanding, investigation and change-impact analysis. Each owner maintains the actual relationships of its knowledge to applicable upstream knowledge, preserving their source scope, conditions and qualifications.
+
+Relationships can be traversed in either direction without making earlier work depend on later stages. For example, following a requirement to the mechanism that addresses it does not make Formulation depend on Design; Design maintains that relationship to its upstream requirement.
+
+Distinguish engineering relationships from three other kinds of connection:
+
+- **Historical provenance** explains where knowledge came from; it is not an operative dependency.
+- **Navigation references** help readers find related knowledge.
+- **Evidence supporting satisfaction** helps assess whether a requirement is met. A correspondence between artifacts does not establish requirement satisfaction, complete realization or achievement of an objective.
+
+Keep missing traceability explicit; it does not invalidate an established decision.
 
 ## Appropriate documentation
 

@@ -6,21 +6,29 @@ The project uses behavior-driven development (BDD) to establish the desired beha
 
 ## Development pipeline
 
-AGENTS-spec separates the engineering work into seven stages with distinct responsibilities:
+BDD combines three practices. *Discovery* explores the desired behavior through concrete examples. *Formulation* turns the agreed behavior into precise requirements. *Automation* turns those requirements into checks that guide development and show whether it succeeds.
 
-| Stage | Fundamental responsibility |
+AGENTS-spec divides this work into seven stages. Each stage has its own responsibility, summarized here as the question it answers or the task it performs:
+
+| Stage | Fundamental question or task |
 | --- | --- |
-| 01 Discovery | Establish objectives and explore desired behavior. |
-| 02.0 Formulation | Derive and establish accepted requirements and constraints. |
-| 02.1 Acceptance | Define how to evaluate whether accepted requirements and constraints are satisfied. |
-| 03.0 Design | Determine how applicable accepted requirements and constraints are addressed by the selected solution. |
-| 03.1 Conformance | Define complementary evaluations of the selected Design. |
-| 04 Candidate | Realize the solution specified by Design. |
-| 05 Evaluation | Execute integrated evaluations, assess evidence and draw conclusions. |
+| 01 Discovery | What do we want to achieve, and what agent behavior would help? |
+| 02.0 Formulation | What must the product do, and which constraints apply? |
+| 02.1 Acceptance | How will we check whether the requirements are met? |
+| 03.0 Design | How will we satisfy the requirements? |
+| 03.1 Conformance | What else must we check to ensure that the contract realizes the design correctly? |
+| 04 Candidate | Produce the contract and its supporting files according to the design. |
+| 05 Evaluation | Run the checks, assess the evidence and draw conclusions. |
 
-These are introductory descriptions, not exhaustive stage definitions. Requirements are accepted by the requester or an authorized delegate; the Acceptance stage defines how to evaluate them.
+The requester, or a delegate they authorize, accepts the requirements, and Formulation records them. Despite its name, the Acceptance stage does not accept requirements: it defines how to check whether they are met. In this overview, *requirements* also covers the constraints that apply.
 
-The diagram shows principal relationships between the stages, not every permissible dependency or reference.
+Design defines the solution, and Candidate realizes it in the files delivered to consumers. Defining the solution does not mean adding something new for every requirement: some requirements can be realized directly as stated, while others need a mechanism, such as a procedure the agent follows.
+
+Acceptance and Conformance both define checks, but answer different questions. A requirement can stay the same even when we change how to meet it. Acceptance asks whether the requirements are satisfied, independently of the chosen solution. Conformance asks whether that solution is correctly realized, adding checks where Acceptance coverage is insufficient.
+
+The diagram shows how the stages principally relate. Each arrow shows what its source provides to the stage it points to. The *Automation* group contains the five stages among which AGENTS-spec divides BDD's Automation practice; Discovery and Formulation each have a single stage. The shared engine is not a stage: it provides reusable infrastructure for executing evaluations and capturing evidence, and it does not depend on any of the stages.
+
+The numbering and arrows show conceptual progression and principal relationships, not a required order of handoffs or every dependency. Work can overlap, repeat and reopen earlier work, and a stage can also draw on any applicable earlier stage and shared foundation. For example, Candidate can consult requirements directly, and evaluations can inspect the Candidate against them.
 
 ```mermaid
 ---
@@ -60,15 +68,11 @@ flowchart TB
   X -->|execution and evidence capture| E
 ```
 
-The numbering expresses a conceptual progression, not a required sequence of handoffs: engineering work can overlap, repeat and reopen. Stages have distinct knowledge owners but can depend on applicable earlier stages and shared foundations. Candidate can consult requirements directly, and evaluations can inspect the Candidate against them.
-
-Discovery, Formulation and Automation correspond to the three practices of behavior-driven development. AGENTS-spec divides Automation among five stages, separating requirements-derived evaluation expectations, the solution's design and realization, complementary Design-derived expectations, and integrated evaluation. The shared engine provides reusable evaluation infrastructure independently of the stages.
-
 ## Documentation
 
 ### Understanding the project
 
-The shared engineering documentation explains the architecture, methodology and engineering practices used to develop and maintain AGENTS-spec. [`docs/README.md`](docs/README.md)
+The shared engineering documentation builds on this introductory model. It explains the methodology, architecture and engineering practices used to develop and maintain AGENTS-spec, including the exact responsibilities of each stage. [`docs/README.md`](docs/README.md)
 
 ### Using AGENTS-spec
 

@@ -8,7 +8,7 @@
 
 For example, compare reading a record with running a benchmark to settle a blocker. The reading decision ([`01-discovery/deliverables/open-questions.md` § Reading existing project documentation](../deliverables/open-questions.md#reading-existing-project-documentation)) settles the former. Varying the purpose of the benchmark gives the requester a different distinction to consider.
 
-When several rules or cases emerge, use Example Mapping to pair each proposed rule with cases that illustrate or challenge it. Keep unanswered questions alongside them. A conversation or short notes can suffice. For an unfamiliar methodological issue, start with Cucumber and follow the project's fallback and departure policy. [Cucumber Discovery](https://cucumber.io/docs/bdd/discovery-workshop/) · [Concrete examples](https://cucumber.io/docs/bdd/examples/) · [Example Mapping](https://cucumber.io/docs/bdd/example-mapping/) · Project methodology ([`docs/pipeline.md` § Resolving methodological questions](../../docs/pipeline.md#resolving-methodological-questions))
+When several rules or cases emerge, use Example Mapping to pair each proposed rule with cases that illustrate or challenge it. Keep unanswered questions alongside them. A conversation or short notes can suffice. For an unfamiliar methodological issue, start with Cucumber and follow the project's fallback and departure policy. [Cucumber Discovery](https://cucumber.io/docs/bdd/discovery-workshop/) · [Concrete examples](https://cucumber.io/docs/bdd/examples/) · [Example Mapping](https://cucumber.io/docs/bdd/example-mapping/) · Project methodology ([`docs/methodology.md` § Resolving methodological questions](../../docs/methodology.md#resolving-methodological-questions))
 
 ## Revise an objective or its rationale
 

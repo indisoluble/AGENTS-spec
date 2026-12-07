@@ -2,17 +2,13 @@
 
 Behavior-driven development (BDD) uses concrete examples to establish a shared understanding of the desired behavior. Agreed examples are documented and automated as tests to guide implementation through short feedback cycles.
 
-AGENTS-spec adapts [Cucumber's three iterative practices](https://cucumber.io/docs/bdd/#three-practices)—Discovery, Formulation and Automation—to its seven engineering stages. The responsibilities, inputs and outputs of these stages are defined in [`docs/architecture.md` § Stage interfaces](architecture.md#stage-interfaces).
+AGENTS-spec adapts [Cucumber's three iterative practices](https://cucumber.io/docs/bdd/#three-practices)—Discovery, Formulation and Automation—to the seven engineering stages introduced in [`README.md` § Development pipeline](../README.md#development-pipeline). Their detailed responsibilities and interfaces are described in [`docs/architecture.md` § Stage interfaces](architecture.md#stage-interfaces).
 
 ## Applying the three practices
 
 ### Discovery (01)
 
 Explore the desired behavior through concrete examples and counterexamples, considering normal and exceptional situations. Examine its feasibility, how it could be evaluated and what information or decisions are still missing. This helps expose ambiguities, conflicting expectations and assumptions that require clarification.
-
-Suppose the requester has settled the consequential choices and the agent is authorized to make an easily reversible routine implementation choice. Is proceeding without asking merely permitted, recommended or required? This remains an open product question ([`01-discovery/deliverables/open-questions.md` § Routine local choices](../01-discovery/deliverables/open-questions.md#routine-local-choices)).
-
-Discovery links proposed examples by subject ([`01-discovery/deliverables/example-coverage.md`](../01-discovery/deliverables/example-coverage.md)) to the questions and requester conclusions ([`01-discovery/deliverables/open-questions.md`](../01-discovery/deliverables/open-questions.md)).
 
 ### Formulation (02.0)
 
@@ -28,15 +24,19 @@ The accepted product requirements, applicable constraints and any examples expre
 
 Automation turns agreed behavioral expectations into executable tests that guide implementation and provide feedback.
 
-Acceptance (02.1) defines evaluation criteria independently of the mechanisms selected to satisfy the requirements. It pursues coverage of all accepted product requirements and applicable constraints as far as reasonably and technically feasible, independently of checks defined elsewhere. Its criteria must respect any expressly accepted defining examples.
+Acceptance (02.1) defines evaluation criteria from accepted requirements and constraints independently of selected mechanisms and Candidate wording. It pursues coverage of all accepted product requirements and applicable constraints as far as reasonably and technically feasible, independently of checks defined elsewhere. Its criteria must respect any expressly accepted defining examples.
 
-Design (03.0) selects and specifies mechanisms to satisfy the accepted requirements, respecting applicable constraints and decision authority.
+Design (03.0) determines how the selected solution addresses applicable accepted requirements and constraints, respecting their scope and decision authority. It specifies mechanisms where needed or may rely on the canonical requirement or constraint for direct realization.
 
-Conformance (03.1) defines complementary evaluation criteria for the authorized mechanism specifications. Conformance alone determines which mechanism-specific checks would be redundant given the available Acceptance coverage and justifies their omission.
+Conformance (03.1) defines complementary evaluation criteria from the selected Design and applicable requirements where Acceptance coverage is insufficient for the selected Design. Conformance alone determines which mechanism-specific checks would be redundant given the applicable Acceptance coverage and justifies their omission.
 
-Candidate (04) realizes the selected mechanisms in the staged consumer artifacts, guided by the applicable Acceptance and Conformance criteria.
+Candidate (04) realizes the selected solution specification in the staged consumer artifacts, guided by the applicable Acceptance and Conformance criteria. It may consult Formulation directly and retains appropriate discretion within established decisions and authorization.
 
 Evaluation (05) selects and executes checks against an identified Candidate using the shared evaluation engine and assesses the resulting evidence.
+
+### Example: an open question
+
+For a concrete Discovery question, suppose the requester has settled the consequential choices and the agent is authorized to make an easily reversible routine implementation choice. Is proceeding without asking merely permitted, recommended or required? This remains an open product question ([`01-discovery/deliverables/open-questions.md` § Routine local choices](../01-discovery/deliverables/open-questions.md#routine-local-choices)). Discovery links proposed examples by subject ([`01-discovery/deliverables/example-coverage.md`](../01-discovery/deliverables/example-coverage.md)) to the questions and requester conclusions ([`01-discovery/deliverables/open-questions.md`](../01-discovery/deliverables/open-questions.md)).
 
 ## Test-first iteration
 
@@ -44,16 +44,16 @@ Test-first development establishes what is expected before implementation and us
 
 AGENTS-spec applies this practice at two points:
 
-- **Acceptance (02.1):** Establish how to determine whether a requirement is satisfied before Design (03.0) selects a mechanism to satisfy it.
-- **Conformance (03.1):** Establish how to determine whether the contract conforms to the selected mechanism before Candidate (04) realizes it, complementing the applicable Acceptance coverage.
+- **Acceptance (02.1):** Establish how to determine whether a requirement is satisfied before Design (03.0) selects how to address it.
+- **Conformance (03.1):** Establish how to determine whether the contract conforms to the selected Design before Candidate (04) realizes it, complementing the applicable Acceptance coverage.
 
-This does not require completing all Acceptance work before starting Design, or all Conformance work before starting Candidate. Engineering activities can overlap and repeat.
+This does not require completing all Acceptance work before starting Design, or all Conformance work before starting Candidate. Engineering activities can overlap and repeat. Design's complete responsibility is exercised incrementally: it does not require complete upfront specification, a single comprehensive Design document, frozen handoffs, or a separate Design entry, disposition record or ADR for every requirement. Candidate need not receive specifications for every routine realization detail.
 
 Implement executable checks as soon as technically feasible and exercise them during development to guide implementation. If the existing contract already satisfies a newly established expectation, no contract change is needed solely to satisfy that expectation.
 
 Evaluation (05) provides feedback for subsequent iterations. Its findings may reveal shortcomings in the contract, an unsuitable mechanism, an ambiguous requirement or a problem with the evaluation itself.
 
-Route findings according to [`docs/changing-the-contract.md` § Investigate and address findings](changing-the-contract.md#investigate-and-address-findings). Engineering findings may justify reconsidering established decisions. Examples, evaluation definitions and evaluation results do not independently establish or modify accepted requirements or selected mechanisms. Changes to established decisions require explicit direction or existing authorization covering the change.
+Route findings according to [`docs/making-engineering-changes.md` § Investigate and address findings](making-engineering-changes.md#investigate-and-address-findings). Engineering findings may justify reconsidering established decisions. Examples, evaluation definitions and evaluation results do not independently establish or modify accepted requirements or selected mechanisms. Changes to established decisions require explicit direction or existing authorization covering the change.
 
 Not all aspects of coding-agent behavior can be reliably assessed through executable checks. Where human assessment is necessary, define the qualitative criteria before implementation and use qualified human judgment to assess the evidence.
 
@@ -89,9 +89,15 @@ Prefer reuse, references or derivation over independently maintained duplication
 
 Do not introduce abstractions merely because artifacts resemble one another, or create Markdown representations solely to duplicate knowledge already maintained adequately elsewhere. Do not impose a universal precedence among artifact types.
 
+Maintain the relationships between engineering knowledge so that its origins, rationale and affected dependents can be identified. These relationships arise from the system's responsibilities and interfaces; their navigability supports understanding, investigation and change-impact analysis. Each owner maintains the actual relationships of its knowledge to applicable upstream knowledge, preserving their source scope, conditions and qualifications. Relationships can be traversed in either direction without making earlier work depend on later stages.
+
+Distinguish engineering relationships from historical provenance, navigation references and evidence supporting satisfaction. A correspondence does not establish requirement satisfaction, complete realization or achievement of an objective. Keep missing traceability explicit; it does not invalidate an established decision.
+
 ## Appropriate documentation
 
 Document engineering knowledge to the extent warranted by its significance, complexity and consequences. Maintain consistency between engineering artifacts and their associated documentation, respecting canonical knowledge ownership and established decisions.
+
+An optional integrated index may serve as a secondary representation when a demonstrated practical engineering need warrants it; the respective owners remain responsible for the relationships it represents. Organize it with the same reader-oriented guidance as other documentation. [`docs/conventions.md` § Reader-oriented documentation](conventions.md#reader-oriented-documentation)
 
 ## Recording and respecting decisions
 

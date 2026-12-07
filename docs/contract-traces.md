@@ -1,5 +1,7 @@
 # Contract traceability indexes
 
+**Transitional reference.** Both sections contain information that may not be maintained elsewhere. The clause index is a secondary representation retained until its mappings and qualifications are redistributed to responsible owners during stage reviews and verified. The historical example sources remain until their Discovery review. This file is expected to disappear once both sections have been appropriately addressed.
+
 ## Sources for the proposed examples
 
 Use the Formulation matrix ([`02.0-formulation/deliverables/example-coverage.md`](../02.0-formulation/deliverables/example-coverage.md)) for coverage classifications and the primary and interacting requirements illustrated by each case. The following sources identify the mechanisms and contract passages used when drafting each group. They explain the provenance of particular details. Design prescriptions retain their own strength even when they fall outside a Direct case’s proposed outcome. All examples remain proposals.
@@ -22,7 +24,7 @@ EX-AC-005 draws its advance-disclosure and consolidation timing from BR3, BR7 an
 
 ## Contract clause index
 
-Read across a row from the Candidate clause to its mechanism and supported intent. To trace a requirement forward, find its ID in the right-hand column. Read each correspondence with its source conditions, authority and progression guards. Use [`docs/traceability.md` § Product traceability](traceability.md#product-traceability) to distinguish correspondence from product acceptance, complete realization and behavioral coverage, [`02.1-acceptance/README.md`](../02.1-acceptance/README.md) for expectations derived independently from accepted requirements, and [`03.1-conformance/README.md`](../03.1-conformance/README.md) for complementary expectations grounded in authorized Design prescriptions.
+Read across a row from the Candidate clause to its Design specification and supported intent. To trace a requirement forward, find its ID in the right-hand column. Read each correspondence with its source conditions, authority and progression guards. A correspondence does not establish product acceptance, requirement satisfaction, complete realization, behavioral coverage or achievement of an objective. [`docs/methodology.md` § Canonical knowledge ownership](methodology.md#canonical-knowledge-ownership) · [`02.1-acceptance/README.md`](../02.1-acceptance/README.md) · [`03.1-conformance/README.md`](../03.1-conformance/README.md)
 
 | Contract clauses | Engineering specification locations | Accepted intent supported |
 | --- | --- | --- |

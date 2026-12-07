@@ -8,14 +8,44 @@ Consult the records relevant to the work rather than the whole collection. Curre
 
 | Concern | Records |
 | --- | --- |
-| Stage interfaces, dependencies and the consumer boundary | [Seven-stage architecture](#seven-stage-pipeline-and-shared-evaluation-engine) · [Candidate staging](#conventional-candidate-stage-with-a-five-file-staging-boundary) |
-| Engineering methodology and independence from the product | [Engineering and product independence](#engineering-and-product-independence) · [Shared engineering principles](#shared-engineering-principles) |
-| Shared conventions, stage entry points and Authority removal | [Shared conventions and stage autonomy](#shared-conventions-and-stage-autonomy) · [Redistribution of Authority](#redistribution-of-authority) |
+| Stage interfaces, dependencies and the consumer boundary | [Complete solution specification](#complete-solution-specification-and-evaluation-independence) · [Seven-stage architecture](#seven-stage-pipeline-and-shared-evaluation-engine) · [Candidate staging](#conventional-candidate-stage-with-a-five-file-staging-boundary) |
+| Engineering methodology and independence from the product | [Engineering and product independence](#engineering-and-product-independence) · [Shared engineering principles](#shared-engineering-principles) · [Engineering relationships](#engineering-relationships-and-transitional-indexes) |
+| Shared conventions, stage entry points and Authority removal | [Shared conventions and stage autonomy](#shared-conventions-and-stage-autonomy) · [Identification of traceable knowledge](#identification-of-traceable-knowledge) · [Redistribution of Authority](#redistribution-of-authority) |
 | Decision history and selective retrieval | [Decision records and historical retrieval](#decision-records-and-historical-retrieval) |
+| Shared documentation progression and organization | [Progressive shared documentation](#progressive-shared-documentation-and-organization) · [Methodology document name](#methodology-document-name) |
+| Traceability and transitional contract indexes | [Engineering relationships and transitional indexes](#engineering-relationships-and-transitional-indexes) |
 | Earlier shared documentation arrangements | [Writing and maintenance guidance](#shared-guidance-for-writing-and-maintaining-documentation) · [Focused shared owners](#focused-owners-for-shared-engineering-documentation) · [Separate owners](#separate-owners-for-architecture-authority-and-decision-rationale) · [Conventions within existing owners](#documentation-conventions-within-existing-owners) |
-| Deferred traceability principle and methodology filename | [Identification of traceable knowledge](#identification-of-traceable-knowledge) · [Methodology document name](#methodology-document-name) |
 
 ## Architecture decisions
+
+### Complete solution specification and evaluation independence
+
+**Accepted; intended architecture clarified.** Design owns the complete specification of the selected solution and determines how it addresses applicable accepted requirements and constraints. It specifies mechanisms where needed, or may rely on a canonical Formulation requirement or constraint for direct realization. Precision and realization complexity are independent; constraints apply according to their scope. Ambiguity affecting required behavior returns to the responsible upstream owner.
+
+Design is the principal realization interface for Candidate, which retains appropriate discretion but must not independently determine how otherwise-unaddressed requirements are satisfied. Candidate may consult Formulation directly; direct correspondences and requirement-based inspection remain valid. This closes the responsibility gap without duplicating requirements or inventing mechanisms. It does not require complete upfront specification, a single Design document, frozen handoffs, or a separate Design entry, disposition record or ADR for every requirement.
+
+Acceptance independently derives expectations and pursues feasible requirements coverage, regardless of Conformance checks. Conformance derives complementary expectations from the selected Design and applicable requirements and decides whether actual Acceptance coverage makes additional mechanism-specific checks unnecessary. Design cannot redefine requirements or weaken Acceptance expectations. The distinction between evaluation owners is source and purpose, not granularity.
+
+This decision clarifies and partially supersedes the mechanism-only Design description and separate principal Candidate realization inputs of the [seven-stage architecture](#seven-stage-pipeline-and-shared-evaluation-engine). It changes neither permitted upstream references nor dependency direction. Existing product decisions and mechanisms remain established; the legacy Design's incomplete independent requirements traceability and provisional evaluation provenance remain explicit, not remediated by this decision. [`docs/architecture.md` § Design and realization](architecture.md#design-and-realization) · [`docs/architecture.md` § Evaluation definitions](architecture.md#evaluation-definitions)
+
+### Engineering relationships and transitional indexes
+
+**Accepted; the contract indexes remain transitional.** Traceability is a property of maintained engineering knowledge, not a separate stage, practice or architectural component. Each owner maintains its actual relationships to applicable upstream knowledge. Those relationships can be many-to-many and navigated in both directions without creating forward-stage dependencies. Their source qualifications remain relevant, and correspondence is distinct from historical provenance, navigation and evidence of satisfaction. Missing traceability remains explicit without invalidating an established decision. No global schema, matrix or universal recording procedure is imposed. [`docs/methodology.md` § Canonical knowledge ownership](methodology.md#canonical-knowledge-ownership)
+
+Optional integrated indexes are secondary representations justified by demonstrated practical engineering needs, not canonical owners. The existing [`docs/contract-traces.md`](contract-traces.md) may contain knowledge not maintained elsewhere:
+
+- **Contract clause index:** preserve its mappings, qualifications and evidence limitations until responsible owners redistribute them during the individual stage reviews and the redistribution is verified. Do not infer missing historical derivations.
+- **Sources for the proposed examples:** retain the historical sources until the Discovery review determines whether consequential engineering knowledge warrants retention. The requester prefers eventual removal unless that review identifies such knowledge. The sources are not operative dependencies and do not establish product acceptance.
+
+The file is expected to disappear once both sections have been appropriately addressed. Neither substantive redistribution nor the Discovery disposition is part of this increment.
+
+### Progressive shared documentation and organization
+
+**Accepted; implemented except for the transitional index's eventual removal.** The root README introduces the conceptual model. The recommended, non-mandatory learning route then moves from methodology to architecture to conventions; task-oriented navigation leads to engineering changes, decisions and the transitional index. This progression introduces concepts before their detailed qualifications without replacing canonical owners or requiring a documentation framework. [`docs/README.md`](README.md)
+
+Use descriptive, unnumbered shared filenames. The long-term shared set consists of the index, architecture, methodology, conventions, engineering-change guidance and decision records. Rename the former pipeline and contract-change guides to reflect their existing responsibilities, retaining their titles. Keep the contract index only during its recorded transition.
+
+The progression supports understanding without flattening consequential detail or creating new document categories. This partially supersedes the earlier [focused shared owners](#focused-owners-for-shared-engineering-documentation) where they allocated standalone traceability guidance; their owner-based organization and historical rationale remain applicable. The earlier [methodology-name agreement](#methodology-document-name) is now implemented.
 
 ### Engineering and product independence
 
@@ -31,13 +61,13 @@ The former shared Authority guidance retained three earlier Design citations for
 
 ### Shared engineering principles
 
-**Accepted.** Canonical engineering knowledge is owned according to responsibility and scope across artifact types. Appropriate documentation, recording significant decisions and preserving their rationale, and respecting established decisions are general methodology. An established significant decision requires a durable record even when implementation is deferred. [`docs/pipeline.md` § Canonical knowledge ownership](pipeline.md#canonical-knowledge-ownership) · [`docs/pipeline.md` § Appropriate documentation](pipeline.md#appropriate-documentation) · [`docs/pipeline.md` § Recording and respecting decisions](pipeline.md#recording-and-respecting-decisions)
+**Accepted.** Canonical engineering knowledge is owned according to responsibility and scope across artifact types. Appropriate documentation, recording significant decisions and preserving their rationale, and respecting established decisions are general methodology. An established significant decision requires a durable record even when implementation is deferred. [`docs/methodology.md` § Canonical knowledge ownership](methodology.md#canonical-knowledge-ownership) · [`docs/methodology.md` § Appropriate documentation](methodology.md#appropriate-documentation) · [`docs/methodology.md` § Recording and respecting decisions](methodology.md#recording-and-respecting-decisions)
 
 Requirements, expectations, specifications and implementations can serve distinct responsibilities. Necessary copies and justified multiple representations are compatible with canonical ownership when maintenance relationships are clear. A universal artifact precedence, independently maintained duplication or Markdown created merely to repeat adequate existing knowledge would not preserve those distinctions.
 
 ### Shared conventions and stage autonomy
 
-**Accepted.** Applicable mandatory shared conventions apply directly; recommended conventions are preferred where suitable. Stages may adopt recommendations by reference or choose more appropriate alternatives and establish specialized conventions. Generally applicable conventions and their known alternatives are discoverable in shared knowledge, independently of any later stage. Reconsideration depends on suitability for AGENTS-spec; replacing a shared recommendation requires a requester decision but does not automatically require migration. [`docs/pipeline.md` § Engineering conventions](pipeline.md#engineering-conventions) · [`docs/conventions.md`](conventions.md)
+**Accepted.** Applicable mandatory shared conventions apply directly; recommended conventions are preferred where suitable. Stages may adopt recommendations by reference or choose more appropriate alternatives and establish specialized conventions. Generally applicable conventions and their known alternatives are discoverable in shared knowledge, independently of any later stage. Reconsideration depends on suitability for AGENTS-spec; replacing a shared recommendation requires a requester decision but does not automatically require migration. [`docs/methodology.md` § Engineering conventions](methodology.md#engineering-conventions) · [`docs/conventions.md`](conventions.md)
 
 Every numbered stage has a stage `README.md`, a supporting-documentation `docs/README.md` and `deliverables/`, with distinct entry-point responsibilities. The shared engine is not subject to that layout, and Candidate retains its five-file staging boundary. Internal reference representation is a mandatory requester decision. Historical references in maintained engineering documentation may use revisions reachable from `master`, but not revisions exclusive to unmerged branches; temporary working records and reports are outside that restriction. [`docs/conventions.md` § Numbered-stage structure](conventions.md#numbered-stage-structure) · [`docs/conventions.md` § Internal references](conventions.md#internal-references) · [`docs/conventions.md` § Historical references](conventions.md#historical-references)
 
@@ -47,7 +77,7 @@ This decision partially supersedes the earlier [writing and maintenance split](#
 
 ### Redistribution of Authority
 
-**Accepted.** Remove the standalone shared Authority document without replacing it with a centralized authority framework. General engineering principles belong to methodology, decision-record conventions to shared conventions, product acceptance knowledge to Formulation, and selected-mechanism knowledge to Design. Existing engineering change and findings guidance governs investigation and correction. Requirement acceptance, mechanism selection, implementation authorization and release permission remain distinct decisions. [`docs/changing-the-contract.md` § Assess and address the consequences of a change](changing-the-contract.md#assess-and-address-the-consequences-of-a-change)
+**Accepted.** Remove the standalone shared Authority document without replacing it with a centralized authority framework. General engineering principles belong to methodology, decision-record conventions to shared conventions, product acceptance knowledge to Formulation, and selected-mechanism knowledge to Design. Existing engineering change and findings guidance governs investigation and correction. Requirement acceptance, mechanism selection, implementation authorization and release permission remain distinct decisions. [`docs/making-engineering-changes.md` § Assess and address the consequences of a change](making-engineering-changes.md#assess-and-address-the-consequences-of-a-change)
 
 The separate product and engineering scopes already have responsible owners. Redistributing the remaining qualifications avoids a parallel authority hierarchy while preserving the decisions and evidence needed within each scope. Architecture continues to define engineering/product independence and the consumer boundary. This partially supersedes the earlier [separate shared owners](#separate-owners-for-architecture-authority-and-decision-rationale) and [focused shared owners](#focused-owners-for-shared-engineering-documentation); their architecture, decision-rationale and other unaffected ownership provisions remain applicable.
 
@@ -59,17 +89,17 @@ Historical reasoning must remain available without requiring contributors to pro
 
 ### Identification of traceable knowledge
 
-**Accepted; implementation deferred.** The requester accepted the following general principle:
+**Accepted; implemented.** The requester previously accepted the following general principle:
 
 > Engineering knowledge that needs to be independently referenced or traced must be identifiable unambiguously. Identifiers must remain stable wherever reasonably possible. Each owner determines the identification scheme appropriate to its knowledge.
 
-The principle supports reliable references without imposing one scheme on unrelated knowledge. Its canonical owner will be shared traceability documentation. Implementation is deferred to the traceability review; this record does not backfill identifiers, change existing mappings or establish an immediate-predecessor restriction or the proposed local versus integrated traceability architecture.
+The principle supports reliable references without imposing one scheme on unrelated knowledge. At the time, its intended owner was shared traceability documentation and implementation was deferred to that review. The later [engineering relationships decision](#engineering-relationships-and-transitional-indexes) places the implemented principle in shared conventions instead. It does not backfill identifiers, change existing mappings or establish an immediate-predecessor restriction or the proposed local versus integrated traceability architecture. [`docs/conventions.md` § Identification of engineering knowledge](conventions.md#identification-of-engineering-knowledge)
 
 ### Methodology document name
 
-**Accepted in principle; implementation deferred.** The requester agreed in principle to the eventual rename of the shared pipeline document to a methodology document. The rename and final shared-document organization are outside this increment. This limited agreement does not authorize carrying out the rename here.
+**Accepted; implemented following an earlier agreement in principle.** The requester initially agreed in principle to the eventual rename of the shared pipeline document to a methodology document. The rename and final shared-document organization were outside that earlier increment. The later [shared-documentation decision](#progressive-shared-documentation-and-organization) authorizes and implements the rename.
 
-The current document now owns shared methodology as well as BDD practice. Retaining its existing path avoids deciding the final organization during this increment.
+At the time, the document already owned shared methodology as well as BDD practice. Retaining its existing path then avoided deciding the final organization prematurely.
 
 ### Conventional Candidate stage with a five-file staging boundary
 
@@ -81,7 +111,7 @@ Move the staged files under their existing names and retain their installed dest
 
 ### Seven-stage pipeline and shared evaluation engine
 
-**Accepted.** The requester approved the seven-stage architecture after independent review and accepted its implementation and documentation. Product acceptance, release and subsequent engineering work each require their own authorization.
+**Superseded in part.** The requester approved the seven-stage architecture after independent review and accepted its implementation and documentation. Product acceptance, release and subsequent engineering work each require their own authorization.
 
 **Context and choice.** The [five-stage decision](#five-stage-bdd-aligned-engineering-pipeline) separated intent, design and realization, but assigned definition of checks, execution and assessment to one Evaluations stage. A requirement can outlast its mechanism. To make it clear which source governs a check, the requester chose independent Acceptance and Conformance stages and a separate integrated Evaluation owner. Clear responsibilities take precedence over minimizing stage count. Consolidation and further engine generalization are deferred.
 
@@ -93,7 +123,7 @@ Move the staged files under their existing names and retain their installed dest
 | Direction of dependencies | Keep the earlier-stage and shared-foundation rule. Apply it to executable and indirect dependencies as well as documentation. The engine is independent of every numbered stage. Legacy behavioral definitions retain the exceptions identified in [`03.1-conformance/deliverables/coverage.md` § Remaining dependency exceptions](../03.1-conformance/deliverables/coverage.md#remaining-dependency-exceptions). |
 | Product authority and delivery | Retain requester decisions, accepted intent, selected mechanisms and recorded trace gaps, historical rationale, and the self-contained five-file Candidate staging exception. Preserve evaluator obligations, case semantics, human-review requirements and historical evidence. |
 
-The [conventional Candidate stage decision](#conventional-candidate-stage-with-a-five-file-staging-boundary) later superseded the staging exception's root placement. The current interfaces and the limits of this project's BDD adaptation are maintained in [`docs/architecture.md` § Stage interfaces](architecture.md#stage-interfaces) and [`docs/pipeline.md` § Applying the three practices](pipeline.md#applying-the-three-practices).
+The [conventional Candidate stage decision](#conventional-candidate-stage-with-a-five-file-staging-boundary) later superseded the staging exception's root placement. The [complete solution specification decision](#complete-solution-specification-and-evaluation-independence) later clarified the Design and Candidate responsibilities; the table records the earlier decision. The current interfaces and the limits of this project's BDD adaptation are maintained in [`docs/architecture.md` § Stage interfaces](architecture.md#stage-interfaces) and [`docs/methodology.md` § Applying the three practices](methodology.md#applying-the-three-practices).
 
 ### Ownership of integrated evaluator requirements
 
@@ -113,7 +143,7 @@ For questions the project leaves open, direct contributors to the relevant prima
 
 ### Focused owners for shared engineering documentation
 
-**Superseded in part.** The requester accepted this division of shared documentation. The later decisions on [shared conventions](#shared-conventions-and-stage-autonomy) and [redistributing Authority](#redistribution-of-authority) replace the affected document allocation, while retaining focused owners and the shared index. This decision refined the earlier [separation of architecture, authority, and decision rationale](#separate-owners-for-architecture-authority-and-decision-rationale). A contributor tracing the impact of a requirement and one checking who can accept it previously had to navigate the same combined document. Its single entry point saved links but obscured which parts each task needed.
+**Superseded in part.** The requester accepted this division of shared documentation. The later decisions on [shared conventions](#shared-conventions-and-stage-autonomy), [redistributing Authority](#redistribution-of-authority) and [progressive shared documentation](#progressive-shared-documentation-and-organization) replace the affected document allocation, while retaining focused owners and the shared index. This decision refined the earlier [separation of architecture, authority, and decision rationale](#separate-owners-for-architecture-authority-and-decision-rationale). A contributor tracing the impact of a requirement and one checking who can accept it previously had to navigate the same combined document. Its single entry point saved links but obscured which parts each task needed.
 
 At the time, the shared documentation index ([`docs/README.md`](README.md)) provided separate routes to structural interfaces, BDD execution, authority, traceability and evidence, documentation conventions, contributor guidance, and system-wide decisions. Changes to a shared rule have one owner. Readers crossing concerns follow direct links, and stage-specific detail stays with its deliverable or local guide. The index is navigation only.
 
@@ -125,7 +155,7 @@ The requester clarified historical retention. Keep ADRs and their supersession l
 
 The requester approved the five-stage allocation and authorized the path changes needed to preserve behavior. Its scope was engineering organization. The current interfaces are maintained in [`docs/architecture.md` § Stage interfaces](architecture.md#stage-interfaces).
 
-The requester chose five stages to make the relationship to [reference BDD](https://cucumber.io/docs/bdd/) explicit and give discovering intent and formulating accepted requirements distinct owners. Clear starting points and limited interfaces make outputs easier to find and reduce what contributors need to know for a local change. Keeping Design, Candidate, and Evaluations distinct preserves the separation of mechanism selection, realization in instructions, and assessment. Sibling directories avoid additional nesting and a new Automation owner or technical handoff. Accepted intent continues to lead development and supply independent evaluation expectations in [`docs/pipeline.md` § Test-first iteration](pipeline.md#test-first-iteration).
+The requester chose five stages to make the relationship to [reference BDD](https://cucumber.io/docs/bdd/) explicit and give discovering intent and formulating accepted requirements distinct owners. Clear starting points and limited interfaces make outputs easier to find and reduce what contributors need to know for a local change. Keeping Design, Candidate, and Evaluations distinct preserves the separation of mechanism selection, realization in instructions, and assessment. Sibling directories avoid additional nesting and a new Automation owner or technical handoff. Accepted intent continues to lead development and supply independent evaluation expectations in [`docs/methodology.md` § Test-first iteration](methodology.md#test-first-iteration).
 
 The earlier decisions retain their recorded authorization and acceptance status. The table describes their disposition at the five-stage transition.
 
@@ -161,7 +191,7 @@ The owner authorized separate documentation for objectives and their rationale a
 
 **Superseded in part.** The owner accepted the responsibility-based organization. Product acceptance has its own owner-reported scope ([`02.0-formulation/docs/acceptance-record.md` § Behavioral acceptance and editorial provenance](../02.0-formulation/docs/acceptance-record.md#behavioral-acceptance-and-editorial-provenance)).
 
-The [five-stage decision](#five-stage-bdd-aligned-engineering-pipeline) retained grouping by durable responsibility while giving Discovery and Formulation distinct owners. Discovery, Formulation, and Automation iterate across those owners. One directory per activity would scatter each subject across handoffs and invite competing definitions. A tree organized solely by subject would leave readers without a clear starting point for a behavioral question. The BDD entry path ([`docs/pipeline.md` § Applying the three practices](pipeline.md#applying-the-three-practices)) provides that starting point. Passing checks does not confer acceptance, and consumers have no obligation to adopt BDD.
+The [five-stage decision](#five-stage-bdd-aligned-engineering-pipeline) retained grouping by durable responsibility while giving Discovery and Formulation distinct owners. Discovery, Formulation, and Automation iterate across those owners. One directory per activity would scatter each subject across handoffs and invite competing definitions. A tree organized solely by subject would leave readers without a clear starting point for a behavioral question. The BDD entry path ([`docs/methodology.md` § Applying the three practices](methodology.md#applying-the-three-practices)) provides that starting point. Passing checks does not confer acceptance, and consumers have no obligation to adopt BDD.
 
 The dedicated `automation/` stage was a rejected alternative. Moving the evaluator to mirror one BDD activity would disrupt its package, fixture, and evidence relationships without improving ownership.
 
@@ -177,7 +207,7 @@ In the original allocation, architecture described the structure of the system. 
 
 The four-stage decision placed intent, discovery, and proposed examples in Behavior. The [five-stage decision](#five-stage-bdd-aligned-engineering-pipeline) superseded that placement and numbering. At that transition it retained Design ownership of mechanisms and rationale, Candidate staging of the five consumer files, and Evaluations ownership of observations, assessments, and evidence. Numbering expresses a progression that permits feedback to any stage.
 
-Root and engineering stage READMEs orient readers. A flat structure would save navigation steps but obscure which artifacts are deliverables and which support their maintenance. This decision placed editing guidance that affects multiple stages with shared change authority. The cross-stage change guide ([`docs/changing-the-contract.md`](changing-the-contract.md)) now owns that guidance.
+Root and engineering stage READMEs orient readers. A flat structure would save navigation steps but obscure which artifacts are deliverables and which support their maintenance. This decision placed editing guidance that affects multiple stages with shared change authority. The cross-stage change guide ([`docs/making-engineering-changes.md`](making-engineering-changes.md)) now owns that guidance.
 
 ### Stage deliverables and the Candidate staging exception
 

@@ -1,6 +1,6 @@
 # 04 — Candidate
 
-Candidate realizes the selected Design in the staged operating contract, tool bridges, and consumer guides. Start with the selected mechanisms and applicable requirements and constraints. The shared architecture defines the stage interface and package boundary. [`03.0-design/README.md`](../03.0-design/README.md) · [`02.0-formulation/deliverables/baseline.md`](../02.0-formulation/deliverables/baseline.md) · [`docs/architecture.md` § Stage interfaces](../docs/architecture.md#stage-interfaces)
+Candidate realizes the selected Design solution specification in the staged operating contract, tool bridges, and consumer guides. It may consult applicable Formulation requirements and constraints directly and retains realization discretion within established decisions and authorization. Determining how otherwise-unaddressed requirements are satisfied belongs to Design. The shared architecture defines the stage interface and package boundary. [`03.0-design/README.md`](../03.0-design/README.md) · [`02.0-formulation/deliverables/baseline.md`](../02.0-formulation/deliverables/baseline.md) · [`docs/architecture.md` § Design and realization](../docs/architecture.md#design-and-realization)
 
 | Task | Start here |
 | --- | --- |

@@ -1,6 +1,6 @@
 # 03.1 — Conformance
 
-Conformance defines complementary evaluations of the mechanisms selected in [`03.0-design/README.md`](../03.0-design/README.md), subject to the accepted requirements and constraints in [`02.0-formulation/deliverables/baseline.md`](../02.0-formulation/deliverables/baseline.md). It takes available Acceptance coverage into account and owns its scenarios, fixtures, assertions, qualitative criteria, executable definitions and coverage.
+Conformance derives complementary evaluations from the selected Design ([`03.0-design/README.md`](../03.0-design/README.md)) and applicable requirements and constraints ([`02.0-formulation/deliverables/baseline.md`](../02.0-formulation/deliverables/baseline.md)) where Acceptance coverage is insufficient for the selected Design. It owns its scenarios, fixtures, assertions, qualitative criteria, executable definitions and coverage. Conformance decides whether actual applicable Acceptance coverage makes additional mechanism-specific checks unnecessary. Its distinction from Acceptance is the source and purpose of its expectations, not their granularity.
 
 The nine cases provisionally housed here still exercise Candidate clauses. Their original criteria and provenance remain in force. Independent derivation from Design and complementary coverage remain outstanding. [`03.1-conformance/deliverables/coverage.md`](deliverables/coverage.md)
 

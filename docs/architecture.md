@@ -2,25 +2,43 @@
 
 AGENTS-spec develops and evaluates `AGENTS.md`, a reusable, self-contained operating contract for coding agents.
 
-Its engineering system comprises seven independent stages, shared engineering documentation ([`docs/README.md`](README.md)) and a reusable evaluation engine.
+Its engineering system comprises seven stages with distinct knowledge owners, shared engineering documentation ([`docs/README.md`](README.md)) and a reusable evaluation engine. The stages are not isolated: each can use applicable earlier-stage and shared knowledge.
 
 ## Stage interfaces
 
 The seven stages are peers. Their numbering expresses conceptual progression, with decimal pairs grouping closely related responsibilities (Formulation and Acceptance, and Design and Conformance). Engineering work can overlap, repeat and reopen.
 
-Each stage owns and maintains the knowledge and deliverables associated with its responsibilities. It may depend on its own knowledge, earlier stages and shared foundational knowledge, as specified under [*Direction of stage references*](#direction-of-stage-references).
+Formulation owns the record of accepted product requirements; the requester or an authorized delegate accepts them. Acceptance is the separate stage defining how to evaluate accepted requirements and constraints. Design specifies how the selected solution addresses them, and Candidate realizes that specification. Acceptance derives expectations from requirements; Conformance derives complementary expectations from Design and applicable requirements. Evaluation integrates the checks and assesses evidence.
+
+Each stage owns and maintains the knowledge and deliverables associated with its responsibilities. The table identifies principal inputs, not every permissible reference. A stage may depend on its own knowledge, earlier stages and shared foundational knowledge, as specified under [*Direction of stage references*](#direction-of-stage-references).
 
 | Stage and entry point | Principal inputs | What the stage owns |
 | --- | --- | --- |
 | **01 Discovery** · [`01-discovery/README.md`](../01-discovery/README.md) | Requester needs, feedback, observations and established knowledge | Objectives and rationale, proposals, exploratory examples, open questions and requester conclusions |
 | **02.0 Formulation** · [`02.0-formulation/README.md`](../02.0-formulation/README.md) | Discovery records and product acceptance decisions | Accepted product requirements, applicable constraints and any examples expressly accepted as defining what satisfies a requirement in a particular case |
 | **02.1 Acceptance** · [`02.1-acceptance/README.md`](../02.1-acceptance/README.md) | Accepted requirements, applicable constraints and any expressly accepted defining examples from Formulation. Reusable engine facilities where needed. | Mechanism-independent evaluation definitions, including fixtures, assertions and qualitative criteria. Acceptance records their coverage and gaps. |
-| **03.0 Design** · [`03.0-design/README.md`](../03.0-design/README.md) | Accepted requirements and applicable constraints from Formulation, and authorized design decisions | Selected mechanisms, their specifications, decisions and rationale, including where the link to an accepted requirement is qualified or missing |
-| **03.1 Conformance** · [`03.1-conformance/README.md`](../03.1-conformance/README.md) | Authorized Design prescriptions, applicable Formulation requirements and constraints, and Acceptance coverage. Reusable engine facilities where needed. | Complementary mechanism-specific evaluation definitions, including fixtures, assertions and qualitative criteria. Conformance records coverage and justifies omissions, including where Acceptance already provides sufficient verification. |
-| **04 Candidate** · [`04-candidate/README.md`](../04-candidate/README.md) | Selected Design specifications and applicable requirements and constraints from Formulation | Operational realization in the staged contract, tool bridges, and consumer guides. Candidate owns the delivery mapping, artifact maintenance procedures, and known realization defects and their remediation status. |
+| **03.0 Design** · [`03.0-design/README.md`](../03.0-design/README.md) | Accepted requirements and applicable constraints from Formulation, and authorized design decisions | The complete selected solution specification: how the solution addresses applicable requirements and constraints, including any mechanisms, decisions and rationale. Links to requirements may be qualified or missing. |
+| **03.1 Conformance** · [`03.1-conformance/README.md`](../03.1-conformance/README.md) | Authorized Design specifications, applicable Formulation requirements and constraints, and Acceptance coverage. Reusable engine facilities where needed. | Complementary Design-derived evaluation definitions, including fixtures, assertions and qualitative criteria, where Acceptance coverage is insufficient for the selected Design. Conformance records coverage and justifies omissions, including where Acceptance already provides sufficient verification. |
+| **04 Candidate** · [`04-candidate/README.md`](../04-candidate/README.md) | Selected Design solution specification; applicable Formulation requirements and constraints may also be consulted directly | Operational realization in the staged contract, tool bridges, and consumer guides. Candidate owns the delivery mapping, artifact maintenance procedures, and known realization defects and their remediation status. |
 | **05 Evaluation** · [`05-evaluation/README.md`](../05-evaluation/README.md) | Definition owners supply criteria. Execution uses the selected Candidate contract and the engine. Assessment uses the identified definitions and run evidence. | The integrated evaluator's requirements and suite. Evaluation retains run evidence and its provenance, records automated and qualitative assessments, reports the aggregate outcome and pending human-review status, and consolidates findings and engineering conclusions. |
 
 The numbered-stage entry points are defined by the shared structure convention. [`docs/conventions.md` § Numbered-stage structure](conventions.md#numbered-stage-structure)
+
+## Design and realization
+
+Design determines how the selected solution addresses applicable accepted requirements and constraints. It specifies mechanisms where needed and may decide that a canonical requirement or constraint is sufficient for direct realization. Such knowledge remains canonical in Formulation; do not duplicate it in Design or invent an artificial mechanism merely to represent direct realization. A requirement's precision and the complexity of its realization are independent. Constraints apply according to their scope: constraints on engineering or design choices do not necessarily become consumer instructions.
+
+Ambiguity affecting required behavior must be resolved through the responsible upstream knowledge owner, not implicitly by Design or Candidate. Design is the principal realization interface for Candidate, which must not independently determine how otherwise-unaddressed requirements are satisfied. Candidate may consult applicable Formulation knowledge directly and retains realization and implementation discretion within established decisions and authorization.
+
+Engineering relationships can be many-to-many: several requirements may inform one mechanism, and a requirement may be addressed in several ways. A Candidate property can correspond directly to a requirement, and an evaluation can inspect it against that requirement, even when Design is the principal realization interface.
+
+The existing Design remains established despite incomplete independent requirements traceability. This responsibility describes the intended architecture, not proof that existing artifacts already address every applicable requirement. Missing relationships remain explicit.
+
+## Evaluation definitions
+
+Acceptance derives expectations from accepted requirements and constraints independently of selected mechanisms and Candidate wording. It independently pursues feasible coverage of applicable requirements and constraints, even when Conformance supplies checks. Design cannot redefine accepted requirements or weaken Acceptance expectations to accommodate the selected solution.
+
+Conformance derives complementary expectations from the selected Design and applicable requirements where Acceptance coverage is insufficient for the selected Design. It determines whether additional mechanism-specific checks are unnecessary given the actual applicable Acceptance coverage. The distinction between Acceptance and Conformance is the source and purpose of their expectations, not their granularity or level of abstraction: Acceptance may inspect an exact artifact property, and Conformance may assess broad behavior.
 
 ## Shared evaluation engine
 
@@ -30,7 +48,7 @@ The engine provides workspace preparation, agent and process execution, observat
 
 Evaluation selects the cases, sets their execution order and binds the applicable definitions, including those from Acceptance and Conformance, to a particular Candidate. It uses the engine to execute the cases and assesses the resulting evidence. [`05-evaluation/docs/framework-design.md` § Contract injection and fixture inputs](../05-evaluation/docs/framework-design.md#contract-injection-and-fixture-inputs)
 
-The project maps the stage responsibilities to the three BDD practices in [`docs/pipeline.md` § Applying the three practices](pipeline.md#applying-the-three-practices).
+The project maps the stage responsibilities to the three BDD practices in [`docs/methodology.md` § Applying the three practices](methodology.md#applying-the-three-practices).
 
 ## Direction of stage references
 

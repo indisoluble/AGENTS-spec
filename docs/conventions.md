@@ -1,6 +1,6 @@
 # Shared engineering conventions
 
-This is the common discovery point for generally applicable engineering conventions and their known alternatives. Mandatory conventions apply directly wherever relevant; stages do not need to adopt or restate them. Recommended conventions are preferred where suitable. Stages may adopt them by reference or choose more appropriate alternatives, and establish specialized conventions within their responsibilities. The shared methodology governs the selection and evolution of conventions. [`docs/pipeline.md` § Engineering conventions](pipeline.md#engineering-conventions)
+This is the common discovery point for generally applicable engineering conventions and their known alternatives. Mandatory conventions apply directly wherever relevant; stages do not need to adopt or restate them. Recommended conventions are preferred where suitable. Stages may adopt them by reference or choose more appropriate alternatives, and establish specialized conventions within their responsibilities. The shared methodology governs the selection and evolution of conventions. [`docs/methodology.md` § Engineering conventions](methodology.md#engineering-conventions)
 
 The documentation practices below primarily address supporting engineering documentation. They may also be useful for documentation-based deliverables. Each stage determines the specialized conventions its deliverables need, subject to mandatory shared conventions, engineering principles and architectural constraints. Consumer documentation remains independent of the engineering repository. [`docs/architecture.md` § Candidate stage and consumer package](architecture.md#candidate-stage-and-consumer-package)
 
@@ -24,6 +24,12 @@ The stage `README.md` explains what the stage is: its purpose, responsibilities,
 
 This structure does not apply to the shared engine. The architecture defines stage interfaces, dependency direction and the Candidate package boundary. [`docs/architecture.md`](architecture.md)
 
+### Identification of engineering knowledge
+
+Engineering knowledge that needs to be independently referenced or traced must be identifiable unambiguously. Identifiers must remain stable wherever reasonably possible. Each owner determines the identification scheme appropriate to its knowledge.
+
+This applies to executable and non-executable artifacts. A stable path, heading, qualified name or other suitable means may suffice; use a dedicated identifier where it does not. This does not require identifiers for every artifact or paragraph, or a global numbering scheme.
+
 ### Internal references
 
 Actual Markdown destinations are relative to the referring document. In engineering documentation, display a repository-root-relative path in inline code as the label of a link to another file. Label a directory the same way, including its trailing `/`.
@@ -42,7 +48,7 @@ This restriction does not apply to temporary working records, implementation rep
 
 ### Decision records
 
-The obligation to record significant decisions belongs to the methodology. These conventions govern their representation, organization and discovery. [`docs/pipeline.md` § Recording and respecting decisions](pipeline.md#recording-and-respecting-decisions)
+The obligation to record significant decisions belongs to the methodology. These conventions govern their representation, organization and discovery. [`docs/methodology.md` § Recording and respecting decisions](methodology.md#recording-and-respecting-decisions)
 
 Significant decisions must be discoverable and preserve their scope, rationale, material alternatives, consequences and status. Record source and qualifications where material; identify unknown history rather than inventing it. Preserve events and dates where they establish decision provenance, compatibility or evidence validity. System-wide decisions belong in shared documentation. Local decisions belong with their responsible scope, including the shared engine.
 
@@ -85,6 +91,6 @@ Use [Diátaxis](https://diataxis.fr/) to organize reader-oriented documentation 
 
 Verify documentation from the intended reader's perspective: establish whether readers can locate, understand and apply the knowledge correctly, including its conditions, qualifications and limitations. For packaged documentation, check references from both staged and intended installed locations where appropriate.
 
-Semantic verification, consistency, reference integrity and architectural dependency constraints apply independently of this recommended technique. When checking dependencies, consider resources reached indirectly through shared pages as well as direct references. Documentation maintenance is ordinary engineering work: use the methodology and engineering change guidance to assess affected knowledge and verification. [`docs/pipeline.md` § Adequate validation](pipeline.md#adequate-validation) · [`docs/changing-the-contract.md`](changing-the-contract.md) · [`docs/architecture.md` § Direction of stage references](architecture.md#direction-of-stage-references)
+Semantic verification, consistency, reference integrity and architectural dependency constraints apply independently of this recommended technique. When checking dependencies, consider resources reached indirectly through shared pages as well as direct references. Documentation maintenance is ordinary engineering work: use the methodology and engineering change guidance to assess affected knowledge and verification. [`docs/methodology.md` § Adequate validation](methodology.md#adequate-validation) · [`docs/making-engineering-changes.md`](making-engineering-changes.md) · [`docs/architecture.md` § Direction of stage references](architecture.md#direction-of-stage-references)
 
 A temporary old-to-new content map can help during a substantial rewrite, but is not required.

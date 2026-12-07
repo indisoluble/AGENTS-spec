@@ -6,7 +6,21 @@ The project uses behavior-driven development (BDD) to establish the desired beha
 
 ## Development pipeline
 
-The following diagram shows how AGENTS-spec organizes this engineering work.
+AGENTS-spec separates the engineering work into seven stages with distinct responsibilities:
+
+| Stage | Fundamental responsibility |
+| --- | --- |
+| 01 Discovery | Establish objectives and explore desired behavior. |
+| 02.0 Formulation | Derive and establish accepted requirements and constraints. |
+| 02.1 Acceptance | Define how to evaluate whether accepted requirements and constraints are satisfied. |
+| 03.0 Design | Determine how applicable accepted requirements and constraints are addressed by the selected solution. |
+| 03.1 Conformance | Define complementary evaluations of the selected Design. |
+| 04 Candidate | Realize the solution specified by Design. |
+| 05 Evaluation | Execute integrated evaluations, assess evidence and draw conclusions. |
+
+These are introductory descriptions, not exhaustive stage definitions. Requirements are accepted by the requester or an authorized delegate; the Acceptance stage defines how to evaluate them.
+
+The diagram shows principal relationships between the stages, not every permissible dependency or reference.
 
 ```mermaid
 ---
@@ -20,39 +34,35 @@ config:
     curve: rounded
 ---
 flowchart TB
-  D["<b>01 Discovery</b><br/>Explore needs and questions"]
-  F["<b>02.0 Formulation</b><br/>Record the requirements<br/>the requester accepts"]
+  D["<b>01 Discovery</b>"]
+  F["<b>02.0 Formulation</b>"]
 
   subgraph Automation
-    M["<b>03.0 Design</b><br/>Select and specify<br/>mechanisms"]
-    C["<b>03.1 Conformance</b><br/>What else must we check<br/>about the selected mechanism?"]
-    A["<b>02.1 Acceptance</b><br/>How will we tell if a<br/>requirement is met?"]
-    K["<b>04 Candidate</b><br/>Stage AGENTS.md<br/>and companion files"]
-    E(["<b>05 Evaluation</b><br/>Run checks,<br/>assess evidence<br/>and draw conclusions"])
+    A["<b>02.1 Acceptance</b>"]
+    M["<b>03.0 Design</b>"]
+    C["<b>03.1 Conformance</b>"]
+    K["<b>04 Candidate</b>"]
+    E(["<b>05 Evaluation</b>"])
   end
 
-  X(["<b>Shared engine</b><br/>Reusable evaluation<br/>infrastructure"])
+  X(["<b>Shared engine</b>"])
 
   D -->|proposals| F
-  F -->|requirements and constraints| M
-  F -->|required outcomes| A
-  M -->|mechanisms to realize| K
-  M -->|mechanism prescriptions| C
+  F -->|accepted requirements and constraints| A
+  F -->|accepted requirements and constraints| M
+  M -->|selected solution specification| K
+  M -->|selected Design| C
   A -->|coverage to consider| C
-  A -->|requirements checks| E
-  K -->|artifact under evaluation| E
-  C -->|mechanism checks| E
+  A -->|requirements-derived criteria| E
+  C -->|Design-derived criteria| E
+  K -->|Candidate under evaluation| E
   E ~~~ X
   X -->|execution and evidence capture| E
 ```
 
-The seven numbered stages represent the conceptual progression of engineering work. The arrows represent dependencies between their respective outputs and activities. The work can overlap or repeat.
+The numbering expresses a conceptual progression, not a required sequence of handoffs: engineering work can overlap, repeat and reopen. Stages have distinct knowledge owners but can depend on applicable earlier stages and shared foundations. Candidate can consult requirements directly, and evaluations can inspect the Candidate against them.
 
-Discovery, Formulation and Automation correspond to the three practices of behavior-driven development. AGENTS-spec divides Automation into five independent stages, separating the definition of checks, the design and realization of the contract, and its evaluation.
-
-Acceptance defines checks to determine whether the required behavior is achieved, independently of the chosen mechanism. Conformance defines complementary checks specific to the mechanism selected in Design. Evaluation runs the integrated suite and assesses the evidence.
-
-The shared engine provides reusable evaluation infrastructure independently of the seven stages.
+Discovery, Formulation and Automation correspond to the three practices of behavior-driven development. AGENTS-spec divides Automation among five stages, separating requirements-derived evaluation expectations, the solution's design and realization, complementary Design-derived expectations, and integrated evaluation. The shared engine provides reusable evaluation infrastructure independently of the stages.
 
 ## Documentation
 
@@ -75,4 +85,4 @@ For contributors already familiar with the project, the following table provides
 | Trace an instruction to a decision | [`04-candidate/deliverables/pre_AGENTS.md`](04-candidate/deliverables/pre_AGENTS.md) · [`docs/contract-traces.md` § Contract clause index](docs/contract-traces.md#contract-clause-index) |
 | Look up where staged files are installed | [`04-candidate/docs/delivery.md` § Staged and installed files](04-candidate/docs/delivery.md#staged-and-installed-files) |
 | Maintain the Candidate artifacts | [`04-candidate/README.md`](04-candidate/README.md) |
-| Look up stage interfaces or how checks guide iteration | [`docs/architecture.md` § Stage interfaces](docs/architecture.md#stage-interfaces) · [`docs/pipeline.md` § Test-first iteration](docs/pipeline.md#test-first-iteration) |
+| Look up stage interfaces or how checks guide iteration | [`docs/architecture.md` § Stage interfaces](docs/architecture.md#stage-interfaces) · [`docs/methodology.md` § Test-first iteration](docs/methodology.md#test-first-iteration) |

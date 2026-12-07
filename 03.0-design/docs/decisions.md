@@ -1,6 +1,6 @@
 # Contract design decisions and alternatives
 
-Current choices and superseded controls are distinguished below. Shared authority ([`docs/authority.md` § Status of engineering records](../../docs/authority.md#status-of-engineering-records)) defines their status.
+Current choices and superseded controls are distinguished below. The shared decision-record conventions describe status and historical retention. [`docs/conventions.md` § Decision records](../../docs/conventions.md#decision-records)
 
 ## Architecture decisions
 

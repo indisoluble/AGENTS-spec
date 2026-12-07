@@ -6,4 +6,4 @@ Candidate realizes the selected Design in the staged operating contract, tool br
 | --- | --- |
 | Read the staged contract or the adoption guide | [`04-candidate/deliverables/pre_AGENTS.md`](deliverables/pre_AGENTS.md) · [`04-candidate/deliverables/pre_README.md`](deliverables/pre_README.md) |
 | Locate an installed file, check the package, or diagnose a delivery issue | [`04-candidate/docs/delivery.md`](docs/delivery.md) |
-| Review contract wording or either consumer guide | [`04-candidate/docs/maintaining-candidate.md`](docs/maintaining-candidate.md) |
+| Work on the Candidate artifacts | [`04-candidate/docs/README.md`](docs/README.md) |

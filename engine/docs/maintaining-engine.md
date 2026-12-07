@@ -4,4 +4,4 @@ Start with the engine requirement and the runtime component that implements it. 
 
 Supply execution substitutes through the documented interfaces. Distinguish an absent observation from an observed empty state, and an infrastructure error from a false assertion. For snapshot changes, exercise comparison and missing-byte controls before verifying the consuming case. Preserve independent negative controls, including cleanup and evidence failures.
 
-See [engine interfaces](framework-design.md#interfaces-used-by-scenarios-and-substitutes) and [engine verification](../README.md).
+See the engine interfaces ([`engine/docs/framework-design.md` § Interfaces used by scenarios and substitutes](framework-design.md#interfaces-used-by-scenarios-and-substitutes)) and engine verification ([`engine/README.md`](../README.md)).

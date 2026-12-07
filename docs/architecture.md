@@ -10,17 +10,17 @@ The seven stages are peers. Their numbering expresses conceptual progression, wi
 
 Each stage owns and maintains the knowledge and deliverables associated with its responsibilities. It may depend on its own knowledge, earlier stages and shared foundational knowledge, as specified under [*Direction of stage references*](#direction-of-stage-references).
 
-Being responsible for a requirement or design specification does not, by itself, grant authority to change it. Decision authority is defined in [`docs/authority.md`](authority.md).
-
 | Stage and entry point | Principal inputs | What the stage owns |
 | --- | --- | --- |
 | **01 Discovery** · [`01-discovery/README.md`](../01-discovery/README.md) | Requester needs, feedback, observations and established knowledge | Objectives and rationale, proposals, exploratory examples, open questions and requester conclusions |
-| **02.0 Formulation** · [`02.0-formulation/README.md`](../02.0-formulation/README.md) | Discovery records and decisions by the requester or authorized delegate | Accepted product requirements, applicable constraints and any examples expressly accepted as defining what satisfies a requirement in a particular case |
+| **02.0 Formulation** · [`02.0-formulation/README.md`](../02.0-formulation/README.md) | Discovery records and product acceptance decisions | Accepted product requirements, applicable constraints and any examples expressly accepted as defining what satisfies a requirement in a particular case |
 | **02.1 Acceptance** · [`02.1-acceptance/README.md`](../02.1-acceptance/README.md) | Accepted requirements, applicable constraints and any expressly accepted defining examples from Formulation. Reusable engine facilities where needed. | Mechanism-independent evaluation definitions, including fixtures, assertions and qualitative criteria. Acceptance records their coverage and gaps. |
 | **03.0 Design** · [`03.0-design/README.md`](../03.0-design/README.md) | Accepted requirements and applicable constraints from Formulation, and authorized design decisions | Selected mechanisms, their specifications, decisions and rationale, including where the link to an accepted requirement is qualified or missing |
 | **03.1 Conformance** · [`03.1-conformance/README.md`](../03.1-conformance/README.md) | Authorized Design prescriptions, applicable Formulation requirements and constraints, and Acceptance coverage. Reusable engine facilities where needed. | Complementary mechanism-specific evaluation definitions, including fixtures, assertions and qualitative criteria. Conformance records coverage and justifies omissions, including where Acceptance already provides sufficient verification. |
 | **04 Candidate** · [`04-candidate/README.md`](../04-candidate/README.md) | Selected Design specifications and applicable requirements and constraints from Formulation | Operational realization in the staged contract, tool bridges, and consumer guides. Candidate owns the delivery mapping, artifact maintenance procedures, and known realization defects and their remediation status. |
 | **05 Evaluation** · [`05-evaluation/README.md`](../05-evaluation/README.md) | Definition owners supply criteria. Execution uses the selected Candidate contract and the engine. Assessment uses the identified definitions and run evidence. | The integrated evaluator's requirements and suite. Evaluation retains run evidence and its provenance, records automated and qualitative assessments, reports the aggregate outcome and pending human-review status, and consolidates findings and engineering conclusions. |
+
+The numbered-stage entry points are defined by the shared structure convention. [`docs/conventions.md` § Numbered-stage structure](conventions.md#numbered-stage-structure)
 
 ## Shared evaluation engine
 
@@ -40,7 +40,7 @@ This constraint applies to Markdown links and displayed paths, executable import
 
 The engine and its documentation and tests must work with all numbered stages absent.
 
-The dependency direction does not prevent feedback from later stages. For example, if Evaluation exposes an ambiguity in a requirement, the relevant conditions and observations can be recorded in Formulation so that the requirement can be reconsidered without depending on Evaluation's artifacts. The same dependency direction applies during test-first work. [`docs/maintaining-documentation.md` § Check stage references](maintaining-documentation.md#check-stage-references)
+The dependency direction does not prevent feedback from later stages. For example, if Evaluation exposes an ambiguity in a requirement, the relevant conditions and observations can be recorded in Formulation so that the requirement can be reconsidered without depending on Evaluation's artifacts. The same dependency direction applies during test-first work.
 
 Some existing behavioral evaluation definitions provisionally owned by Conformance still depend on Candidate or Evaluation. These dependencies remain documented exceptions to the architectural constraint. [`03.1-conformance/deliverables/coverage.md` § Remaining dependency exceptions](../03.1-conformance/deliverables/coverage.md#remaining-dependency-exceptions)
 

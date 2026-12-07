@@ -2,7 +2,9 @@
 
 This document explains the selected architecture of the operating contract, including its boundaries, vocabulary and layer composition. [Detailed mechanisms](#crosscutting-concepts) keep prescriptions with their rationale.
 
-**Status: current binding design, distinct from enduring product requirements.** [`02.0-formulation/deliverables/baseline.md`](../../02.0-formulation/deliverables/baseline.md) owns accepted requirements and constraints. Shared authority ([`docs/authority.md` § Status of engineering records](../../docs/authority.md#status-of-engineering-records)) explains what the records establish about status and revision authority. Design explanations add no runtime duties beyond the delivered contract. The editorial checks ([`03.0-design/docs/design-review.md`](../docs/design-review.md)) and the illustrations ([`03.0-design/docs/design-illustrations.md`](../docs/design-illustrations.md)) support review of explanations.
+**Status: current binding design, distinct from enduring product requirements.** [`02.0-formulation/deliverables/baseline.md`](../../02.0-formulation/deliverables/baseline.md) owns accepted requirements and constraints. The acceptance record and Design decisions explain the status and limits of their respective decisions. [`02.0-formulation/docs/acceptance-record.md`](../../02.0-formulation/docs/acceptance-record.md) · [`03.0-design/docs/decisions.md`](../docs/decisions.md)
+
+Design explanations add no runtime duties beyond the delivered contract. The editorial checks ([`03.0-design/docs/design-review.md`](../docs/design-review.md)) and the illustrations ([`03.0-design/docs/design-illustrations.md`](../docs/design-illustrations.md)) support review of explanations.
 
 ## Glossary
 

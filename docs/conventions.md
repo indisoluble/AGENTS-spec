@@ -1,0 +1,90 @@
+# Shared engineering conventions
+
+This is the common discovery point for generally applicable engineering conventions and their known alternatives. Mandatory conventions apply directly wherever relevant; stages do not need to adopt or restate them. Recommended conventions are preferred where suitable. Stages may adopt them by reference or choose more appropriate alternatives, and establish specialized conventions within their responsibilities. The shared methodology governs the selection and evolution of conventions. [`docs/pipeline.md` § Engineering conventions](pipeline.md#engineering-conventions)
+
+The documentation practices below primarily address supporting engineering documentation. They may also be useful for documentation-based deliverables. Each stage determines the specialized conventions its deliverables need, subject to mandatory shared conventions, engineering principles and architectural constraints. Consumer documentation remains independent of the engineering repository. [`docs/architecture.md` § Candidate stage and consumer package](architecture.md#candidate-stage-and-consumer-package)
+
+## Mandatory conventions
+
+### Numbered-stage structure
+
+Each numbered engineering stage has at least:
+
+```text
+<stage>/
+├── README.md
+├── docs/
+│   ├── README.md
+│   └── ...
+└── deliverables/
+    └── ...
+```
+
+The stage `README.md` explains what the stage is: its purpose, responsibilities, interfaces and outputs, with navigation. The `docs/README.md` explains how engineering work is performed in the stage, including its particular practices, deliverable conventions and routes to supporting guidance. It may primarily navigate existing guidance. A stage organizes its remaining contents according to its needs.
+
+This structure does not apply to the shared engine. The architecture defines stage interfaces, dependency direction and the Candidate package boundary. [`docs/architecture.md`](architecture.md)
+
+### Internal references
+
+Actual Markdown destinations are relative to the referring document. In engineering documentation, display a repository-root-relative path in inline code as the label of a link to another file. Label a directory the same way, including its trailing `/`.
+
+For a section in another document, follow the inline-code path with ` § ` and the section's actual heading text, including its capitalization, in one clickable label. Keep distinct purposes, qualifications and identifiers that the label does not convey in the surrounding prose.
+
+Keep the existing treatment of same-document and external references. Consumer documentation displays paths relative to the intended adopting repository and installed locations, and its references remain usable without the engineering tree.
+
+### Historical references
+
+Current engineering knowledge must remain understandable and usable without reconstructing repository history. Historical references may supplement maintained knowledge, but must not substitute for it or establish operative dependencies.
+
+Maintained engineering documentation may reference historical commits reachable from `master`. It must not reference commits exclusive to unmerged branches, which may disappear when branches are rebased or squashed. Apply the same durability rule to trees, blobs and historical file revisions: use ones reachable from `master`, not ones exclusive to unmerged branches.
+
+This restriction does not apply to temporary working records, implementation reports or review discussions.
+
+### Decision records
+
+The obligation to record significant decisions belongs to the methodology. These conventions govern their representation, organization and discovery. [`docs/pipeline.md` § Recording and respecting decisions](pipeline.md#recording-and-respecting-decisions)
+
+Significant decisions must be discoverable and preserve their scope, rationale, material alternatives, consequences and status. Record source and qualifications where material; identify unknown history rather than inventing it. Preserve events and dates where they establish decision provenance, compatibility or evidence validity. System-wide decisions belong in shared documentation. Local decisions belong with their responsible scope, including the shared engine.
+
+Use the following conventional statuses:
+
+- **Proposed:** a concrete choice awaiting decision.
+- **Accepted:** a choice authorized within its recorded scope.
+- **Rejected:** an explicitly declined proposal.
+- **Superseded:** an earlier accepted choice replaced wholly or partially.
+
+Decision status and implementation status are independent: an accepted decision may remain unimplemented, and existing implementation does not itself establish acceptance. Record partial acceptance, agreement in principle, implementation progress and other material qualifications. These statuses do not require a formal decision lifecycle or a general backlog.
+
+Retain consequential rejected and superseded decisions, their rationale, material alternatives and successor relationships. Identify which provisions were superseded and which remain applicable. Correct editorial inaccuracies without rewriting historical decisions as though subsequent thinking existed originally. Current specifications must be understandable without reconstructing those decisions. Obsolete development narratives may be retired once their lasting knowledge is preserved at its current owner.
+
+Make relevant records discoverable without processing an entire historical collection, and consult the records relevant to the work. Collections may be reorganized as they grow; no particular archive or index is required. The aim is to minimize the knowledge processed for a task, not the knowledge retained by the project.
+
+The current collection of system-wide records is [`docs/decisions.md`](decisions.md). Each scope may organize its own records as appropriate; no shared filename is prescribed.
+
+## Recommended conventions
+
+### Requirements notation
+
+For textual requirements, prefer [EARS](https://alistairmavin.com/ears/) where its patterns suit the knowledge being expressed. Other precise representations, including ordinary prose, may be more appropriate. The responsible scope selects the notation for its deliverables.
+
+### Decision representation
+
+Prefer [architecture decision records (ADRs)](https://cognitect.com/blog/2011/11/15/documenting-architecture-decisions) for significant engineering decisions. A durable record alongside a specification or within a scope's architecture is an alternative when it meets the decision-record requirements above. Related choices may share a record; a separate file or template is not required.
+
+### Reader-oriented documentation
+
+Identify what the intended reader needs to know or accomplish, and provide the knowledge needed at an appropriate level of detail. Keep interpretation-essential rationale with the knowledge it explains; link to the responsible owner for detailed decisions, risks or limitations.
+
+Organize documentation according to knowledge ownership, reader needs and maintenance relationships. Keep related knowledge together where appropriate and separate it when it serves distinct purposes or evolves independently. Create documents, directories and indexes when they provide concrete navigation or maintenance benefits.
+
+Prefer descriptive filenames and headings. Lowercase hyphenated Markdown filenames are recommended, except where a particular filename is independently required.
+
+Use [Diátaxis](https://diataxis.fr/) to organize reader-oriented documentation and guides according to their purposes, and [arc42](https://arc42.org/overview/) to identify relevant architectural documentation concerns. Apply the useful parts rather than creating empty sections or a parallel hierarchy.
+
+### Verifying documentation
+
+Verify documentation from the intended reader's perspective: establish whether readers can locate, understand and apply the knowledge correctly, including its conditions, qualifications and limitations. For packaged documentation, check references from both staged and intended installed locations where appropriate.
+
+Semantic verification, consistency, reference integrity and architectural dependency constraints apply independently of this recommended technique. When checking dependencies, consider resources reached indirectly through shared pages as well as direct references. Documentation maintenance is ordinary engineering work: use the methodology and engineering change guidance to assess affected knowledge and verification. [`docs/pipeline.md` § Adequate validation](pipeline.md#adequate-validation) · [`docs/changing-the-contract.md`](changing-the-contract.md) · [`docs/architecture.md` § Direction of stage references](architecture.md#direction-of-stage-references)
+
+A temporary old-to-new content map can help during a substantial rewrite, but is not required.

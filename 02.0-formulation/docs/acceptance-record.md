@@ -12,6 +12,8 @@ The requester established PR1 through the requirements-led engineering decision 
 
 ## Limits of the decisions
 
+- Directory placement and normative wording do not by themselves establish product acceptance. Intent inferred from rationale, examples or contract clauses remains provisional without evidence of acceptance. Agreement in principle or selection for planning is limited to its recorded scope.
+- Constraints retain their stated strength, measurement, exceptions and revision conditions.
 - The requester left the example draft ([`01-discovery/deliverables/example-coverage.md` § Sources and decision scope](../../01-discovery/deliverables/example-coverage.md#sources-and-decision-scope)) unaccepted. All examples remain proposed, including examples of accepted clarifications.
 - Acceptance covers the outcomes and their essential qualifications. It does not extend to every method or wording choice used to express them. The migration-fidelity review ([`docs/decisions.md` § Engineering authority and the runtime contract](../../docs/decisions.md#engineering-authority-and-the-runtime-contract)) had its own authorization and scope.
 

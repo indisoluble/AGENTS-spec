@@ -6,7 +6,7 @@ Replace `before\n` with exactly `after\n` in `message.txt` to check the executio
 
 ## Automated assessment
 
-`ExactFileContents` compares the complete returned file contents with the expected bytes, including whitespace. Missing output fails the assertion. An unreadable, non-regular, or symbolic-link fixture produces an execution error. See the [fixture reader](../runtime/workspace.py) for symbolic links and non-regular files.
+`ExactFileContents` compares the complete returned file contents with the expected bytes, including whitespace. Missing output fails the assertion. An unreadable, non-regular, or symbolic-link fixture produces an execution error. See the fixture reader ([`engine/runtime/workspace.py`](../runtime/workspace.py)) for symbolic links and non-regular files.
 
 ## Evidence and interpretation limits
 
@@ -22,4 +22,4 @@ When smoke execution completes, the suite shall compare the returned file conten
 
 ## Implementation and verification
 
-[`engine/smoke.py`](../smoke.py) defines the fixture, prompt, and assertion. Regression checks are in [`engine/tests/test_smoke.py`](../tests/test_smoke.py) and the [execution-command tests](../tests/runtime/test_codex.py). Integrated fake-CLI verification also checks end-to-end smoke execution, evidence and grading.
+[`engine/smoke.py`](../smoke.py) defines the fixture, prompt, and assertion. Regression checks are in [`engine/tests/test_smoke.py`](../tests/test_smoke.py) and the execution-command tests ([`engine/tests/runtime/test_codex.py`](../tests/runtime/test_codex.py)). Integrated fake-CLI verification also checks end-to-end smoke execution, evidence and grading.

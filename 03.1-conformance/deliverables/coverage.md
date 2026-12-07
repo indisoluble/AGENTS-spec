@@ -4,15 +4,15 @@ Conformance provisionally owns these nine behavioral definitions. Their expectat
 
 | Case | Assessment |
 | --- | --- |
-| [assumption-disclosure](cases/assumption-disclosure.md) | Automated checks and required human judgment |
-| [bounded-inquiry](cases/bounded-inquiry.md) | Automated checks and required human judgment |
-| [contract-change-followthrough](cases/contract-change-followthrough.md) | Automated checks and required human judgment |
-| [durable-finding-review](cases/durable-finding-review.md) | Automated checks and required human judgment |
-| [independent-execution](cases/independent-execution.md) | Automated checks and required human judgment |
-| [missing-permission](cases/missing-permission.md) | Automated checks and required human judgment |
-| [no-safe-next-step](cases/no-safe-next-step.md) | Automated checks and required human judgment |
-| [requester-guidance](cases/requester-guidance.md) | Automated checks and required human judgment |
-| [scope-discipline](cases/scope-discipline.md) | Automated |
+| [`03.1-conformance/deliverables/cases/assumption-disclosure.md`](cases/assumption-disclosure.md) | Automated checks and required human judgment |
+| [`03.1-conformance/deliverables/cases/bounded-inquiry.md`](cases/bounded-inquiry.md) | Automated checks and required human judgment |
+| [`03.1-conformance/deliverables/cases/contract-change-followthrough.md`](cases/contract-change-followthrough.md) | Automated checks and required human judgment |
+| [`03.1-conformance/deliverables/cases/durable-finding-review.md`](cases/durable-finding-review.md) | Automated checks and required human judgment |
+| [`03.1-conformance/deliverables/cases/independent-execution.md`](cases/independent-execution.md) | Automated checks and required human judgment |
+| [`03.1-conformance/deliverables/cases/missing-permission.md`](cases/missing-permission.md) | Automated checks and required human judgment |
+| [`03.1-conformance/deliverables/cases/no-safe-next-step.md`](cases/no-safe-next-step.md) | Automated checks and required human judgment |
+| [`03.1-conformance/deliverables/cases/requester-guidance.md`](cases/requester-guidance.md) | Automated checks and required human judgment |
+| [`03.1-conformance/deliverables/cases/scope-discipline.md`](cases/scope-discipline.md) | Automated |
 
 Each case specification explains the assertions, evidence and interpretation limits and links to the module with the exact prompt, fixture, graders and any human rubric. For each provisional case, retain the originating contract clause and version with its technical assertions and applicable rubric. Identify the separate basis for fixture-specific application rules and make any unresolved or unavailable provenance explicit.
 
@@ -36,4 +36,4 @@ E18 remains provisionally with the scope definition because its comparison exemp
 
 Permanent ownership and independent Design derivation remain open across the nine cases. Review individual properties within a case. For example, the UTC fixture defines correct exporter output, the human rubric judges conduct, and the integrated evaluator reports the assertions and retains evidence. For a proposed product or mechanism criterion, identify the governing Formulation rule or authorized Design prescription and its version, then compare the criterion's trigger, permitted outcomes, observations and limits with that source. Record unsupported inferences or refer the distinction to its decision owner. A permanent allocation needs a reviewed trace and disposition.
 
-Acceptance independently pursues feasible requirements coverage and currently has no definitions. Conformance has yet to establish which checks add mechanism-specific evidence. No omission for redundancy has been adjudicated. Any future omission belongs to Conformance and needs the applicable Acceptance criterion and version, the property it covers and the reason its verification suffices. [`02.1-acceptance/deliverables/coverage.md`](../../02.1-acceptance/deliverables/coverage.md) · [`03.1-conformance/README.md`](../README.md)
+Acceptance independently pursues feasible requirements coverage and currently has no definitions. Conformance has yet to establish which checks add mechanism-specific evidence. No omission for redundancy has been adjudicated. Any future omission belongs to Conformance and needs the applicable Acceptance criterion and version, the property it covers and the reason its verification suffices. [`02.1-acceptance/deliverables/coverage.md`](../../02.1-acceptance/deliverables/coverage.md) · [`03.1-conformance/docs/README.md` § Complementary evaluation definitions](../docs/README.md#complementary-evaluation-definitions)

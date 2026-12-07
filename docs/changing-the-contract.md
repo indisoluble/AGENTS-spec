@@ -6,19 +6,19 @@ Engineering changes may affect knowledge and deliverables across several stages.
 
 Determine what needs to change, distinguishing the knowledge itself from the artifacts in which it is represented or realized.
 
-Identify its canonical owner according to the engineering responsibilities established in the architecture and the knowledge ownership conventions. [`docs/architecture.md` § Stage interfaces](architecture.md#stage-interfaces) · [`docs/documentation.md` § Choosing the owner](documentation.md#choosing-the-owner)
+Identify its canonical owner according to the engineering responsibilities established in the architecture and the knowledge ownership principle. [`docs/architecture.md` § Stage interfaces](architecture.md#stage-interfaces) · [`docs/pipeline.md` § Canonical knowledge ownership](pipeline.md#canonical-knowledge-ownership)
 
-Where the change concerns an established decision or specification, consider its applicable version, status, scope and qualifications. [`docs/authority.md` § Status of engineering records](authority.md#status-of-engineering-records)
+Where the change concerns an established decision or specification, consider its applicable version, status, scope and qualifications. [`docs/pipeline.md` § Recording and respecting decisions](pipeline.md#recording-and-respecting-decisions)
 
 ## Assess and address the consequences of a change
 
-Follow the engineering relationships to identify knowledge and deliverables that depend on the affected knowledge.
+Follow the engineering relationships to identify knowledge and deliverables that depend on the affected knowledge, including known direct dependents whose assumptions are implicit or unlinked.
 
-Assess whether each dependent remains valid. Distinguish changes to meaning or behavior from changes to representation or location. A dependency does not necessarily imply a required modification.
+Assess whether each dependent remains valid, including relevant conditions, exceptions and evidence qualifications. Distinguish changes to meaning or behavior from changes to representation or location. A dependency does not necessarily imply a required modification.
 
 Update affected knowledge and deliverables, preserving behavior, meaning, interfaces and guarantees outside the intended scope of the change. Continue examining dependents wherever a change has further consequences.
 
-Distinguish requirement acceptance, mechanism selection, implementation authorization and release permission. Identifying a necessary change does not establish authorization to perform it. [`docs/authority.md` § Development decisions](authority.md#development-decisions)
+Distinguish requirement acceptance, mechanism selection, implementation authorization and release permission. Identifying a necessary change does not establish authorization to perform it.
 
 Identify and exercise the applicable verification according to the engineering methodology. Record consequential inconsistencies and verification gaps that remain unresolved. [`docs/pipeline.md` § Test-first iteration](pipeline.md#test-first-iteration) · [`docs/pipeline.md` § Adequate validation](pipeline.md#adequate-validation)
 

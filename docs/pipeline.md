@@ -1,4 +1,4 @@
-# Developing the contract with BDD
+# Engineering methodology
 
 Behavior-driven development (BDD) uses concrete examples to establish a shared understanding of the desired behavior. Agreed examples are documented and automated as tests to guide implementation through short feedback cycles.
 
@@ -20,7 +20,7 @@ Express agreed behavior as precise rules and distinguishing examples suitable fo
 
 Review conditions and exceptions not covered by the examples before accepting a requirement.
 
-Proposals remain open until the requester or authorized delegate accepts them. Acceptance of a rule does not automatically establish its illustrative examples as defining correct behavior.
+Proposals remain open until accepted as requirements. Acceptance of a rule does not automatically establish its illustrative examples as defining correct behavior.
 
 The accepted product requirements, applicable constraints and any examples expressly accepted as defining correct behavior are recorded in [`02.0-formulation/deliverables/baseline.md`](../02.0-formulation/deliverables/baseline.md).
 
@@ -81,11 +81,46 @@ Assess the sufficiency of the evidence obtained. Identify failed, unavailable or
 
 Validation failures and implementation difficulties do not justify weakening requirements or evaluation criteria merely to obtain passing results.
 
+## Canonical knowledge ownership
+
+Determine the owner of engineering knowledge from its responsibility and scope, regardless of whether the knowledge is represented in documentation, code, tests, fixtures, configuration or another artifact. The architecture defines the responsibilities of the engineering system. [`docs/architecture.md` § Stage interfaces](architecture.md#stage-interfaces)
+
+Prefer reuse, references or derivation over independently maintained duplication. Requirements, evaluation expectations, mechanism specifications and implementations can coexist as distinct representations serving different responsibilities. Necessary copies are also appropriate when their canonical ownership and maintenance relationships are clear.
+
+Do not introduce abstractions merely because artifacts resemble one another, or create Markdown representations solely to duplicate knowledge already maintained adequately elsewhere. Do not impose a universal precedence among artifact types.
+
+## Appropriate documentation
+
+Document engineering knowledge to the extent warranted by its significance, complexity and consequences. Maintain consistency between engineering artifacts and their associated documentation, respecting canonical knowledge ownership and established decisions.
+
+## Recording and respecting decisions
+
+Record significant engineering decisions and preserve their rationale. Record proposals before a decision is made when doing so supports informed decision-making or preserves consequential engineering knowledge. An established significant decision requires a durable record even when implementation is deferred. Routine implementation choices and exploratory discussions do not necessarily require separate records.
+
+Respect established decisions as made. Do not extend, restrict or reinterpret them without authorization.
+
+The shared conventions describe how decisions are represented, organized and discovered. [`docs/conventions.md` § Decision records](conventions.md#decision-records)
+
+## Engineering conventions
+
+Select conventions in this order of preference:
+
+1. Follow applicable mandatory shared conventions.
+2. Prefer suitable recommended shared conventions.
+3. Where no suitable shared convention exists, prefer recognized external standards or established engineering practices.
+4. Establish a project-specific convention where existing alternatives are unsuitable.
+
+This order is not a mandatory investigation procedure. It does not replace the BDD methodology or the guidance for methodological departures below.
+
+Establish a generally applicable convention as a shared recommendation when it is introduced, even if initially used by one stage. Specialized conventions remain with their responsible scopes. When a stage adopts a generally applicable alternative to a shared recommendation, make the alternative discoverable alongside that recommendation. [`docs/conventions.md`](conventions.md)
+
+Reconsider shared recommendations when engineering experience suggests an alternative may better suit AGENTS-spec, rather than judging by technical superiority or the number of stages using it alone. Replacing a shared recommendation requires a requester decision; replacement does not automatically require migrating existing artifacts.
+
 ## Resolving methodological questions
 
 Where AGENTS-spec has not established a methodological practice, follow [Cucumber's reference BDD practices](https://cucumber.io/docs/bdd/).
 
-Where reference BDD provides no applicable guidance, draw on established engineering practices. Resolve the question proportionately to its significance, respecting the applicable decision authority ([`docs/authority.md` § Development decisions](authority.md#development-decisions)).
+Where reference BDD provides no applicable guidance, draw on established engineering practices. Resolve the question proportionately to its significance, respecting established decisions and the scope of the work.
 
 Before adopting a new departure from an applicable reference BDD practice, document:
 

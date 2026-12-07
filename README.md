@@ -6,9 +6,9 @@ The project uses behavior-driven development (BDD) to establish the desired beha
 
 ## Development pipeline
 
-BDD combines three practices. *Discovery* explores the desired behavior through concrete examples. *Formulation* turns the agreed behavior into precise requirements. *Automation* turns those requirements into checks that guide development and show whether it succeeds.
+In [reference BDD](https://cucumber.io/docs/bdd/), people build shared understanding through three iterative practices. *Discovery* explores desired behavior through concrete examples. *Formulation* documents agreed examples precisely enough to automate and checks that they express the intended behavior. *Automation* connects them to the system as tests and develops the implementation they describe, using the tests for feedback.
 
-AGENTS-spec divides this work into seven stages. Each stage has its own responsibility, summarized here as the question it answers or the task it performs:
+AGENTS-spec applies these practices to developing an operating contract, recording accepted requirements and distinguishing exploratory examples from those expressly accepted as defining correct behavior. The requester is currently its sole human contributor and decision-maker; discussion and AI assistance can support exploration without introducing additional decision-making roles. Seven stages maintain the knowledge needed for the work, each with its own responsibility:
 
 | Stage | Fundamental question or task |
 | --- | --- |
@@ -20,7 +20,7 @@ AGENTS-spec divides this work into seven stages. Each stage has its own responsi
 | 04 Candidate | Produce the contract and its supporting files according to the design. |
 | 05 Evaluation | Run the checks, assess the evidence and draw conclusions. |
 
-The requester, or a delegate they authorize, accepts the requirements, and Formulation records them. Despite its name, the Acceptance stage does not accept requirements: it defines how to check whether they are met. In this overview, *requirements* also covers the constraints that apply.
+The requester accepts the requirements, and Formulation records them. Despite its name, the Acceptance stage does not accept requirements: it defines how to check whether they are met. In this overview, *requirements* also covers the constraints that apply.
 
 Design defines the solution, and Candidate realizes it in the files delivered to consumers. Defining the solution does not mean adding something new for every requirement: some requirements can be realized directly as stated, while others need a mechanism, such as a procedure the agent follows.
 
@@ -90,3 +90,4 @@ For contributors already familiar with the project, the following table provides
 | Look up where staged files are installed | [`04-candidate/docs/delivery.md` § Staged and installed files](04-candidate/docs/delivery.md#staged-and-installed-files) |
 | Maintain the Candidate artifacts | [`04-candidate/README.md`](04-candidate/README.md) |
 | Look up stage interfaces or how checks guide iteration | [`docs/architecture.md` § Stage interfaces](docs/architecture.md#stage-interfaces) · [`docs/methodology.md` § Test-first iteration](docs/methodology.md#test-first-iteration) |
+| Change established knowledge or investigate a finding | [`docs/methodology.md` § Changing established engineering knowledge](docs/methodology.md#changing-established-engineering-knowledge) · [`docs/methodology.md` § Investigating and addressing findings](docs/methodology.md#investigating-and-addressing-findings) |

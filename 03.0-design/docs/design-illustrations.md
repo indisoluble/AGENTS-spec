@@ -2,7 +2,7 @@
 
 These 28 situations illustrate distinctions in the current design. Use them to look up an interaction or to review an explanation ([`03.0-design/docs/design-review.md` § Meaning and evidence checks](design-review.md#meaning-and-evidence-checks)).
 
-The illustrations are non-normative and their role in requirements-led work remains open. To explore whether a distinction should endure, start with the Discovery decision record and related proposals ([`01-discovery/deliverables/open-questions.md`](../../01-discovery/deliverables/open-questions.md)). Only a requester or authorized delegate can accept a particular example as defining, and Formulation records that decision ([`02.0-formulation/docs/maintaining-formulation.md` § Determine whether an example defines the rule](../../02.0-formulation/docs/maintaining-formulation.md#determine-whether-an-example-defines-the-rule)). These illustrations establish neither coverage nor results.
+The illustrations are non-normative and their role in requirements-led work remains open. To explore whether a distinction should endure, start with the Discovery decision record and related proposals ([`01-discovery/deliverables/open-questions.md`](../../01-discovery/deliverables/open-questions.md)). Only the requester can accept a particular example as defining, and Formulation records that decision ([`02.0-formulation/docs/maintaining-formulation.md` § Determine whether an example defines the rule](../../02.0-formulation/docs/maintaining-formulation.md#determine-whether-an-example-defines-the-rule)). These illustrations establish neither coverage nor results.
 
 | Scenario | Design distinction to assess |
 | --- | --- |

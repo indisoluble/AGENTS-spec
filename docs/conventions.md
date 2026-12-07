@@ -1,15 +1,34 @@
 # Shared engineering conventions
 
-This document is the common place to find generally applicable engineering conventions and their known alternatives. Shared conventions are either mandatory or recommended:
+Engineering work crosses knowledge owners: a contributor may move from a requirement to its evaluation, or from a specification to the decision that explains it. Shared conventions make such work recognizable and navigable without requiring every stage to solve the same recurring choices independently. This document maintains those conventions, their known alternatives, and how they are selected, applied and evolved.
+
+Some conventions need to hold across the system for its knowledge to remain usable; others offer a useful default whose suitability depends on the work. The distinction preserves common guarantees without forcing every kind of artifact into the same representation:
 
 - **Mandatory conventions** apply directly wherever relevant; stages do not need to adopt or restate them.
 - **Recommended conventions** are preferred where suitable. Stages may adopt them by reference or choose more appropriate alternatives.
 
-Stages may also establish specialized conventions within their responsibilities. The shared methodology governs the selection and evolution of conventions. [`docs/methodology.md` § Engineering conventions](methodology.md#engineering-conventions)
-
 The documentation practices below primarily address supporting engineering documentation. They may also be useful for documentation-based deliverables. Each stage determines the specialized conventions its deliverables need, subject to mandatory shared conventions, engineering principles and architectural constraints. Consumer documentation remains independent of the engineering repository. [`docs/architecture.md` § Candidate stage and consumer package](architecture.md#candidate-stage-and-consumer-package)
 
+## Selecting and evolving conventions
+
+The purpose of selection is to find a suitable way to perform the work while preserving the guarantees shared knowledge relies on. Use this order of preference:
+
+1. Follow applicable mandatory shared conventions.
+2. Prefer suitable recommended shared conventions.
+3. Where no suitable shared convention exists, prefer recognized external standards or established engineering practices.
+4. Establish a project-specific convention where existing alternatives are unsuitable.
+
+This is a preference order, not a mandatory investigation procedure. A specialized convention concerns a particular scope or kind of knowledge; specialization does not place it below generally applicable conventions in this order. Stages may establish specialized conventions within their responsibilities.
+
+Selection also determines where a convention should be maintained. Specialized conventions remain with their responsible scopes. Establish a generally applicable convention as a shared recommendation when it is introduced, even if only one stage initially uses it. When a stage adopts a generally applicable alternative to a shared recommendation, make the alternative discoverable alongside that recommendation. A contributor should not have to consult a later stage to learn which generally applicable choices are available.
+
+Experience may reveal that an alternative would better suit AGENTS-spec than an established recommendation. Reconsider shared recommendations on that basis, rather than judging by technical superiority or the number of stages using an alternative alone. A stage's freedom to choose a suitable alternative does not itself replace the shared recommendation: replacement requires a requester decision. Nor does replacement automatically require migrating existing artifacts.
+
+These choices concern conventions, not the adoption of a different development methodology. The provisions for resolving methodological questions and authorizing departures remain in [`docs/methodology.md` § Resolving methodological questions](methodology.md#resolving-methodological-questions).
+
 ## Mandatory conventions
+
+The following conventions keep ownership boundaries, references and decision history usable across stages. Their obligations apply even when a stage chooses different recommended practices.
 
 ### Numbered-stage structure
 
@@ -80,6 +99,8 @@ Make relevant records discoverable without processing an entire historical colle
 
 ## Recommended conventions
 
+Within those shared guarantees, the following recommendations offer established ways to express requirements, preserve decisions and communicate engineering knowledge. Their suitability, rather than uniformity for its own sake, determines their use.
+
 ### Requirements notation
 
 For textual requirements, prefer [EARS](https://alistairmavin.com/ears/) where its patterns suit the knowledge being expressed. Other precise representations, including ordinary prose, may be more appropriate. The responsible scope selects the notation for its deliverables.
@@ -102,6 +123,6 @@ Use [Diátaxis](https://diataxis.fr/) to organize reader-oriented documentation 
 
 Verify documentation from the intended reader's perspective: establish whether readers can locate, understand and apply the knowledge correctly, including its conditions, qualifications and limitations. For packaged documentation, check references from both staged and intended installed locations where appropriate.
 
-Semantic verification, consistency, reference integrity and architectural dependency constraints apply independently of this recommended technique. When checking dependencies, consider resources reached indirectly through shared pages as well as direct references. Documentation maintenance is ordinary engineering work: use the methodology and engineering change guidance to assess affected knowledge and verification. [`docs/methodology.md` § Adequate validation](methodology.md#adequate-validation) · [`docs/making-engineering-changes.md`](making-engineering-changes.md) · [`docs/architecture.md` § Direction of stage references](architecture.md#direction-of-stage-references)
+Semantic verification, consistency, reference integrity and architectural dependency constraints apply independently of this recommended technique. When checking dependencies, consider resources reached indirectly through shared pages as well as direct references. Documentation maintenance is ordinary engineering work: use the methodology to assess affected knowledge and verification. [`docs/methodology.md` § Changing established engineering knowledge](methodology.md#changing-established-engineering-knowledge) · [`docs/methodology.md` § Adequate validation](methodology.md#adequate-validation) · [`docs/architecture.md` § Direction of stage references](architecture.md#direction-of-stage-references)
 
 A temporary old-to-new content map can help during a substantial rewrite, but is not required.

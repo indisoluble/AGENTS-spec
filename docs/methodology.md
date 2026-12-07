@@ -1,58 +1,52 @@
 # Engineering methodology
 
-Behavior-driven development (BDD) uses concrete examples to establish a shared understanding of the desired behavior. Agreed examples are documented and automated as tests to guide implementation through short feedback cycles.
+Developing AGENTS-spec means working out what behavior the operating contract should promote, expressing instructions that support it, and establishing what those instructions actually achieve. Behavior-driven development (BDD) connects these concerns through concrete examples: exploring a situation makes expectations discussable, documenting the agreed example makes them precise, and automating it lets the expectation guide implementation and provide repeatable feedback.
 
-AGENTS-spec adapts [Cucumber's three iterative practices](https://cucumber.io/docs/bdd/#three-practices)—Discovery, Formulation and Automation—to the seven engineering stages introduced in [`README.md` § Development pipeline](../README.md#development-pipeline). This document explains how engineering work is approached and performed across those stages. Their precise responsibilities and interfaces are defined in [`docs/architecture.md` § Stage interfaces](architecture.md#stage-interfaces).
+AGENTS-spec adopts [Cucumber's reference BDD practices](https://cucumber.io/docs/bdd/) rather than defining its own development cycle. Reference BDD enhances an existing development process with three practices—Discovery, Formulation and Automation—exercised in small, rapid iterations, returning to an earlier practice whenever more information is needed. It emphasizes collaboration across roles so that the people imagining and delivering a system build a shared understanding of the problem, and it produces documentation that is automatically checked against the system's behavior.
+
+Intuitively, the work resembles a loop: decide what we want, define how we will check it, develop or adapt the solution, run the checks, learn from what they show, and revisit what we want in light of that learning. The loop conveys the purpose of the practices; it is not an additional process or a fixed sequence of activities. Learning also comes from conversation, investigation and examples before any test exists, and revisiting what we want often confirms it rather than changing it. Throughout, the work establishes and changes engineering knowledge that must remain usable.
+
+Three kinds of guidance shape that work, and this document keeps them distinct:
+
+- **Reference BDD** supplies the methodological foundation and governs wherever AGENTS-spec has not established its own practice.
+- **AGENTS-spec's application of BDD** adapts the three practices to developing an operating contract: it records accepted requirements separately from exploratory proposals, distinguishes expressly accepted defining examples, and separates expectations about requirements from expectations about the selected solution.
+- **Complementary engineering practices** keep the work manageable, its conclusions supported by adequate evidence and its knowledge maintainable.
+
+Reference BDD describes collaboration among several people. Here, the requester is the sole human contributor and decision-maker. Discovery still requires the intellectual work of exploring behavior, reasoning through examples and resolving ambiguities; it does not require multiple participants, workshops or simulated organizational roles. AI-assisted discussion can help expose questions and alternatives, but it does not supply the requester's acceptance.
+
+The seven stages introduced in [`README.md` § Development pipeline](../README.md#development-pipeline) distribute responsibility for this work; they are not seven successive methodological steps.
 
 ## Applying the three practices
 
 ### Discovery (01)
 
-Explore the desired behavior through concrete examples and counterexamples, considering normal and exceptional situations. Examine its feasibility, how it could be evaluated and what information or decisions are still missing. This helps expose ambiguities, conflicting expectations and assumptions that require clarification.
+Reference BDD calls Discovery the exploration of what the system *could* do. Its structured conversations, often discovery workshops, use real-world examples to grow shared understanding of needs, the rules that should govern behavior and the scope of the work, and reveal gaps where more information is needed.
+
+In AGENTS-spec, Discovery asks what behavior would be useful and why. Concrete examples and counterexamples make that question specific enough to reason about: under these conditions, what should the agent do, and how would a different response matter? Considering normal and exceptional situations exposes rules, conflicting expectations, assumptions and unanswered questions. Feasibility and the possibility of evaluating the behavior are part of this exploration, not concerns postponed until implementation.
+
+For example, suppose the requester has settled the consequential choices and an agent is authorized to make an easily reversible routine implementation choice. Is proceeding without asking merely permitted, or sometimes recommended or required? Could asking for approval fall short of the desired behavior even if the agent completes the work correctly? This remains an open product question, not an accepted defining example. Discovery maintains the question and its related proposals in [`01-discovery/deliverables/open-questions.md` § Routine local choices](../01-discovery/deliverables/open-questions.md#routine-local-choices) and [`01-discovery/deliverables/example-coverage.md`](../01-discovery/deliverables/example-coverage.md).
+
+Learning can therefore begin before any test exists. Discussion, investigation and examples can refine what is wanted or reveal that a decision is still needed. Neither a proposed example nor a later evaluation result can settle that decision in the requester's place.
 
 ### Formulation (02.0)
 
-Express agreed behavior as precise rules and distinguishing examples suitable for automation. Use examples to clarify how the rules apply under particular conditions and distinguish between possible interpretations.
+In reference BDD, Formulation establishes what the system *should* do: it documents agreed examples in a structured form that people can read and that can be automated, confirming that the documentation expresses the shared understanding. AGENTS-spec expresses agreed behavior as precise rules and distinguishing examples suitable for automation. Examples clarify how a rule applies under particular conditions and distinguish plausible interpretations; conditions and exceptions not covered by them must also be reviewed before accepting a requirement.
 
-Review conditions and exceptions not covered by the examples before accepting a requirement.
-
-Proposals remain open until accepted as requirements. Accepting a rule does not automatically establish its illustrative examples as defining correct behavior; an example defines correct behavior only when it is expressly accepted as doing so.
-
-The accepted product requirements, applicable constraints and any examples expressly accepted as defining correct behavior are recorded in [`02.0-formulation/deliverables/baseline.md`](../02.0-formulation/deliverables/baseline.md).
+The requester decides which requirements to accept. Formulation maintains the accepted product requirements, applicable constraints and any examples expressly accepted as defining correct behavior in [`02.0-formulation/deliverables/baseline.md`](../02.0-formulation/deliverables/baseline.md). Proposals remain open until accepted. Accepting a rule does not automatically accept its illustrative examples as defining: an example defines correct behavior only when expressly accepted as doing so. This project distinction preserves what was actually decided without discarding the value of exploratory examples.
 
 ### Automation (02.1, 03.0, 03.1, 04 and 05)
 
-Automation turns agreed behavioral expectations into executable tests that guide implementation and provide feedback. In reference BDD, these tests come from the agreed, documented examples. AGENTS-spec keeps this test-first approach while distinguishing what a requirement demands from how the selected solution meets it.
+Automation reveals what the system *actually* does. In reference BDD, each agreed, documented example is connected to the system as a test; the test initially fails because the behavior is not yet implemented, and implementation then makes it pass. The automated examples continue to guide later changes and detect regressions.
+
+AGENTS-spec keeps this test-first approach while distinguishing what a requirement demands from how the selected solution meets it. Acceptance establishes requirements-derived expectations; Design selects the solution; Conformance supplies complementary expectations about that solution; Candidate realizes it; and Evaluation runs the checks and assesses the evidence. These responsibilities work together within Automation, rather than forming separate development phases.
 
 The distinction matters because a requirement can outlast the mechanism selected to satisfy it. As a hypothetical illustration, not an accepted product example, suppose a requirement says that an agent's investigations must stay bounded. Design might select a procedure that includes announcing an investigation limit, then later replace it with a different procedure. The expectation that investigations stay bounded remains valid throughout; an expectation about announcing a limit applies only while that mechanism is selected. AGENTS-spec therefore keeps expectations derived from requirements separate from expectations about the selected solution.
 
-Contributors use the Automation stages together:
-
-- **Acceptance (02.1)** defines evaluation criteria from accepted requirements and constraints, independently of selected mechanisms and Candidate wording. It pursues coverage of all accepted product requirements and applicable constraints as far as reasonably and technically feasible, independently of checks defined elsewhere. Its criteria must respect any expressly accepted defining examples.
-- **Design (03.0)** determines how the selected solution addresses applicable accepted requirements and constraints, respecting their scope and decision authority. It specifies mechanisms where needed. Where Design decides that a requirement or constraint as recorded in Formulation is sufficient, it may rely on it directly instead (*direct realization*).
-- **Conformance (03.1)** defines complementary evaluation criteria from the selected Design and applicable requirements where Acceptance coverage is insufficient for the selected Design. Conformance alone determines which mechanism-specific checks would be redundant given the applicable Acceptance coverage and justifies their omission.
-- **Candidate (04)** realizes the selected solution specification in the staged consumer artifacts, guided by the applicable Acceptance and Conformance criteria. It may consult Formulation directly and retains appropriate discretion within established decisions and authorization.
-- **Evaluation (05)** selects and executes checks against an identified Candidate using the shared evaluation engine and assesses the resulting evidence.
-
-The work connects expectations to conclusions, rather than treating every evaluation as an automated test:
-
-- An *expectation* states what should be observed if a requirement is met or the selected Design is correctly realized. *Evaluation criteria* make it assessable through assertions or qualitative criteria.
-- An *evaluation definition* brings together the criteria and any scenario or fixtures needed to apply them. *Executable checks* automate the parts that can be run and assessed automatically.
-- Executing evaluations against a Candidate produces *evidence* of what happened. An *assessment* applies the criteria to that evidence; Evaluation draws findings and engineering conclusions from the assessments.
-
-Not every criterion can be assessed automatically. Qualified human judgment complements executable checks during test-first iteration.
-
-The architecture defines these responsibilities and their boundaries precisely. [`docs/architecture.md` § Design and realization](architecture.md#design-and-realization) · [`docs/architecture.md` § Evaluation definitions](architecture.md#evaluation-definitions)
-
-### Example: an open question
-
-An unresolved Discovery question shows why proposed behavior must remain distinct from accepted requirements. Suppose the requester has settled the consequential choices, and the agent is authorized to make an easily reversible routine implementation choice. Is proceeding without asking merely permitted, or under some conditions also recommended or even required? And would asking for approval in that situation fall short of the intended behavior, even if the agent completes the work correctly?
-
-This remains an open product question ([`01-discovery/deliverables/open-questions.md` § Routine local choices](../01-discovery/deliverables/open-questions.md#routine-local-choices)). Neither a proposed example nor an evaluation result can settle it in the requester's place or establish an accepted requirement. Discovery links proposed examples by subject ([`01-discovery/deliverables/example-coverage.md`](../01-discovery/deliverables/example-coverage.md)) to the questions and requester conclusions ([`01-discovery/deliverables/open-questions.md`](../01-discovery/deliverables/open-questions.md)).
+This division lets implementation be guided by both the required outcomes and the selected way of achieving them, without allowing the solution to redefine success. The precise responsibilities, coverage obligations and realization boundaries belong to [`docs/architecture.md` § Design and realization](architecture.md#design-and-realization) and [`docs/architecture.md` § Evaluation definitions](architecture.md#evaluation-definitions).
 
 ## Test-first iteration
 
-Test-first development establishes what is expected before implementation and uses tests to guide the work rather than merely verify its results.
+Test-first development establishes what is expected before implementation and uses tests to guide the work rather than merely verify its results. An *expectation* states what should be observed if a requirement is met or the selected Design is correctly realized. Evaluation criteria make that expectation assessable through assertions or qualitative criteria.
 
 AGENTS-spec applies this practice at two points:
 
@@ -61,51 +55,55 @@ AGENTS-spec applies this practice at two points:
 
 These points order the work for each requirement or part of the solution, not for whole stages. One increment might establish Acceptance expectations for a requirement, decide in Design how the solution addresses it, add Conformance expectations where Acceptance coverage is insufficient for that decision, realize the result in Candidate and evaluate it. Increments can overlap and repeat, and later work can reopen earlier work. This does not require completing all Acceptance work before starting Design, or all Conformance work before starting Candidate.
 
-Working incrementally does not divide responsibility for the solution. Design remains responsible for the complete specification of the selected solution and exercises that responsibility incrementally: it does not require complete upfront specification, a single comprehensive Design document, frozen handoffs, or a separate Design entry, disposition record or ADR for every requirement. Candidate need not receive specifications for every routine realization detail. When realization reaches a requirement that the selected solution does not yet address, however, deciding how to address it is Design work rather than an independent Candidate choice. [`docs/architecture.md` § Design and realization](architecture.md#design-and-realization)
+Design remains responsible for the complete selected solution while establishing it incrementally. This does not require complete upfront specification, a single comprehensive document, frozen handoffs, or a separate Design entry, disposition record or ADR for every requirement. Candidate retains appropriate realization discretion, but deciding how to address a requirement not yet addressed by the selected solution is Design work. [`docs/architecture.md` § Design and realization](architecture.md#design-and-realization)
 
 Implement executable checks as soon as technically feasible and exercise them during development to guide implementation. If the existing contract already satisfies a newly established expectation, no contract change is needed solely to satisfy that expectation.
 
-Evaluation (05) provides feedback for subsequent iterations. Its findings may reveal shortcomings in the contract, an unsuitable mechanism, an ambiguous requirement or a problem with the evaluation itself.
+Feedback can lead to revisiting an expectation, changing the solution, improving an evaluation or retaining what already works. It does not require changing requirements in every iteration. Useful feedback depends both on choosing work small enough to understand and on obtaining evidence strong enough to support its conclusions.
 
-Route findings according to [`docs/making-engineering-changes.md` § Investigate and address findings](making-engineering-changes.md#investigate-and-address-findings). Engineering findings may justify reconsidering established decisions. Examples, evaluation definitions and evaluation results do not independently establish or modify accepted requirements or selected mechanisms. Changes to established decisions require explicit direction or existing authorization covering the change.
+### Bounded engineering work
 
-Not all aspects of coding-agent behavior can be reliably assessed through executable checks. Where human assessment is necessary, define the qualitative criteria before implementation and use qualified human judgment to assess the evidence.
+Manageable increments let engineering advance while keeping the relationship between a change and its effects understandable. Organize work into focused increments, adjusting the depth of investigation, reasoning, implementation and validation to its complexity and consequences.
 
-For example, an executable check can establish that an agent produced a response, regardless of whether it asked for a missing timezone or guessed it. Human assessment is required to determine whether the agent sought clarification and deferred the dependent implementation. See [`03.1-conformance/deliverables/cases/requester-guidance.md` § Human review and interpretation](../03.1-conformance/deliverables/cases/requester-guidance.md#human-review-and-interpretation).
-
-Report what executable checks cannot establish. If the available evidence remains insufficient after review, record what remains unverified. Address the resulting verification gaps through the same finding-routing procedure.
-
-## Bounded engineering work
-
-Organize engineering work into focused, manageable increments. Adjust the depth of investigation, reasoning, implementation and validation to the complexity and consequences of the work.
-
-Keep each increment focused on its intended objective, including the changes and verification necessary to achieve it correctly and consistently. Identify consequential problems outside its scope for subsequent consideration.
+An increment's bounds serve its intended objective; they are not a reason to omit necessary consequences. Include the changes and verification needed to achieve that objective correctly and consistently, without introducing unrelated changes. Identify consequential problems outside its scope for subsequent consideration.
 
 Prefer coherent, independently reviewable increments. Record temporary inconsistencies and unfinished work that remain to be addressed. When developing executable components, maintain a working and testable state between increments wherever feasible.
 
-Correctness, completeness and consistency take precedence over minimizing the amount of work or resources consumed.
+Correctness, completeness and consistency take precedence over minimizing work or resource consumption. Proportionality concerns how much investigation and evidence the work needs, not whether an inconvenient obligation can be dropped.
 
-## Adequate validation
+### Adequate validation
 
-Validate engineering changes according to their nature, scope and consequences. Establish that the intended outcome has been achieved and that unaffected behavior and guarantees have been preserved.
+The value of an increment is not established by finishing its edits or obtaining a passing check. Validation must establish that the intended outcome has been achieved and that unaffected behavior and guarantees have been preserved, using methods appropriate to the change's nature, scope and consequences.
 
-Establish executable checks wherever reasonably and technically feasible. Exercise applicable checks frequently during development to obtain early feedback and detect regressions. Complement executable checks with other verification methods where necessary.
+An evaluation definition brings together criteria and any scenario or fixtures needed to apply them. Executable checks automate the parts that can be run and assessed automatically. Execution produces evidence of what happened; an assessment applies the criteria to that evidence. Evaluation draws findings and engineering conclusions from those assessments. Capturing a response, for example, does not by itself establish what the response means.
 
-Assess the sufficiency of the evidence obtained. Identify failed, unavailable or omitted necessary checks and distinguish pre-existing failures from those introduced by the change. Properties for which sufficient evidence is unavailable remain unverified.
+Establish executable checks wherever reasonably and technically feasible and exercise applicable checks frequently during development to obtain early feedback and detect regressions. Not every criterion can be assessed automatically, so complement executable checks with other verification methods where necessary. Where human assessment is necessary, define the qualitative criteria before implementation and use qualified human judgment to assess the evidence.
+
+For example, an executable check can establish that an agent produced a response whether it asked for a missing timezone or guessed it. Human assessment is required to determine whether the agent sought clarification and deferred the dependent implementation. This is the distinction illustrated by [`03.1-conformance/deliverables/cases/requester-guidance.md` § Human review and interpretation](../03.1-conformance/deliverables/cases/requester-guidance.md#human-review-and-interpretation), not a general exemption from automation.
+
+Assess the sufficiency and reliability of the evidence obtained, and report what executable checks cannot establish. Identify failed, unavailable or omitted necessary checks and distinguish pre-existing problems from those introduced by the change. If evidence remains insufficient after review, record the affected properties as unverified. A pass cannot support a conclusion beyond what the check and available evidence establish.
 
 Validation failures and implementation difficulties do not justify weakening requirements or evaluation criteria merely to obtain passing results.
 
-## Canonical knowledge ownership
+Validation also examines the relevant consistency of affected knowledge and artifacts, identifying outstanding inconsistencies. That is not repository-wide certification or a mandatory final documentation phase: the need to maintain knowledge arises whenever work establishes or changes it, as the next section explains. What validation reveals—a failure, an inconsistency or a gap in the evidence—becomes a finding to investigate, as described in [Investigating and addressing findings](#investigating-and-addressing-findings).
+
+## Maintaining engineering knowledge
+
+Discovery, design, implementation and evaluation all establish knowledge: an understanding of a need, a decision, a requirement, a specification, an evaluation definition or evidence about a realization. Further work may change that understanding. Keeping it usable requires knowing where it is maintained, how it relates to other knowledge, how it is communicated and why consequential choices were made.
+
+Maintain affected knowledge as it evolves. This does not require synchronizing every artifact after each individual edit. Temporary inconsistencies and unfinished work must remain explicit, and validation of an increment must check the consistency relevant to its outcome.
+
+### Canonical knowledge ownership
 
 Each piece of engineering knowledge has a canonical owner: the scope responsible for maintaining it. Knowing the owner tells contributors where the knowledge is maintained and where a change to it belongs. Determine the owner from the knowledge's responsibility and scope, regardless of whether the knowledge is represented in documentation, code, tests, fixtures, configuration or another artifact. The architecture defines the responsibilities of the engineering system. [`docs/architecture.md` § Stage interfaces](architecture.md#stage-interfaces)
 
-Ownership identifies who maintains knowledge, not who decides it. For example, Formulation owns the record of accepted product requirements, but the requester or an authorized delegate accepts them. Do not impose a universal precedence among artifact types.
+Ownership identifies who maintains knowledge, not who decides it. Formulation owns the record of accepted product requirements; the requester decides which requirements to accept. Neither a document's location nor its artifact type confers that authority. Do not impose a universal precedence among artifact types.
 
 Related knowledge can take several forms. Requirements, evaluation expectations, mechanism specifications and implementations can coexist as distinct representations serving different responsibilities. Prefer reuse, references or derivation over independently maintained duplication: separate copies of the same knowledge, maintained without clear canonical ownership or maintenance relationships, can silently diverge. Necessary copies are also appropriate when their canonical ownership and maintenance relationships are clear.
 
 Do not introduce abstractions merely because artifacts resemble one another, or create Markdown representations solely to duplicate knowledge already maintained adequately elsewhere.
 
-Maintain the relationships between engineering knowledge so that contributors can trace it backward to its origins and rationale, and forward to the dependents a change may affect. These relationships arise from the system's responsibilities and interfaces; their navigability supports understanding, investigation and change-impact analysis. Each owner maintains the actual relationships of its knowledge to applicable upstream knowledge, preserving their source scope, conditions and qualifications.
+Ownership alone does not explain the consequences of changing knowledge. A requirement can inform several expectations and parts of a solution, while one mechanism can address several requirements. Maintain these relationships so contributors can trace knowledge backward to its origins and rationale and forward to the dependents a change may affect. This traceability supports understanding, investigation and change-impact analysis. Each owner maintains the actual relationships of its knowledge to applicable upstream knowledge, preserving their source scope, conditions and qualifications.
 
 Relationships can be traversed in either direction without making earlier work depend on later stages. For example, following a requirement to the mechanism that addresses it does not make Formulation depend on Design; Design maintains that relationship to its upstream requirement.
 
@@ -117,40 +115,55 @@ Distinguish engineering relationships from three other kinds of connection:
 
 Keep missing traceability explicit; it does not invalidate an established decision.
 
-## Appropriate documentation
+### Appropriate documentation
 
-Document engineering knowledge to the extent warranted by its significance, complexity and consequences. Maintain consistency between engineering artifacts and their associated documentation, respecting canonical knowledge ownership and established decisions.
+Maintained knowledge must also be understandable to the people using it. Documentation communicates the meaning, conditions and limitations that an artifact alone may not convey. Document engineering knowledge to the extent warranted by its significance, complexity and consequences, and maintain consistency between artifacts and their associated documentation, respecting canonical ownership and established decisions.
 
 An optional integrated index may serve as a secondary representation when a demonstrated practical engineering need warrants it; the respective owners remain responsible for the relationships it represents. Organize it with the same reader-oriented guidance as other documentation. [`docs/conventions.md` § Reader-oriented documentation](conventions.md#reader-oriented-documentation)
 
-## Recording and respecting decisions
+### Recording and respecting decisions
 
-Record significant engineering decisions and preserve their rationale. Record proposals before a decision is made when doing so supports informed decision-making or preserves consequential engineering knowledge. An established significant decision requires a durable record even when implementation is deferred. Routine implementation choices and exploratory discussions do not necessarily require separate records.
+An explanation of the current solution may not preserve why it was chosen over an alternative or under which conditions that choice remains valid. Record significant engineering decisions and preserve their rationale so later work can use that knowledge rather than reconstruct it. Record proposals before a decision is made when doing so supports informed decision-making or preserves consequential engineering knowledge. An established significant decision requires a durable record even when implementation is deferred. Routine implementation choices and exploratory discussions do not necessarily require separate records.
 
 Respect established decisions as made. Do not extend, restrict or reinterpret them without authorization.
 
 The shared conventions describe how decisions are represented, organized and discovered. [`docs/conventions.md` § Decision records](conventions.md#decision-records)
 
-## Engineering conventions
+## Investigating and addressing findings
 
-Select conventions in this order of preference:
+Evaluations, reviews and investigations are how the work learns what it has actually achieved, and the knowledge described above is what that learning may change. A finding is a reason to examine what is known, not necessarily a reason to change it. Start with the available evidence: establish what it demonstrates, under which conditions and criteria, and what remains uncertain. A failing evaluation can reveal a defect, an inconsistency or an unresolved question; a passing evaluation can still leave the intended conclusion unsupported. If the evidence cannot distinguish plausible explanations, keep the finding inconclusive.
 
-1. Follow applicable mandatory shared conventions.
-2. Prefer suitable recommended shared conventions.
-3. Where no suitable shared convention exists, prefer recognized external standards or established engineering practices.
-4. Establish a project-specific convention where existing alternatives are unsuitable.
+Distinguish where a problem manifests from where its cause originates. A failure appears in Evaluation's results, but its cause may lie in the contract, the selected solution, a requirement, an evaluation definition or the execution infrastructure. Identify the affected knowledge and its canonical owner by responsibility and scope, not by the location of the symptom. The stage responsibilities are available directly in [`docs/architecture.md` § Stage interfaces](architecture.md#stage-interfaces).
 
-This order is not a mandatory investigation procedure. It does not replace the BDD methodology or the guidance for methodological departures below.
+Route the finding to that owner with its evidence and limitations. A fixture that supplies information meant to be missing calls the definition into question; an observation failure calls execution or evidence capture into question; a mismatch between specified and realized behavior concerns Design and Candidate. Unsettled product intent returns to Discovery and the requester, with Formulation maintaining any subsequently accepted requirement. These possibilities guide investigation, not a presumption that one of them must be the cause.
 
-Establish a generally applicable convention as a shared recommendation when it is introduced, even if initially used by one stage. Specialized conventions remain with their responsible scopes. When a stage adopts a generally applicable alternative to a shared recommendation, make the alternative discoverable alongside that recommendation. [`docs/conventions.md`](conventions.md)
+For example, a check that an agent produced a response to a task with a missing timezone may pass without showing whether the agent asked for clarification or guessed. Review the response and the criterion; if the necessary evidence is absent or inconclusive, report the gap rather than infer correct behavior. Further investigation or verification may be warranted without any change to the contract.
 
-Reconsider shared recommendations when engineering experience suggests an alternative may better suit AGENTS-spec, rather than judging by technical superiority or the number of stages using it alone. Replacing a shared recommendation requires a requester decision; replacement does not automatically require migrating existing artifacts.
+Findings do not independently establish or modify accepted requirements or selected mechanisms. Neither do examples, evaluation definitions or results. A finding may justify reconsidering an established decision, but changing it requires explicit direction or existing authorization covering the change. The owner maintains the affected knowledge; owning it does not confer authority to change what it establishes. Requirement acceptance, mechanism selection, implementation authorization and release permission remain separate decisions; for example, a finding may show that a requirement should change, but the change still needs the requester's acceptance.
+
+When a necessary change is identified, use [Changing established engineering knowledge](#changing-established-engineering-knowledge) to establish its authority and address its consequences. Verify any correction against the finding and applicable criteria, preserving unaffected guarantees. Identify failed, unavailable or omitted necessary checks, unresolved inconsistencies and remaining evidence gaps; insufficiently supported conclusions remain unverified. A finding that needs no change can still leave a question or limitation worth preserving.
+
+## Changing established engineering knowledge
+
+A change starts with what is being changed, not merely the file to edit. Identify the requirement, decision, specification or other knowledge concerned and its canonical owner, using responsibility and scope across documentation, code, tests, fixtures, configuration and other representations. Establish the applicable version, status, scope, conditions and qualifications before deciding what the change means. [`docs/architecture.md` § Stage interfaces](architecture.md#stage-interfaces)
+
+Separate the authority to maintain the record from the authority to change what it establishes. Respect established decisions as made: changing them requires explicit direction or existing authorization covering the change, not an inferred permission from a finding. The requester accepts requirements; Formulation records them. Requirement acceptance, mechanism selection, implementation authorization and release permission are distinct decisions. An accepted requirement change, for example, does not by itself authorize implementing or releasing every resulting change.
+
+Distinguish a semantic change from a change of representation or location. Renaming a heading without changing its meaning requires updating links, displayed labels and fragments that cite it, but does not change what the section specifies. Changing an accepted requirement can instead change what satisfies it: derived expectations, the selected solution and its realization may all need reassessment.
+
+Follow the affected knowledge back to its origins and rationale and forward to its dependents: the knowledge and deliverables that rely on it. Consider known direct dependents whose assumptions are implicit or unlinked, as well as recorded relationships; an absent correspondence does not imply an absent dependency. Assess whether each dependent remains valid under the relevant conditions, exceptions and evidence qualifications. A dependency does not necessarily require a modification.
+
+Update affected knowledge and deliverables within authorization, preserving behavior, meaning, interfaces and guarantees outside the intended scope. Continue examining dependents wherever a change has further consequences. Maintain the relevant relationships and documentation with their owners, and preserve significant decisions and their rationale. Where necessary work remains outside authorization or the increment, identify it rather than silently expanding scope or treating the inconsistency as resolved.
+
+Identify and exercise verification appropriate to the change's nature, scope and consequences. Verify the intended outcome, unaffected guarantees and relevant consistency of affected knowledge and artifacts; distinguish introduced problems from pre-existing ones. Identify failed, unavailable or omitted necessary checks, temporary inconsistencies, unfinished consequential work and remaining verification gaps. Properties lacking sufficient evidence remain unverified; do not weaken requirements or evaluation criteria to obtain a pass. [Test-first iteration](#test-first-iteration) and [Adequate validation](#adequate-validation) explain how this verification guides the work rather than merely following it.
 
 ## Resolving methodological questions
 
-Where AGENTS-spec has not established a methodological practice, follow [Cucumber's reference BDD practices](https://cucumber.io/docs/bdd/).
+Experience can raise questions about how to perform the work, as well as about the product. Reliance on an established methodology means those questions do not require inventing a new process. Where AGENTS-spec has not established a methodological practice, follow [Cucumber's reference BDD practices](https://cucumber.io/docs/bdd/).
 
 Where reference BDD provides no applicable guidance, draw on established engineering practices. Resolve the question proportionately to its significance, respecting established decisions and the scope of the work.
+
+Shared conventions support this work by making recurring choices consistent and discoverable. Their selection, applicability and evolution belong to [`docs/conventions.md` § Selecting and evolving conventions](conventions.md#selecting-and-evolving-conventions). Choosing a suitable alternative convention is not authorization to depart from the adopted methodology.
 
 Before adopting a new departure from an applicable reference BDD practice, document:
 

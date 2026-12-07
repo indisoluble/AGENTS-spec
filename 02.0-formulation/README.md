@@ -1,6 +1,6 @@
 # 02.0 — Formulation
 
-Formulation records what the requester or an authorized delegate has accepted about the product. It uses Discovery’s proposals, examples, and open questions to express the agreed behavior in the baseline, alongside applicable constraints and any expressly accepted defining examples.
+Formulation records what the requester has accepted about the product. It uses Discovery’s proposals, examples, and open questions to express the agreed behavior in the baseline, alongside applicable constraints and any expressly accepted defining examples.
 
 | Contributor task | Where to look |
 | --- | --- |

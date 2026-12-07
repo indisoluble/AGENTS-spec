@@ -8,14 +8,17 @@ The shared documentation describes the intended engineering system. Existing art
 
 After the introductory model in [`README.md` § Development pipeline](../README.md#development-pipeline), the following route builds understanding progressively. It is recommended, not a prerequisite for contributing.
 
-1. [`docs/methodology.md`](methodology.md) — Understand how engineering work is approached and performed.
-2. [`docs/architecture.md`](architecture.md) — Understand the precise responsibilities, interfaces and boundaries that support that approach.
-3. [`docs/conventions.md`](conventions.md) — Understand the shared rules and recommended practices.
+1. [`docs/methodology.md`](methodology.md) — Follow how BDD and complementary engineering practices connect desired behavior, development, evidence and the maintenance of knowledge.
+2. [`docs/architecture.md`](architecture.md) — Understand how the stages, their interfaces and the shared engine support that work while preserving independent responsibilities and the consumer boundary.
+3. [`docs/conventions.md`](conventions.md) — Understand the shared conventions that make the work recognizable and maintainable, and how to select, apply and evolve them.
 
 ## Task-oriented reference
 
 | When you need to | Where to start |
 | --- | --- |
-| Prepare or perform an engineering change | [`docs/making-engineering-changes.md`](making-engineering-changes.md) |
+| Change established engineering knowledge, including its representation or location | [`docs/methodology.md` § Changing established engineering knowledge](methodology.md#changing-established-engineering-knowledge) |
+| Investigate a finding, including a pass that leaves the intended conclusion unverified | [`docs/methodology.md` § Investigating and addressing findings](methodology.md#investigating-and-addressing-findings) |
+| Select a convention or reconsider a shared recommendation | [`docs/conventions.md` § Selecting and evolving conventions](conventions.md#selecting-and-evolving-conventions) |
+| Resolve a methodological question or propose a departure | [`docs/methodology.md` § Resolving methodological questions](methodology.md#resolving-methodological-questions) |
 | Investigate relevant decisions and their rationale | [`docs/decisions.md`](decisions.md) |
 | Consult the existing, transitional contract mappings and example sources | [`docs/contract-traces.md`](contract-traces.md) |

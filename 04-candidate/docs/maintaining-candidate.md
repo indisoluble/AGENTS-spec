@@ -2,7 +2,7 @@
 
 ## Clarify Candidate wording
 
-Editing delivered wording requires authority for the Candidate change. [`docs/making-engineering-changes.md` § Assess and address the consequences of a change](../../docs/making-engineering-changes.md#assess-and-address-the-consequences-of-a-change)
+Editing delivered wording requires authority for the Candidate change. [`docs/methodology.md` § Changing established engineering knowledge](../../docs/methodology.md#changing-established-engineering-knowledge)
 
 Find the instruction in the staged contract ([`04-candidate/deliverables/pre_AGENTS.md`](../deliverables/pre_AGENTS.md)). Use the transitional clause index ([`docs/contract-traces.md` § Contract clause index](../../docs/contract-traces.md#contract-clause-index)) to investigate its known relationships to the selected Design and accepted intent, retaining their qualifications and gaps. Read the old and proposed text on a case where the duty applies and one where an exception or permission matters. Compare who acts, what they must, should or may do, and when. For example, under §2.4 an agent must promptly explain a material uncertainty and its significance when it remains after relevant context gathering and blocks the next decision. If the request or task framing already communicated both, a second notice is unnecessary. Wording that requires a message in both cases changes the trigger.
 

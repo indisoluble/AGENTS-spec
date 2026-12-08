@@ -18,7 +18,7 @@ A requester conclusion can settle the desired outcome while the example itself r
 
 ## Proposed example suites
 
-Open a suite to read the cases. To add or change a case, follow the example maintenance procedure ([`01-discovery/docs/maintaining-discovery.md` § Add or revise a proposed example](../docs/maintaining-discovery.md#add-or-revise-a-proposed-example)).
+Open a suite to read the cases. To add or change a case, follow the example maintenance procedure ([`01-discovery/docs/practices.md` § Add or revise a proposed example](../docs/practices.md#add-or-revise-a-proposed-example)).
 
 | Subject | Namespace | Example IDs | Count |
 | --- | --- | --- | ---: |

@@ -1,4 +1,4 @@
-# Exploring behavior in Discovery
+# Discovery practices
 
 Work from a concrete situation in which the agent's behavior matters to the requester. A need, an example, an existing rule or an unanswered question can each be a starting point. Use as much structure as it takes to understand the behavior and explain what is still open. The shared methodology establishes how to apply reference BDD and resolve methodological questions. [Cucumber's Discovery workshop](https://cucumber.io/docs/bdd/discovery-workshop/) · [`docs/methodology.md` § Applying engineering practices proportionately](../../docs/methodology.md#applying-engineering-practices-proportionately) · [`docs/methodology.md` § Resolving methodological questions](../../docs/methodology.md#resolving-methodological-questions)
 
@@ -8,7 +8,7 @@ Describe what the requester experienced, what they wanted to achieve and why the
 
 When feedback prompts the question, record what was tried, the conditions, what was observed and why it matters. Distinguish the observation from possible explanations. For example, a log showing that an agent sent a reply may leave open whether it explained a blocker. Keep the facts and the limits of the evidence understandable within Discovery so the observation can inform further exploration. [`docs/architecture.md` § Direction of stage references](../../docs/architecture.md#direction-of-stage-references)
 
-## Revise an objective or its rationale
+## Establish or revise an objective
 
 State the desired outcome in the requester's terms. Compare it with existing objectives to see whether the difference concerns the outcome, its priority, the reason for pursuing it or simply a possible way to achieve it. Check the scope and source of existing direction. Ask the requester to settle a new outcome, a change of priority or a tradeoff that their direction leaves open. Preserve a proposed change as such until decided.
 

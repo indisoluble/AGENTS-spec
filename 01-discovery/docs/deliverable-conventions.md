@@ -1,6 +1,6 @@
-# Maintaining Discovery deliverables
+# Discovery deliverable conventions
 
-**Accepted local engineering decisions.** During the review of Discovery's supporting documentation, the requester chose objectives and proposed behavioral rules as the principal units of knowledge, and consolidation as part of completing each bounded increment. Example Mapping and Given/When/Then are recommended ways to organize an exploration and communicate a recorded case. A short note can suffice when it captures the distinction that matters. The existing deliverables await migration. [`01-discovery/docs/maintaining-discovery.md`](maintaining-discovery.md)
+These conventions explain how to organize, identify and maintain the knowledge produced in Discovery. The companion guide explains how to explore behavior, record requester decisions and consolidate what you learn. [`01-discovery/docs/practices.md`](practices.md)
 
 ## Organization around objectives and rules
 
@@ -37,6 +37,14 @@ Keep an item's identifier through a move, rename or revision to the same objecti
 Give a genuinely distinct objective or rule its own identifier. If it replaces earlier knowledge, link the earlier record to its successor and explain what the replacement covers and why. When merging or retiring items, preserve consequential earlier definitions, decisions and rationale, including any parts that still apply. Keep retired identifiers out of circulation. Check incoming references, including their labels and destinations, so a reference to a reviewed definition still conveys what was reviewed. Record any gap in the source or scope of earlier direction.
 
 Apply the shared decision-record and historical-reference conventions. Historical sources can support the maintained account. Readers should be able to understand a decision and its qualifications from that account. [`docs/conventions.md` § Decision records](../../docs/conventions.md#decision-records) · [`docs/conventions.md` § Historical references](../../docs/conventions.md#historical-references) · [`docs/methodology.md` § Changing established engineering knowledge](../../docs/methodology.md#changing-established-engineering-knowledge)
+
+## Local engineering decisions
+
+**Accepted.** During the review of Discovery's supporting documentation, the requester chose objectives and proposed behavioral rules as the principal units of knowledge and made consolidation part of completing each bounded increment. [Organization around objectives and rules](#organization-around-objectives-and-rules) · [`01-discovery/docs/practices.md` § Consolidate a bounded increment](practices.md#consolidate-a-bounded-increment)
+
+Example Mapping and Given/When/Then are recommended ways to organize an exploration and communicate a recorded case. A short note can suffice when it captures the distinction that matters.
+
+The existing deliverables await migration. [Current records and deferred migration](#current-records-and-deferred-migration)
 
 ## Current records and deferred migration
 

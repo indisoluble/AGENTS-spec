@@ -44,7 +44,11 @@ Each numbered engineering stage has at least:
     └── ...
 ```
 
-The stage `README.md` explains what the stage is: its purpose, responsibilities, interfaces and outputs, with navigation. The `docs/README.md` explains how engineering work is performed in the stage, including its particular practices, deliverable conventions and routes to supporting guidance. It may primarily navigate existing guidance. A stage organizes its remaining contents according to its needs.
+The stage `README.md` introduces the stage as the root [`README.md`](../README.md) introduces the project. It explains the stage's purpose, responsibilities, interfaces and outputs, and helps readers find their way to its documentation and deliverables.
+
+The root [`docs/`](./) maintains engineering knowledge for the shared system. Each stage's `docs/` builds on that foundation with the knowledge needed to understand, perform, maintain and evolve the work within the stage. The stage's `docs/README.md` introduces this supporting documentation and helps readers navigate it, just as [`docs/README.md`](README.md) does at the root. It explains how work is performed in the stage, including its particular practices and deliverable conventions, and may do so primarily by directing readers to existing guidance.
+
+The root introduction and shared guidance intentionally leave stage-specific detail to the responsible stage. Stage documentation specializes shared guidance and refers to it where it already covers the work. Generally applicable knowledge belongs in shared documentation even when its need first emerges in a stage review. The correspondence with the root concerns purpose and responsibility. Beyond the required entries above, each stage chooses the organization, filenames, sections and level of detail that suit its work.
 
 This structure does not apply to the shared engine. The architecture defines stage interfaces, dependency direction and the Candidate package boundary. [`docs/architecture.md`](architecture.md)
 

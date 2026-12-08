@@ -10,7 +10,7 @@ Consult the records relevant to the work rather than the whole collection. Curre
 | --- | --- |
 | Stage interfaces, dependencies and the consumer boundary | [Complete solution specification](#complete-solution-specification-and-evaluation-independence) · [Seven-stage architecture](#seven-stage-pipeline-and-shared-evaluation-engine) · [Candidate staging](#conventional-candidate-stage-with-a-five-file-staging-boundary) |
 | Engineering methodology and independence from the product | [Engineering and product independence](#engineering-and-product-independence) · [Shared engineering principles](#shared-engineering-principles) · [Engineering relationships](#engineering-relationships-and-transitional-indexes) |
-| Shared conventions, stage entry points and Authority removal | [Conceptual integration](#conceptual-integration-of-shared-engineering-documentation) · [Shared conventions and stage autonomy](#shared-conventions-and-stage-autonomy) · [Identification of traceable knowledge](#identification-of-traceable-knowledge) · [Redistribution of Authority](#redistribution-of-authority) |
+| Shared conventions, stage entry points and Authority removal | [Documentation roles within numbered stages](#documentation-roles-within-numbered-stages) · [Conceptual integration](#conceptual-integration-of-shared-engineering-documentation) · [Shared conventions and stage autonomy](#shared-conventions-and-stage-autonomy) · [Identification of traceable knowledge](#identification-of-traceable-knowledge) · [Redistribution of Authority](#redistribution-of-authority) |
 | Current engineering decision authority and requirement acceptance | [Requester-only engineering decision authority](#requester-only-engineering-decision-authority) · [Redistribution of Authority](#redistribution-of-authority) |
 | Decision history and selective retrieval | [Decision records and historical retrieval](#decision-records-and-historical-retrieval) |
 | Shared documentation progression and organization | [Conceptual integration](#conceptual-integration-of-shared-engineering-documentation) · [Progressive shared documentation](#progressive-shared-documentation-and-organization) · [Methodology document name](#methodology-document-name) |
@@ -18,6 +18,12 @@ Consult the records relevant to the work rather than the whole collection. Curre
 | Earlier shared documentation arrangements | [Writing and maintenance guidance](#shared-guidance-for-writing-and-maintaining-documentation) · [Focused shared owners](#focused-owners-for-shared-engineering-documentation) · [Separate owners](#separate-owners-for-architecture-authority-and-decision-rationale) · [Conventions within existing owners](#documentation-conventions-within-existing-owners) |
 
 ## Architecture decisions
+
+### Documentation roles within numbered stages
+
+**Accepted.** During the Discovery stage review, the requester clarified how the entry points established in [Shared conventions and stage autonomy](#shared-conventions-and-stage-autonomy) apply the root documentation model within each numbered stage. The stage README introduces the stage. The stage's `docs/` maintains the engineering knowledge specific to its work, and the README in that directory orients readers and helps them find the guidance they need. [`docs/conventions.md` § Numbered-stage structure](conventions.md#numbered-stage-structure)
+
+Keeping stage-specific detail with its owner lets the root documentation introduce the project and explain common engineering practice without having to cover the particulars of every stage. Repeating shared guidance in each stage would create copies that could diverge. Prescribing matching document structures would constrain how stages explain different kinds of work. The correspondence therefore establishes common purposes while leaving each stage free to organize its supporting material. The clarification belongs in shared conventions because it applies to all numbered stages, regardless of where the question arose.
 
 ### Conceptual integration of shared engineering documentation
 

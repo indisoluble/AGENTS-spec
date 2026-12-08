@@ -56,23 +56,63 @@ This structure does not apply to the shared engine. The architecture defines sta
 
 ### Identification of engineering knowledge
 
-Engineering knowledge that needs to be independently referenced or traced must be identifiable unambiguously. Identifiers must remain stable wherever reasonably possible. Each owner determines the identification scheme appropriate to its knowledge.
+Engineering knowledge that people need to reference or trace independently must be identifiable unambiguously. Each owner chooses a means of identification that stays stable wherever reasonably possible. For executable and non-executable knowledge alike, a stable path, heading or qualified name may suffice. Use a dedicated identifier only when these or other existing means are insufficient.
 
-This applies to executable and non-executable artifacts. A stable path, heading, qualified name or other suitable means may suffice; use a dedicated identifier where it does not. This does not require identifiers for every artifact or paragraph, or a global numbering scheme.
+When a numbered stage assigns a dedicated identifier, it must use `<STAGE>-<LOCAL-ID>`. The prefix identifies the stage that first assigned the identifier, wherever the knowledge is maintained.
+
+| Originating stage | Prefix |
+| --- | --- |
+| 01 — Discovery | `DIS` |
+| 02.0 — Formulation | `FOR` |
+| 02.1 — Acceptance | `ACC` |
+| 03.0 — Design | `DSG` |
+| 03.1 — Conformance | `CON` |
+| 04 — Candidate | `CND` |
+| 05 — Evaluation | `EVA` |
+
+Each stage determines the structure of its local identifiers, including any knowledge types or sequence numbers it needs, and how to allocate and maintain them. Keep current document location, acceptance status and revision information outside the identifier.
+
+A dedicated identifier must refer unambiguously to one item. Keep it when moving, renaming or reorganizing the item. Never reuse a retired identifier. The same item can retain its identifier through revisions. When making consequential revisions, preserve the meaning and scope of what was previously decided or reviewed. For example, if a revised rule covers more situations, readers must still be able to tell which situations the requester originally accepted. [`docs/methodology.md` § Changing established engineering knowledge](methodology.md#changing-established-engineering-knowledge)
+
+In Markdown, place the identifier with the item's canonical definition. If the item has its own heading, prefer placing the identifier first, followed by a descriptive title. This gives readers a recognizable name and a section they can link to. An illustrative Discovery objective would read as follows.
+
+```markdown
+## DIS-OBJ-001 — Control token consumption
+```
+
+A table row can declare an identifier alongside its definition. An executable definition can also declare its own identifier. Each stage chooses the representation that suits its knowledge. The declaration itself needs no self-link.
 
 ### Internal references
 
-Actual Markdown destinations are relative to the referring document. In engineering documentation, display a repository-root-relative path in inline code as the label of a link to another file. Label a directory the same way, including its trailing `/`.
+Markdown destinations are relative to the referring document. Choose the readable link label according to what the reader needs to find. Explain any purpose or qualification the label does not convey in the surrounding prose.
 
-For a section in another document, follow the inline-code path with ` § ` and the section's actual heading text, including its capitalization, in one clickable label. Keep distinct purposes, qualifications and identifiers that the label does not convey in the surrounding prose.
+| What the reader needs to find | Readable link label |
+| --- | --- |
+| Directory | Repository-root-relative directory path in inline code, including its trailing `/` |
+| Document | Repository-root-relative file path in inline code |
+| Ordinary section of another document | Repository-root-relative file path in inline code, followed by ` § ` and the actual heading with its original capitalization, all in one label |
+| Identified engineering knowledge | The identifier, preferably with the item's descriptive heading or title in the same label when available |
 
-For example, a link from `docs/architecture.md` to a section of the methodology is written as:
+For example, a contributor writing in `docs/architecture.md` can point readers to the shared documentation directory, the methodology document or a particular methodology section.
 
 ```markdown
+[`docs/`](./)
+[`docs/methodology.md`](methodology.md)
 [`docs/methodology.md` § Test-first iteration](methodology.md#test-first-iteration)
 ```
 
-Keep the existing treatment of same-document and external references. Consumer documentation displays paths relative to the intended adopting repository and installed locations, and its references remain usable without the engineering tree.
+In maintained engineering documentation, link references to identified items wherever the representation supports hyperlinks, including within the same document. Use the most precise available destination. Link directly to the item's canonical definition when possible. For an item without its own target, such as a table row without an anchor, link to its containing section. Use the containing file when neither the item nor its section is addressable. At every level the label must include the identifier. The filename is optional.
+
+For the illustrative objective above, a reference from a neighboring document would look like this. The shorter label is appropriate in a compact traceability table or when an item has no descriptive title.
+
+```markdown
+[DIS-OBJ-001 — Control token consumption](objectives-and-rationale.md#dis-obj-001--control-token-consumption)
+[DIS-OBJ-001](objectives-and-rationale.md#dis-obj-001--control-token-consumption)
+```
+
+These links help readers navigate. Traceability comes from each owner maintaining actual relationships to applicable upstream knowledge during engineering work. Readers can follow those relationships in either direction without requiring a reciprocal link. Historical sources explain origins, evidence supports claims of satisfaction, and the architecture determines which stage dependencies are permitted. [`docs/methodology.md` § Canonical knowledge ownership](methodology.md#canonical-knowledge-ownership) · [`docs/architecture.md` § Direction of stage references](architecture.md#direction-of-stage-references)
+
+Keep the existing treatment of other same-document references and of external and [historical references](#historical-references). Consumer documentation displays paths relative to the intended adopting repository and installed locations, and its references remain usable without the engineering tree.
 
 ### Historical references
 

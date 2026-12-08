@@ -36,9 +36,9 @@ Discovery is iterative. Feedback from subsequent engineering work may reveal new
 
 ## Documentation
 
-The supporting documentation explains how to investigate behavioral questions, maintain proposed examples and record requester decisions. [`01-discovery/docs/README.md`](docs/README.md)
+The supporting documentation explains how to explore behavior, consolidate what was learned and maintain objectives, proposed rules and their related knowledge. [`01-discovery/docs/README.md`](docs/README.md)
 
-Use the following deliverables to find the product knowledge maintained in Discovery.
+The intended organization groups knowledge by objective and by proposed rule. Until the deliverables review, use the following records to find the existing knowledge.
 
 | Deliverable | Content |
 | --- | --- |

@@ -1,30 +1,51 @@
-# Maintaining Discovery
+# Exploring behavior in Discovery
+
+Work from a concrete situation in which the agent's behavior matters to the requester. A need, an example, an existing rule or an unanswered question can each be a starting point. Use as much structure as it takes to understand the behavior and explain what is still open. The shared methodology establishes how to apply reference BDD and resolve methodological questions. [Cucumber's Discovery workshop](https://cucumber.io/docs/bdd/discovery-workshop/) · [`docs/methodology.md` § Applying engineering practices proportionately](../../docs/methodology.md#applying-engineering-practices-proportionately) · [`docs/methodology.md` § Resolving methodological questions](../../docs/methodology.md#resolving-methodological-questions)
 
 ## Investigate a behavioral question
 
-1. Describe a situation in which the answer matters. Who is acting, what decision do they face, and what would the requester experience? Identify the affected objective ([`01-discovery/deliverables/objectives-and-rationale.md`](../deliverables/objectives-and-rationale.md)) and where the question came from. For feedback from later work, record what was tried, under which conditions, and what was observed or found infeasible.
-2. Try a concrete example, then vary a condition that could change the answer. Consider the requester’s desired result, what an implementer would have to know, and what an evaluator could observe that distinguishes success from failure. Try a counterexample or exceptional case where two interpretations predict different results. One requester can examine all three perspectives, with an agent helping identify assumptions or alternatives.
-3. Check the cases against the scope, permissions and exceptions in the requester’s recorded direction. If plausible answers still differ, describe the distinguishing condition, consequences of each answer, and the missing fact or decision in the question record ([`01-discovery/deliverables/open-questions.md`](../deliverables/open-questions.md)).
+Describe what the requester experienced, what they wanted to achieve and why the difference matters. If no established objective explains the need, keep a short account of the situation and the open question where the need can be revisited. It may help refine an existing objective or lead to a new one.
 
-For example, compare reading a record with running a benchmark to settle a blocker. The reading decision ([`01-discovery/deliverables/open-questions.md` § Reading existing project documentation](../deliverables/open-questions.md#reading-existing-project-documentation)) settles the former. Varying the purpose of the benchmark gives the requester a different distinction to consider.
-
-When several rules or cases emerge, use Example Mapping to pair each proposed rule with cases that illustrate or challenge it. Keep unanswered questions alongside them. A conversation or short notes can suffice. For an unfamiliar methodological issue, start with Cucumber and follow the project's fallback and departure policy. [Cucumber Discovery](https://cucumber.io/docs/bdd/discovery-workshop/) · [Concrete examples](https://cucumber.io/docs/bdd/examples/) · [Example Mapping](https://cucumber.io/docs/bdd/example-mapping/) · Project methodology ([`docs/methodology.md` § Resolving methodological questions](../../docs/methodology.md#resolving-methodological-questions))
+When feedback prompts the question, record what was tried, the conditions, what was observed and why it matters. Distinguish the observation from possible explanations. For example, a log showing that an agent sent a reply may leave open whether it explained a blocker. Keep the facts and the limits of the evidence understandable within Discovery so the observation can inform further exploration. [`docs/architecture.md` § Direction of stage references](../../docs/architecture.md#direction-of-stage-references)
 
 ## Revise an objective or its rationale
 
-Identify the requester need and the authorized direction for the desired outcome or its priority. Feedback, observed costs, and constraints help explain why an outcome matters and what limits it. An observation about one attempt can motivate a proposal. Establishing a new priority requires a decision about that priority. If the decision is missing, keep the proposed change open.
+State the desired outcome in the requester's terms. Compare it with existing objectives to see whether the difference concerns the outcome, its priority, the reason for pursuing it or simply a possible way to achieve it. Check the scope and source of existing direction. Ask the requester to settle a new outcome, a change of priority or a tradeoff that their direction leaves open. Preserve a proposed change as such until decided.
 
-In [`01-discovery/deliverables/objectives-and-rationale.md`](../deliverables/objectives-and-rationale.md), state the outcome, its qualifications, and the source and scope of the direction. Check that each affected reason still explains the desired outcome and preserves its qualifications and priority. A different way to achieve the same outcome need not change the objective.
+## Develop a proposed behavioral rule
+
+Describe what the agent could do under the relevant conditions and how that could contribute to the intended outcome. Try a case where the rule would help. Vary a fact such as the requester's permission or the purpose of the action. Would the same behavior still serve the objective? A counterexample can reveal an exception, narrow an overbroad rule or distinguish two plausible interpretations. Conversely, several cases can suggest a rule that explains them.
+
+Check the cases against the scope, permissions and exceptions in the requester's recorded direction. Consider what the agent could know or do in each case and what an observer could see that distinguishes the outcomes. These questions expose assumptions about feasibility and evaluability while leaving the choice of solution open. Investigate a missing fact at its source. When the choice depends on what the requester wants, present the distinguishing case, the plausible outcomes and their consequences for a product decision.
+
+For example, the requester settled how to treat reading existing documentation, including reading to resolve a blocker. That decision leaves open whether using a prescribed benchmark to choose an approach calls for different communication than using it to validate a settled limit. The purpose of the benchmark distinguishes the cases worth putting to the requester. [`01-discovery/deliverables/open-questions.md` § Reading existing project documentation](../deliverables/open-questions.md#reading-existing-project-documentation) · [`01-discovery/deliverables/open-questions.md` § Prescribed benchmarks](../deliverables/open-questions.md#prescribed-benchmarks)
+
+Example Mapping is recommended when several rules, cases or questions are easier to understand together. Name the need under exploration, group cases around the rules they illustrate or challenge, and note questions or assumptions as they arise. A sketch, short notes or a conversation can serve the purpose. The usefulness of an example determines whether to record it. [Cucumber's Example Mapping](https://cucumber.io/docs/bdd/example-mapping/)
 
 ## Add or revise a proposed example
 
-1. Choose a subject file ([`01-discovery/deliverables/example-coverage.md` § Proposed example suites](../deliverables/example-coverage.md#proposed-example-suites)) or start one if the situation introduces a new subject. A concrete proposal about an undecided outcome is enough to add a case. Give a new subject a short namespace that has never been used in Discovery and record it in the file and catalog. Keep the namespace when renaming the file and keep it listed in the catalog if the subject is retired.
-2. For a new example, use `EX-<SUBJECT>-<NNN>` followed by a descriptive title in the heading. Take the namespace and highest issued ID from the subject file. Start at `001` for a new namespace or add one to the highest issued number, including active, moved and retired examples. Write the sequence with three digits and update the highest issued ID in the originating file. Resolve any collision between concurrent additions before merging.
-3. State the starting facts, action and proposed observable result in Given/When/Then form. Explain any assumed project terms or permissions the reader needs. Keep conditions and exceptions with the outcome. If the decision record ([`01-discovery/deliverables/open-questions.md`](../deliverables/open-questions.md)) contains a relevant conclusion or open question, link the case and that entry in both directions.
-4. Update the catalog’s IDs and counts for the affected files and the total. Extend a range only for a consecutive ID. List a nonconsecutive ID separately. Check that each active ID appears on exactly one case heading and that links reach any moved or retitled case.
+For a recorded example, prefer **Given/When/Then**. This familiar structure makes a case easy to read and saves deciding on a format each time.
 
-An ID records the example’s originating namespace and stays with the example through edits, renames, moves and reclassification. Keep retired or removed IDs in the originating subject’s sequence history and never reuse them.
+- **Given** describes the initial circumstances that affect the answer, including relevant permissions or limits.
+- **When** identifies the action or event under consideration.
+- **Then** describes the proposed observable outcome.
+
+Include the details that make the case turn out this way. If two outcomes are plausible, explain which assumption distinguishes them and leave the choice open. Ordinary prose or another representation is appropriate when it conveys the distinction more clearly. Discussion, sketches and working notes can use any convenient form. [Cucumber's guidance on concrete examples](https://cucumber.io/docs/bdd/examples/)
+
+Write precisely enough for a reader to understand and challenge the proposed outcome. Given/When/Then can be used without executable Gherkin or pass/fail criteria. An existing example uses it to illustrate the decision about reading project documents. The case itself remains proposed, and its notes explain exactly what the requester settled. Preserve that distinction when revising a case. [EX-BI-007 — Reading existing project documents remains context gathering](../deliverables/proposed-examples/bounded-inquiry.md#ex-bi-007--reading-existing-project-documents-remains-context-gathering)
 
 ## Record a requester decision
 
-Record who decided, when, the reviewed proposal or version, the scope, conditions, exceptions, affected examples and any remaining uncertainty. Keep the original ID traceable. When a proposal is replaced, link its successor and preserve the earlier proposal’s status. Move a settled distinction out of the unresolved list even if requirements review is pending. Identify any example the requester expressly accepted as defining. Agreement on an outcome alone leaves its examples proposed.
+Record who decided what and when, the proposal or version reviewed, the reasons given and the conditions, exceptions and cases covered. Mark the question settled to that extent. Keep any remaining question open and identify uncertainty about what can be attributed to the decision.
+
+A requester conclusion may settle a product question while requirement acceptance is pending. Record an example as defining correct behavior only if the requester expressly accepted it in that capacity. Acceptance of a rule leaves its other illustrations exploratory. Authorization to implement a change is a separate decision.
+
+## Consolidate a bounded increment
+
+When completing a bounded increment of Discovery work, bring the resulting knowledge together with the existing objectives, rules, examples, questions and conclusions it affects. Follow the effects beyond the original subject. For example, a new exception to one rule may change how a case shared with another rule should be understood.
+
+Compare overlapping accounts, merge what they establish in common and preserve distinctions that change an outcome or the scope of a decision. Where accounts conflict, identify the incompatible claims, their sources and what would resolve the conflict. Keep established decisions within their recorded scope. Retain the reasons, qualifications, uncertainties and references someone needs to continue or revisit the work. Remove redundant cases, incidental observations and working material once their consequential content is preserved.
+
+An increment can finish with an unresolved question. Record what was learned, what remains open and which proposals are affected. This consolidation is part of completing the work, including when the subject needs further exploration before Formulation.
+
+In Formulation, contributors use this knowledge to define precisely the behavior and constraints the requester accepts. A proposal may inform several requirements, several rules may contribute to one requirement, and some proposals or alternatives may go no further. Preserve enough of the distinguishing cases and the requester's reasoning to make those choices understandable without reconstructing the exploration.

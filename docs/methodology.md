@@ -12,7 +12,9 @@ Three kinds of guidance shape that work, and this document keeps them distinct:
 - **AGENTS-spec's application of BDD** adapts the three practices to developing an operating contract: it records accepted requirements separately from exploratory proposals, distinguishes expressly accepted defining examples, and separates expectations about requirements from expectations about the selected solution.
 - **Complementary engineering practices** keep the work manageable, its conclusions supported by adequate evidence and its knowledge maintainable.
 
-Reference BDD describes collaboration among several people. Here, the requester is the sole human contributor and decision-maker. Discovery still requires the intellectual work of exploring behavior, reasoning through examples and resolving ambiguities; it does not require multiple participants, workshops or simulated organizational roles. AI-assisted discussion can help expose questions and alternatives, but it does not supply the requester's acceptance.
+The requester leads development and maintenance of AGENTS-spec. Its methodology, architecture, practices and conventions apply whether the requester works independently or with AI assistance.
+
+Reference BDD describes collaboration among several people. As the project's sole contributor, the requester explores behavior, reasons through examples and resolves ambiguities in Discovery. One person can do this work without a workshop or simulated roles. Discussion with an AI assistant can help identify questions and alternatives. The requester retains sole authority over engineering decisions, including which requirements to accept.
 
 The seven stages introduced in [`README.md` § Development pipeline](../README.md#development-pipeline) distribute responsibility for this work; they are not seven successive methodological steps.
 

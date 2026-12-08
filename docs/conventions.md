@@ -117,7 +117,9 @@ Prefer [architecture decision records (ADRs)](https://cognitect.com/blog/2011/11
 
 ### Reader-oriented documentation
 
-Identify what the intended reader needs to know or accomplish, and provide the knowledge needed at an appropriate level of detail. Keep interpretation-essential rationale with the knowledge it explains; link to the responsible owner for detailed decisions, risks or limitations.
+Write engineering documentation primarily for the people developing and maintaining AGENTS-spec. Explain the work from their perspective, in terms an assisting agent can also understand. Choose the presentation and level of detail according to what those readers need to know or accomplish. Keep the rationale needed to interpret the guidance with the knowledge it explains. Link to the responsible owner for detailed decisions, risks or limitations.
+
+Use ordinary engineering terms for the work and name roles where it matters who acts, decides or authorizes a change. Stage names are useful shorthand for responsibilities and knowledge ownership. For example, “Formulation owns the record of accepted requirements” explains where that knowledge belongs. “Record the requirement the requester accepted” tells the reader what to do and identifies who made the decision.
 
 Write directly in plain English, using established technical terms where they improve precision. Explain how ideas relate so readers can see why a practice applies. Unnecessary narrative, abstractions and rhetorical flourishes obscure those connections. Keep the explanation concise while preserving correctness, completeness, precision and clarity. A fuller explanation or a denser technical passage can make complex material easier to understand.
 

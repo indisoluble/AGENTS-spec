@@ -44,11 +44,13 @@ Each numbered engineering stage has at least:
     └── ...
 ```
 
-The stage `README.md` introduces the stage as the root [`README.md`](../README.md) introduces the project. It explains the stage's purpose, responsibilities, interfaces and outputs, and helps readers find their way to its documentation and deliverables.
+The root [`README.md`](../README.md) introduces the project, and the shared documentation in [`docs/`](./) explains its engineering system. Each stage's `README.md` gives readers a more detailed conceptual introduction to that stage than the shared documentation provides. It explains the stage's purpose, responsibilities, interfaces and outputs, and helps readers find its documentation and deliverables.
 
-The root [`docs/`](./) maintains engineering knowledge for the shared system. Each stage's `docs/` builds on that foundation with the knowledge needed to understand, perform, maintain and evolve the work within the stage. The stage's `docs/README.md` introduces this supporting documentation and helps readers navigate it, just as [`docs/README.md`](README.md) does at the root. It explains how work is performed in the stage, including its particular practices and deliverable conventions, and may do so primarily by directing readers to existing guidance.
+The supporting documentation in each stage's `docs/` goes beyond the stage README to explain the engineering knowledge needed to understand, perform, maintain and evolve the stage's work. The stage's `docs/README.md` introduces this supporting documentation and helps readers navigate it, just as [`docs/README.md`](README.md) does at the root. It explains how work is performed in the stage, including its particular practices and deliverable conventions, and may do so primarily by directing readers to existing guidance.
 
-The root introduction and shared guidance intentionally leave stage-specific detail to the responsible stage. Stage documentation specializes shared guidance and refers to it where it already covers the work. Generally applicable knowledge belongs in shared documentation even when its need first emerges in a stage review. The correspondence with the root concerns purpose and responsibility. Beyond the required entries above, each stage chooses the organization, filenames, sections and level of detail that suit its work.
+The progression concerns the depth of explanation within each scope, regardless of document length. Readers can start at whichever level answers their question. The root and stage documents have corresponding responsibilities. Beyond the required entries above, each stage chooses the organization, filenames, sections and level of detail that suit its work.
+
+Stage documentation specializes shared guidance and refers to it where it already covers the work. Generally applicable knowledge belongs in shared documentation even when its need first emerges in a stage review. A stage can summarize that knowledge or present it in another form when this serves a distinct purpose and both its canonical owner and the maintenance relationship are clear. [`docs/methodology.md` § Canonical knowledge ownership](methodology.md#canonical-knowledge-ownership)
 
 This structure does not apply to the shared engine. The architecture defines stage interfaces, dependency direction and the Candidate package boundary. [`docs/architecture.md`](architecture.md)
 
@@ -116,6 +118,8 @@ Prefer [architecture decision records (ADRs)](https://cognitect.com/blog/2011/11
 ### Reader-oriented documentation
 
 Identify what the intended reader needs to know or accomplish, and provide the knowledge needed at an appropriate level of detail. Keep interpretation-essential rationale with the knowledge it explains; link to the responsible owner for detailed decisions, risks or limitations.
+
+Write directly in plain English, using established technical terms where they improve precision. Explain how ideas relate so readers can see why a practice applies. Unnecessary narrative, abstractions and rhetorical flourishes obscure those connections. Keep the explanation concise while preserving correctness, completeness, precision and clarity. A fuller explanation or a denser technical passage can make complex material easier to understand.
 
 Organize documentation according to knowledge ownership, reader needs and maintenance relationships. Keep related knowledge together where appropriate and separate it when it serves distinct purposes or evolves independently. Create documents, directories and indexes when they provide concrete navigation or maintenance benefits.
 

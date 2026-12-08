@@ -13,11 +13,17 @@ Consult the records relevant to the work rather than the whole collection. Curre
 | Shared conventions, stage entry points and Authority removal | [Documentation roles within numbered stages](#documentation-roles-within-numbered-stages) · [Conceptual integration](#conceptual-integration-of-shared-engineering-documentation) · [Shared conventions and stage autonomy](#shared-conventions-and-stage-autonomy) · [Identification of traceable knowledge](#identification-of-traceable-knowledge) · [Redistribution of Authority](#redistribution-of-authority) |
 | Current engineering decision authority and requirement acceptance | [Requester-only engineering decision authority](#requester-only-engineering-decision-authority) · [Redistribution of Authority](#redistribution-of-authority) |
 | Decision history and selective retrieval | [Decision records and historical retrieval](#decision-records-and-historical-retrieval) |
-| Shared documentation progression and organization | [Conceptual integration](#conceptual-integration-of-shared-engineering-documentation) · [Progressive shared documentation](#progressive-shared-documentation-and-organization) · [Methodology document name](#methodology-document-name) |
+| Documentation style, progression and organization | [Technical writing and levels of detail](#technical-writing-and-levels-of-detail) · [Conceptual integration](#conceptual-integration-of-shared-engineering-documentation) · [Progressive shared documentation](#progressive-shared-documentation-and-organization) · [Methodology document name](#methodology-document-name) |
 | Traceability and transitional contract indexes | [Engineering relationships and transitional indexes](#engineering-relationships-and-transitional-indexes) |
 | Earlier shared documentation arrangements | [Writing and maintenance guidance](#shared-guidance-for-writing-and-maintaining-documentation) · [Focused shared owners](#focused-owners-for-shared-engineering-documentation) · [Separate owners](#separate-owners-for-architecture-authority-and-decision-rationale) · [Conventions within existing owners](#documentation-conventions-within-existing-owners) |
 
 ## Architecture decisions
+
+### Technical writing and levels of detail
+
+**Accepted.** During the Discovery stage review, the requester clarified the shared preference for direct technical writing in plain English. A list of rules can leave readers to infer how the rules relate, while unnecessary narrative can obscure the guidance. Established terms can express a distinction precisely, and a fuller explanation can preserve conditions a shorter account would omit. [`docs/conventions.md` § Reader-oriented documentation](conventions.md#reader-oriented-documentation)
+
+The requester also clarified the [documentation roles within numbered stages](#documentation-roles-within-numbered-stages). The project overview and shared engineering guidance explain where a stage fits in the system. Its README gives readers a fuller account of what the stage does. Contributors performing or maintaining the work can consult the stage's `docs/` for its detailed practices and conventions. This lets readers go directly to the explanation they need and leaves each stage free to organize its material around its work. [`docs/conventions.md` § Numbered-stage structure](conventions.md#numbered-stage-structure)
 
 ### Documentation roles within numbered stages
 

@@ -20,13 +20,13 @@ The seven stages introduced in [`README.md` § Development pipeline](../README.m
 
 ### Discovery (01)
 
-Reference BDD calls Discovery the exploration of what the system *could* do. Its structured conversations, often discovery workshops, use real-world examples to grow shared understanding of needs, the rules that should govern behavior and the scope of the work, and reveal gaps where more information is needed.
+In reference BDD, people explore what a system *could* do through structured conversations about concrete examples. The purpose is to understand user needs, identify behavioral rules, clarify the scope of the work and expose gaps in understanding.
 
-In AGENTS-spec, Discovery asks what behavior would be useful and why. Concrete examples and counterexamples make that question specific enough to reason about: under these conditions, what should the agent do, and how would a different response matter? Considering normal and exceptional situations exposes rules, conflicting expectations, assumptions and unanswered questions. Feasibility and the possibility of evaluating the behavior are part of this exploration, not concerns postponed until implementation.
+Applying this practice to AGENTS-spec means exploring the behavior that the operating contract should promote in coding agents. The resulting understanding provides the basis for Formulation. As with the other BDD practices in AGENTS-spec, people can do this work individually or collaboratively.
 
-For example, suppose the requester has settled the consequential choices and an agent is authorized to make an easily reversible routine implementation choice. Is proceeding without asking merely permitted, or sometimes recommended or required? Could asking for approval fall short of the desired behavior even if the agent completes the work correctly? This remains an open product question, not an accepted defining example. Discovery maintains the question and its related proposals in [`01-discovery/deliverables/open-questions.md` § Routine local choices](../01-discovery/deliverables/open-questions.md#routine-local-choices) and [`01-discovery/deliverables/example-coverage.md`](../01-discovery/deliverables/example-coverage.md).
+Proposed examples and later evaluation results can inform product decisions. The requester retains authority to make those decisions.
 
-Learning can therefore begin before any test exists. Working through examples and investigating open questions can resolve ambiguities. Discussion is optional and can help clarify competing interpretations or reveal a decision the requester still needs to make. Neither a proposed example nor a later evaluation result can settle that decision in the requester's place.
+For the responsibilities, outputs and documentation of Discovery in AGENTS-spec, see [`01-discovery/README.md`](../01-discovery/README.md).
 
 ### Formulation (02.0)
 

@@ -9,7 +9,7 @@ Consult the records relevant to the work rather than the whole collection. Curre
 | Concern | Records |
 | --- | --- |
 | Stage interfaces, dependencies and the consumer boundary | [Complete solution specification](#complete-solution-specification-and-evaluation-independence) · [Seven-stage architecture](#seven-stage-pipeline-and-shared-evaluation-engine) · [Candidate staging](#conventional-candidate-stage-with-a-five-file-staging-boundary) |
-| Engineering methodology and independence from the product | [Person-led engineering and documentation readership](#person-led-engineering-and-documentation-readership) · [Engineering and product independence](#engineering-and-product-independence) · [Shared engineering principles](#shared-engineering-principles) · [Engineering relationships](#engineering-relationships-and-transitional-indexes) |
+| Engineering methodology and independence from the product | [Individual and collaborative engineering work](#individual-and-collaborative-engineering-work) · [Person-led engineering and documentation readership](#person-led-engineering-and-documentation-readership) · [Engineering and product independence](#engineering-and-product-independence) · [Shared engineering principles](#shared-engineering-principles) · [Engineering relationships](#engineering-relationships-and-transitional-indexes) |
 | Shared conventions, stage entry points and Authority removal | [Documentation roles within numbered stages](#documentation-roles-within-numbered-stages) · [Conceptual integration](#conceptual-integration-of-shared-engineering-documentation) · [Shared conventions and stage autonomy](#shared-conventions-and-stage-autonomy) · [Identification of traceable knowledge](#identification-of-traceable-knowledge) · [Redistribution of Authority](#redistribution-of-authority) |
 | Current engineering decision authority and requirement acceptance | [Requester-only engineering decision authority](#requester-only-engineering-decision-authority) · [Redistribution of Authority](#redistribution-of-authority) |
 | Decision history and selective retrieval | [Decision records and historical retrieval](#decision-records-and-historical-retrieval) |
@@ -18,6 +18,12 @@ Consult the records relevant to the work rather than the whole collection. Curre
 | Earlier shared documentation arrangements | [Writing and maintenance guidance](#shared-guidance-for-writing-and-maintaining-documentation) · [Focused shared owners](#focused-owners-for-shared-engineering-documentation) · [Separate owners](#separate-owners-for-architecture-authority-and-decision-rationale) · [Conventions within existing owners](#documentation-conventions-within-existing-owners) |
 
 ## Architecture decisions
+
+### Individual and collaborative engineering work
+
+**Accepted.** On 2026-12-08, the requester clarified how the person-led engineering decision applies to individual and collaborative work. Tying Discovery to the project's contributor count made individual work appear to be an exception. The same practices apply whether people work individually or together, with or without AI assistance. In Discovery, discussion is one way to explore concrete examples and resolve ambiguities about desired behavior. [Person-led engineering and documentation readership](#person-led-engineering-and-documentation-readership) · [`docs/methodology.md` § Discovery (01)](methodology.md#discovery-01)
+
+The requester retains sole engineering decision authority in both settings. Existing authorization can cover implementation choices. [Requester-only engineering decision authority](#requester-only-engineering-decision-authority)
 
 ### Person-led engineering and documentation readership
 

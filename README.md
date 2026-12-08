@@ -8,7 +8,7 @@ The project uses behavior-driven development (BDD) to establish the desired beha
 
 In [reference BDD](https://cucumber.io/docs/bdd/), people build shared understanding through three iterative practices. *Discovery* explores desired behavior through concrete examples. *Formulation* documents agreed examples precisely enough to automate and checks that they express the intended behavior. *Automation* connects them to the system as tests and develops the implementation they describe, using the tests for feedback.
 
-AGENTS-spec applies these practices to developing an operating contract, recording accepted requirements and distinguishing exploratory examples from those expressly accepted as defining correct behavior. The requester develops and maintains the project, with or without AI assistance, and is currently its sole contributor and decision-maker. The work spans seven stages, each responsible for part of the project's engineering knowledge.
+AGENTS-spec applies these practices to developing an operating contract, recording accepted requirements and distinguishing exploratory examples from those expressly accepted as defining correct behavior. The work spans seven stages, each responsible for part of the project's engineering knowledge.
 
 | Stage | Fundamental question or task |
 | --- | --- |

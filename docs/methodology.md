@@ -2,7 +2,7 @@
 
 Developing AGENTS-spec means working out what behavior the operating contract should promote, expressing instructions that support it, and establishing what those instructions actually achieve. Behavior-driven development (BDD) connects these concerns through concrete examples: exploring a situation makes expectations discussable, documenting the agreed example makes them precise, and automating it lets the expectation guide implementation and provide repeatable feedback.
 
-AGENTS-spec adopts [Cucumber's reference BDD practices](https://cucumber.io/docs/bdd/) rather than defining its own development cycle. Reference BDD enhances an existing development process with three practices—Discovery, Formulation and Automation—exercised in small, rapid iterations, returning to an earlier practice whenever more information is needed. It emphasizes collaboration across roles so that the people imagining and delivering a system build a shared understanding of the problem, and it produces documentation that is automatically checked against the system's behavior.
+AGENTS-spec adopts [Cucumber's reference BDD practices](https://cucumber.io/docs/bdd/) rather than defining its own development cycle. Reference BDD enhances an existing development process with three practices—Discovery, Formulation and Automation—exercised in small, rapid iterations, returning to an earlier practice whenever more information is needed. It emphasizes collaboration across roles so that the people imagining and delivering a system build a shared understanding of the problem and the desired behavior, and it produces documentation that is automatically checked against the system's behavior.
 
 Intuitively, the work resembles a loop: decide what we want, define how we will check it, develop or adapt the solution, run the checks, learn from what they show, and revisit what we want in light of that learning. The loop conveys the purpose of the practices; it is not an additional process or a fixed sequence of activities. Learning also comes from conversation, investigation and examples before any test exists, and revisiting what we want often confirms it rather than changing it. Throughout, the work establishes and changes engineering knowledge that must remain usable.
 
@@ -12,9 +12,7 @@ Three kinds of guidance shape that work, and this document keeps them distinct:
 - **AGENTS-spec's application of BDD** adapts the three practices to developing an operating contract: it records accepted requirements separately from exploratory proposals, distinguishes expressly accepted defining examples, and separates expectations about requirements from expectations about the selected solution.
 - **Complementary engineering practices** keep the work manageable, its conclusions supported by adequate evidence and its knowledge maintainable.
 
-The requester leads development and maintenance of AGENTS-spec. Its methodology, architecture, practices and conventions apply whether the requester works independently or with AI assistance.
-
-Reference BDD describes collaboration among several people. As the project's sole contributor, the requester explores behavior, reasons through examples and resolves ambiguities in Discovery. One person can do this work without a workshop or simulated roles. Discussion with an AI assistant can help identify questions and alternatives. The requester retains sole authority over engineering decisions, including which requirements to accept.
+People can develop and maintain AGENTS-spec individually or together. The same methodology, architecture, practices and conventions apply in either case, with or without AI assistance.
 
 The seven stages introduced in [`README.md` § Development pipeline](../README.md#development-pipeline) distribute responsibility for this work; they are not seven successive methodological steps.
 
@@ -28,7 +26,7 @@ In AGENTS-spec, Discovery asks what behavior would be useful and why. Concrete e
 
 For example, suppose the requester has settled the consequential choices and an agent is authorized to make an easily reversible routine implementation choice. Is proceeding without asking merely permitted, or sometimes recommended or required? Could asking for approval fall short of the desired behavior even if the agent completes the work correctly? This remains an open product question, not an accepted defining example. Discovery maintains the question and its related proposals in [`01-discovery/deliverables/open-questions.md` § Routine local choices](../01-discovery/deliverables/open-questions.md#routine-local-choices) and [`01-discovery/deliverables/example-coverage.md`](../01-discovery/deliverables/example-coverage.md).
 
-Learning can therefore begin before any test exists. Discussion, investigation and examples can refine what is wanted or reveal that a decision is still needed. Neither a proposed example nor a later evaluation result can settle that decision in the requester's place.
+Learning can therefore begin before any test exists. Working through examples and investigating open questions can resolve ambiguities. Discussion is optional and can help clarify competing interpretations or reveal a decision the requester still needs to make. Neither a proposed example nor a later evaluation result can settle that decision in the requester's place.
 
 ### Formulation (02.0)
 
@@ -127,7 +125,7 @@ An optional integrated index may serve as a secondary representation when a demo
 
 An explanation of the current solution may not preserve why it was chosen over an alternative or under which conditions that choice remains valid. Record significant engineering decisions and preserve their rationale so later work can use that knowledge rather than reconstruct it. Record proposals before a decision is made when doing so supports informed decision-making or preserves consequential engineering knowledge. An established significant decision requires a durable record even when implementation is deferred. Routine implementation choices and exploratory discussions do not necessarily require separate records.
 
-Respect established decisions as made. Do not extend, restrict or reinterpret them without authorization.
+The requester retains sole engineering decision authority. Existing authorization can leave implementation choices to those doing the work. Respect established decisions as made. Do not extend, restrict or reinterpret them without authorization.
 
 The shared conventions describe how decisions are represented, organized and discovered. [`docs/conventions.md` § Decision records](conventions.md#decision-records)
 

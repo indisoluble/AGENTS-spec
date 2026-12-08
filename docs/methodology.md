@@ -16,6 +16,12 @@ People can develop and maintain AGENTS-spec individually or together. The same m
 
 The seven stages introduced in [`README.md` § Development pipeline](../README.md#development-pipeline) distribute responsibility for this work; they are not seven successive methodological steps.
 
+## Applying engineering practices proportionately
+
+Apply established engineering methodologies, practices, standards and conventions in proportion to the needs and complexity of developing and maintaining AGENTS-spec. Where a practice allows flexibility, choose the simplest techniques and representations that serve its purpose and preserve the necessary precision, traceability, verifiability and other relevant engineering guarantees. Keep procedures and documentation to what the work requires.
+
+Exercise that flexibility within applicable reference BDD practices, mandatory conventions and established decisions. Follow the existing provisions for resolving methodological questions, obtaining authorization for departures and selecting conventions. [Resolving methodological questions](#resolving-methodological-questions) · [`docs/conventions.md` § Selecting and evolving conventions](conventions.md#selecting-and-evolving-conventions)
+
 ## Applying the three practices
 
 ### Discovery (01)

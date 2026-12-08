@@ -9,7 +9,7 @@ Consult the records relevant to the work rather than the whole collection. Curre
 | Concern | Records |
 | --- | --- |
 | Stage interfaces, dependencies and the consumer boundary | [Complete solution specification](#complete-solution-specification-and-evaluation-independence) · [Seven-stage architecture](#seven-stage-pipeline-and-shared-evaluation-engine) · [Candidate staging](#conventional-candidate-stage-with-a-five-file-staging-boundary) |
-| Engineering methodology and independence from the product | [Individual and collaborative engineering work](#individual-and-collaborative-engineering-work) · [Person-led engineering and documentation readership](#person-led-engineering-and-documentation-readership) · [Engineering and product independence](#engineering-and-product-independence) · [Shared engineering principles](#shared-engineering-principles) · [Engineering relationships](#engineering-relationships-and-transitional-indexes) |
+| Engineering methodology and independence from the product | [Proportionate application of engineering practices](#proportionate-application-of-engineering-practices) · [Individual and collaborative engineering work](#individual-and-collaborative-engineering-work) · [Person-led engineering and documentation readership](#person-led-engineering-and-documentation-readership) · [Engineering and product independence](#engineering-and-product-independence) · [Shared engineering principles](#shared-engineering-principles) · [Engineering relationships](#engineering-relationships-and-transitional-indexes) |
 | Shared conventions, stage entry points and Authority removal | [Documentation roles within numbered stages](#documentation-roles-within-numbered-stages) · [Conceptual integration](#conceptual-integration-of-shared-engineering-documentation) · [Shared conventions and stage autonomy](#shared-conventions-and-stage-autonomy) · [Identification of traceable knowledge](#identification-of-traceable-knowledge) · [Redistribution of Authority](#redistribution-of-authority) |
 | Current engineering decision authority and requirement acceptance | [Requester-only engineering decision authority](#requester-only-engineering-decision-authority) · [Redistribution of Authority](#redistribution-of-authority) |
 | Decision history and selective retrieval | [Decision records and historical retrieval](#decision-records-and-historical-retrieval) |
@@ -18,6 +18,12 @@ Consult the records relevant to the work rather than the whole collection. Curre
 | Earlier shared documentation arrangements | [Writing and maintenance guidance](#shared-guidance-for-writing-and-maintaining-documentation) · [Focused shared owners](#focused-owners-for-shared-engineering-documentation) · [Separate owners](#separate-owners-for-architecture-authority-and-decision-rationale) · [Conventions within existing owners](#documentation-conventions-within-existing-owners) |
 
 ## Architecture decisions
+
+### Proportionate application of engineering practices
+
+**Accepted.** During the review of Discovery's supporting documentation, the requester established proportionality as a shared engineering principle. This lets the project draw on established engineering knowledge while avoiding unnecessary procedures, formalism and documentation. [`docs/methodology.md` § Applying engineering practices proportionately](methodology.md#applying-engineering-practices-proportionately)
+
+The decision governs the development and maintenance of AGENTS-spec. Prescribing a similar principle for coding agents through `AGENTS.md` requires an independent product decision. Specific Discovery practices and deliverable conventions remain under review. [Engineering and product independence](#engineering-and-product-independence)
 
 ### Individual and collaborative engineering work
 

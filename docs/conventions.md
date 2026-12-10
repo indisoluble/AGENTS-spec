@@ -48,7 +48,7 @@ The root [`README.md`](../README.md) introduces the project, and the shared docu
 
 The supporting documentation in each stage's `docs/` goes beyond the stage README to explain the engineering knowledge needed to understand, perform, maintain and evolve the stage's work. The stage's `docs/README.md` introduces this supporting documentation and helps readers navigate it, just as [`docs/README.md`](README.md) does at the root. It explains how work is performed in the stage, including its particular practices and deliverable conventions, and may do so primarily by directing readers to existing guidance.
 
-The progression concerns the depth of explanation within each scope, regardless of document length. Readers can start at whichever level answers their question. The root and stage documents have corresponding responsibilities. Beyond the required entries above, each stage chooses the organization, filenames, sections and level of detail that suit its work. The [recommended stage documentation pattern](#stage-documentation-pattern) gives stages a starting point for those choices.
+The progression concerns the depth of explanation within each scope, regardless of document length. Readers can start at whichever level answers their question. The root and stage documents have corresponding responsibilities. Beyond the required entries above, each stage chooses the organization, filenames, sections and level of detail that suit its work. The [recommended stage documentation pattern](#stage-documentation-pattern) explains how to introduce the work and help readers find guidance by task.
 
 Stage documentation specializes shared guidance and refers to it where it already covers the work. Generally applicable knowledge belongs in shared documentation even when its need first emerges in a stage review. A stage can summarize that knowledge or present it in another form when this serves a distinct purpose and both its canonical owner and the maintenance relationship are clear. [`docs/methodology.md` § Canonical knowledge ownership](methodology.md#canonical-knowledge-ownership)
 
@@ -171,29 +171,16 @@ Use [Diátaxis](https://diataxis.fr/) to organize reader-oriented documentation 
 
 #### Stage documentation pattern
 
-Use this pattern as the starting point when developing or maintaining numbered-stage documentation. A familiar route from a stage overview to task guidance helps readers find equivalent material across stages. The [numbered-stage structure](#numbered-stage-structure) defines the required entries and their roles. Within `docs/`, the names `practices.md` and `deliverable-conventions.md` and the division of guidance between them are recommended defaults.
-
-```text
-<stage>/
-├── README.md
-├── docs/
-│   ├── README.md
-│   ├── practices.md
-│   └── deliverable-conventions.md
-└── deliverables/
-    └── ...
-```
-
-In the stage `README.md`, prefer the following progression, with headings suited to the stage.
+A familiar route from a stage overview to task guidance helps readers find equivalent material across stages. Within the [required numbered-stage structure](#numbered-stage-structure), prefer the following progression for the stage `README.md`, with headings suited to the work.
 
 1. Introduce the underlying engineering practice or responsibility and explain how it applies to AGENTS-spec.
 2. Describe the stage's principal activities and responsibilities and the inputs they draw on.
 3. Describe the resulting knowledge and deliverables. Explain what the stage owns and how others use its outputs.
 4. Link to `docs/README.md` for supporting guidance and to the outputs in `deliverables/`.
 
-Use `docs/README.md` to introduce the supporting guides and link to them by task. Direct readers to `docs/practices.md` for guidance on doing the stage's engineering work and to `docs/deliverable-conventions.md` for guidance on organizing, identifying, maintaining and evolving the knowledge and deliverables the stage owns. Readers can go directly to the guide or deliverable they need.
+In `docs/README.md`, describe the tasks readers come to perform and link directly to the relevant guidance. For example, a task may lead to an engineering practice, a convention for revising a deliverable or both. Readers can start with whichever guidance or deliverable they need.
 
-Adapt the pattern when the stage's responsibilities, the nature of its knowledge or its readers' practical needs warrant it. A stage can combine, split, rename or add guides as its work evolves. Its engineering practices and the form of its deliverables depend on that work. Existing documentation can keep its organization when consistency would be the only reason to change it.
+Each stage decides which topics to keep together or maintain separately, based on its responsibilities, how the knowledge evolves and what its readers need. Existing documentation can keep its organization when consistency would be the only reason to change it.
 
 ### Verifying documentation
 

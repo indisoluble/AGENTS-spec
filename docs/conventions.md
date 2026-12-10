@@ -165,6 +165,8 @@ Write directly in plain English, using established technical terms where they im
 
 Organize documentation according to knowledge ownership, reader needs and maintenance relationships. Keep related knowledge together where appropriate and separate it when it serves distinct purposes or evolves independently. Create documents, directories and indexes when they provide concrete navigation or maintenance benefits.
 
+When developing or reviewing documentation for a numbered stage, use established documentation from previously reviewed stages as a reference. For material of equivalent scope, prefer consistency in the purpose it serves, the order in which it introduces ideas, how it groups topics and how readers navigate them. For example, readers familiar with one stage should be able to find their way from another stage's introduction to guidance on its practices and deliverable conventions. Within the [required numbered-stage structure](#numbered-stage-structure), adapt the pattern when the stage's responsibilities, the nature of its knowledge or the practical needs of its readers warrant it.
+
 Prefer descriptive filenames and headings. Lowercase hyphenated Markdown filenames are recommended, except where a particular filename is independently required.
 
 Use [Diátaxis](https://diataxis.fr/) to organize reader-oriented documentation and guides according to their purposes, and [arc42](https://arc42.org/overview/) to identify relevant architectural documentation concerns. Apply the useful parts rather than creating empty sections or a parallel hierarchy.

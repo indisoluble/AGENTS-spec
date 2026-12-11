@@ -2,7 +2,7 @@
 
 ## Establish what the decision covers
 
-Start with the Discovery decision record ([`01-discovery/deliverables/open-questions.md`](../../01-discovery/deliverables/open-questions.md)). Read the proposal and its distinguishing cases alongside the relevant objective and rationale ([`01-discovery/deliverables/objectives-and-rationale.md`](../../01-discovery/deliverables/objectives-and-rationale.md)), the existing requirement and constraints ([`02.0-formulation/deliverables/baseline.md`](../deliverables/baseline.md)), and the cited evidence or open question. Product acceptance requires a decision about the outcome.
+Read the proposed specification alongside the existing requirements and constraints, the relevant objective and rationale, and any Discovery cases, decisions or open questions that bear on it. [`02.0-formulation/deliverables/baseline.md`](../deliverables/baseline.md) · [`01-discovery/deliverables/objectives-and-rationale.md`](../../01-discovery/deliverables/objectives-and-rationale.md) · [`01-discovery/deliverables/open-questions.md`](../../01-discovery/deliverables/open-questions.md)
 
 Identify the requester's decision, the version they reviewed, and the outcome, conditions, exceptions, and examples their decision covers. Make the decision traceable from the entry. Several rules can share one source, as BR1–BR10 share the owner-reported acceptance account ([`02.0-formulation/docs/acceptance-record.md` § Behavioral acceptance and editorial provenance](acceptance-record.md#behavioral-acceptance-and-editorial-provenance)). Distinguish the editor’s interpretation from what the source establishes about the decision maker’s reasons.
 
@@ -18,20 +18,19 @@ For example, read [`02.0-formulation/deliverables/baseline.md` § BR3 — Autono
 
 Keep essential qualifications with the rule. Link its rationale and acceptance source from the baseline. Ask whether a different mechanism could yield the same permitted outcomes under the same constraints. For example, [`02.0-formulation/deliverables/baseline.md` § BR6 — Learning from observed results](../deliverables/baseline.md#br6--learning-from-observed-results) requires the agent to use observed results in subsequent work. It leaves room for more than one way to learn from them.
 
-## Determine whether an example defines the rule
+## Formulate examples of intended behavior
 
-A useful example gives the relevant starting facts, an event or action, and a visible result. Include the fact that distinguishes two plausible responses. For a permission, allow the choices the rule permits. Given/When/Then can make that distinction readable. The wording alone establishes neither agreement, executability, nor coverage. [Cucumber on concrete examples](https://cucumber.io/docs/bdd/examples/)
+Use a case from Discovery or develop one while formulating the requirement. Describe the starting facts, the event or action and the observable outcome. Given/When/Then can make that sequence readable. Review the rule and its examples together when confirming intended behavior with the requester. If a case exposes an unresolved choice, take that question back to Discovery. [Cucumber on concrete examples](https://cucumber.io/docs/bdd/examples/)
 
-| What you have | How to use it |
-| --- | --- |
-| An exploratory Discovery example | Follow its EX identifier to the proposed facts, outcome and any requester clarification. Agreement on the general outcome leaves the individual case open for review. |
-| An expressly accepted defining example | Record the agreed version and its conditions beside the requirement in Formulation. Cite the decision that accepted that example as defining. Link the resulting entry back to the Discovery ID so its origin and any outstanding parts remain traceable. Acceptance of the rule alone leaves the example proposed. |
+Make clear which facts determine the outcome. For example, when a rule grants a permission, showing one permitted response should leave the other permitted responses available. Vary an incidental detail or substitute a different mechanism. If that changes what the reader would judge correct, check whether the requester intended that restriction.
+
+Keep the example with the requirement it clarifies and preserve the conditions covered by the decision. When it draws on a Discovery case, refer back to the source so readers can recover the exploration and any qualifications. The source may include alternatives outside the scope of the accepted specification.
 
 ## Verify the rule and its coverage
 
 Compare the baseline with the decision and the previous version, including adjacent qualifications, interacting rules and constraints. Check that a reader can distinguish permitted outcomes from violations using the baseline alone. Report a missing decision or an ambiguity with the conditions that expose it.
 
-Coverage here describes how proposed examples illustrate accepted rules. A requester decision establishes requirement acceptance. An example association supplies no execution or assessment evidence.
+Coverage in the existing matrix describes how proposed Discovery examples illustrate accepted rules. An association supplies no evidence of product acceptance, execution or satisfaction.
 
 Use the coverage matrix ([`02.0-formulation/deliverables/example-coverage.md`](../deliverables/example-coverage.md)) when an accepted requirement relates to a Discovery case. Compare the proposed outcome with the requirement and its qualifications. Index the current subject-scoped EX identifier once under its primary requirement in the appropriate coverage column. For a Detail review entry, name the procedure or interpretation that needs separate consideration. List the same identifier under each other requirement the case exercises.
 

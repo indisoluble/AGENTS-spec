@@ -1,6 +1,6 @@
 # 02.0 — Formulation
 
-Formulation records what the requester has accepted about the product. It uses Discovery’s proposals, examples, and open questions to express the agreed behavior in the baseline, alongside applicable constraints and any expressly accepted defining examples.
+Formulation expresses intended behavior through requirements and concrete examples under the applicable constraints. Contributors draw on Discovery and develop examples as they clarify what the product should do. The baseline records the specification within the scope of the requester's acceptance decisions.
 
 | Contributor task | Where to look |
 | --- | --- |

@@ -38,7 +38,7 @@ Write precisely enough for a reader to understand and challenge the proposed out
 
 Record who decided what and when, the proposal or version reviewed, the reasons given and the conditions, exceptions and cases covered. Mark the question settled to that extent. Keep any remaining question open and identify uncertainty about what can be attributed to the decision.
 
-A requester conclusion may settle a product question while requirement acceptance is pending. Record an example as defining correct behavior only if the requester expressly accepted it in that capacity. Acceptance of a rule leaves its other illustrations exploratory. Authorization to implement a change is a separate decision.
+A requester conclusion may settle a product question while requirement acceptance is pending. If a conclusion addresses only one aspect of an example, record that limit with the case. Retaining the example preserves the exploration. Formulation records the behavior covered by a product acceptance decision. Implementing a change requires its own authorization.
 
 ## Consolidate a bounded increment
 

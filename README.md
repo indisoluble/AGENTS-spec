@@ -8,7 +8,7 @@ The project uses behavior-driven development (BDD) to establish the desired beha
 
 In [reference BDD](https://cucumber.io/docs/bdd/), people build shared understanding through three iterative practices. *Discovery* explores desired behavior through concrete examples. *Formulation* documents agreed examples precisely enough to automate and checks that they express the intended behavior. *Automation* connects them to the system as tests and develops the implementation they describe, using the tests for feedback.
 
-AGENTS-spec applies these practices to developing an operating contract, recording accepted requirements and distinguishing exploratory examples from those expressly accepted as defining correct behavior. The work spans seven stages, each responsible for part of the project's engineering knowledge.
+AGENTS-spec applies these practices to developing an operating contract. Its product specification states the requirements and applicable constraints and uses concrete examples to show what satisfies them. The work spans seven stages, each responsible for part of the project's engineering knowledge.
 
 | Stage | Fundamental question or task |
 | --- | --- |
@@ -20,7 +20,7 @@ AGENTS-spec applies these practices to developing an operating contract, recordi
 | 04 Candidate | Produce the contract and its supporting files according to the design. |
 | 05 Evaluation | Run the checks, assess the evidence and draw conclusions. |
 
-The requester accepts the requirements, and Formulation records them. Despite its name, the Acceptance stage does not accept requirements: it defines how to check whether they are met. In this overview, *requirements* also covers the constraints that apply.
+The requester decides what to accept in the product specification. Formulation records what that decision covers, including the examples within its scope. The Acceptance stage uses the accepted specification to define how to check whether the requirements and applicable constraints are met.
 
 Design defines the solution, and Candidate realizes it in the files delivered to consumers. Defining the solution does not mean adding something new for every requirement: some requirements can be realized directly as stated, while others need a mechanism, such as a procedure the agent follows.
 
@@ -56,8 +56,8 @@ flowchart TB
   X(["<b>Shared engine</b>"])
 
   D -->|proposals| F
-  F -->|accepted requirements and constraints| A
-  F -->|accepted requirements and constraints| M
+  F -->|accepted product specification| A
+  F -->|accepted product specification| M
   M -->|selected solution specification| K
   M -->|selected Design| C
   A -->|coverage to consider| C

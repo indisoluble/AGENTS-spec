@@ -9,7 +9,7 @@ Intuitively, the work resembles a loop: decide what we want, define how we will 
 Three kinds of guidance shape that work, and this document keeps them distinct:
 
 - **Reference BDD** supplies the methodological foundation and governs wherever AGENTS-spec has not established its own practice.
-- **AGENTS-spec's application of BDD** adapts the three practices to developing an operating contract: it records accepted requirements separately from exploratory proposals, distinguishes expressly accepted defining examples, and separates expectations about requirements from expectations about the selected solution.
+- **AGENTS-spec's application of BDD** gives exploratory proposals and the accepted product specification distinct owners. It separates expectations derived from that specification from expectations about the selected solution.
 - **Complementary engineering practices** keep the work manageable, its conclusions supported by adequate evidence and its knowledge maintainable.
 
 People can develop and maintain AGENTS-spec individually or together. The same methodology, architecture, practices and conventions apply in either case, with or without AI assistance.
@@ -36,15 +36,15 @@ For the responsibilities, outputs and documentation of Discovery in AGENTS-spec,
 
 ### Formulation (02.0)
 
-In reference BDD, Formulation establishes what the system *should* do: it documents agreed examples in a structured form that people can read and that can be automated, confirming that the documentation expresses the shared understanding. AGENTS-spec expresses agreed behavior as precise rules and distinguishing examples suitable for automation. Examples clarify how a rule applies under particular conditions and distinguish plausible interpretations; conditions and exceptions not covered by them must also be reviewed before accepting a requirement.
+In reference BDD, Formulation establishes what the system *should* do. People document agreed examples in a structured form they can read and automate, then check that the examples express their shared understanding. In AGENTS-spec, use concrete examples from Discovery or develop them during Formulation to confirm what a requirement means in practice. State the facts that affect the outcome and preserve the alternatives the requirement permits. Review conditions and exceptions beyond the examples. If a case exposes an unsettled choice about product behavior, return the question to Discovery.
 
-The requester decides which requirements to accept. Formulation maintains the accepted product requirements, applicable constraints and any examples expressly accepted as defining correct behavior in [`02.0-formulation/deliverables/baseline.md`](../02.0-formulation/deliverables/baseline.md). Proposals remain open until accepted. Accepting a rule does not automatically accept its illustrative examples as defining: an example defines correct behavior only when expressly accepted as doing so. This project distinction preserves what was actually decided without discarding the value of exploratory examples.
+Formulation maintains the accepted product specification. A requester decision may cover one requirement, several requirements, a constraint or a revision of the specification. The same decision covers examples within its scope. Preserve the version reviewed, the conditions, exceptions and qualifications the requester accepted, and what remains open. Retaining, moving or linking a proposal, phrasing it as a duty or obtaining a passing evaluation cannot extend that decision. [`02.0-formulation/deliverables/baseline.md`](../02.0-formulation/deliverables/baseline.md)
 
 ### Automation (02.1, 03.0, 03.1, 04 and 05)
 
 Automation reveals what the system *actually* does. In reference BDD, each agreed, documented example is connected to the system as a test; the test initially fails because the behavior is not yet implemented, and implementation then makes it pass. The automated examples continue to guide later changes and detect regressions.
 
-AGENTS-spec keeps this test-first approach while distinguishing what a requirement demands from how the selected solution meets it. Acceptance establishes requirements-derived expectations; Design selects the solution; Conformance supplies complementary expectations about that solution; Candidate realizes it; and Evaluation runs the checks and assesses the evidence. These responsibilities work together within Automation, rather than forming separate development phases.
+AGENTS-spec keeps this test-first approach. Acceptance derives expectations from the accepted specification, including the behavior expressed by requirements and their examples. It can develop additional scenarios and fixtures wherever the specification settles the expected outcome. Design selects the solution. Conformance supplies complementary expectations about that solution, Candidate realizes it, and Evaluation runs the checks and assesses the evidence. These responsibilities work together within Automation.
 
 The distinction matters because a requirement can outlast the mechanism selected to satisfy it. As a hypothetical illustration, not an accepted product example, suppose a requirement says that an agent's investigations must stay bounded. Design might select a procedure that includes announcing an investigation limit, then later replace it with a different procedure. The expectation that investigations stay bounded remains valid throughout; an expectation about announcing a limit applies only while that mechanism is selected. AGENTS-spec therefore keeps expectations derived from requirements separate from expectations about the selected solution.
 
@@ -103,7 +103,7 @@ Maintain affected knowledge as it evolves. This does not require synchronizing e
 
 Each piece of engineering knowledge has a canonical owner: the scope responsible for maintaining it. Knowing the owner tells contributors where the knowledge is maintained and where a change to it belongs. Determine the owner from the knowledge's responsibility and scope, regardless of whether the knowledge is represented in documentation, code, tests, fixtures, configuration or another artifact. The architecture defines the responsibilities of the engineering system. [`docs/architecture.md` § Stage interfaces](architecture.md#stage-interfaces)
 
-Ownership identifies who maintains knowledge, not who decides it. Formulation owns the record of accepted product requirements; the requester decides which requirements to accept. Neither a document's location nor its artifact type confers that authority. Do not impose a universal precedence among artifact types.
+Ownership identifies who maintains knowledge, not who decides it. Formulation maintains the product specification, and the requester decides what to accept. Neither a document's location nor its artifact type confers that authority. Do not impose a universal precedence among artifact types.
 
 Related knowledge can take several forms. Requirements, evaluation expectations, mechanism specifications and implementations can coexist as distinct representations serving different responsibilities. Prefer reuse, references or derivation over independently maintained duplication: separate copies of the same knowledge, maintained without clear canonical ownership or maintenance relationships, can silently diverge. Necessary copies are also appropriate when their canonical ownership and maintenance relationships are clear.
 
@@ -155,7 +155,7 @@ A change starts with what is being changed, not merely the file to edit. Identif
 
 Separate the authority to maintain the record from the authority to change what it establishes. Respect established decisions as made: changing them requires explicit direction or existing authorization covering the change, not an inferred permission from a finding. The requester accepts requirements; Formulation records them. Requirement acceptance, mechanism selection, implementation authorization and release permission are distinct decisions. An accepted requirement change, for example, does not by itself authorize implementing or releasing every resulting change.
 
-Distinguish a semantic change from a change of representation or location. Renaming a heading without changing its meaning requires updating links, displayed labels and fragments that cite it, but does not change what the section specifies. Changing an accepted requirement can instead change what satisfies it: derived expectations, the selected solution and its realization may all need reassessment.
+An editorial change that preserves accepted meaning needs no new product decision. Renaming a heading, for example, requires updating the links, labels and fragments that cite it. A change to what counts as correct behavior requires a product decision covering that change, whether it is expressed in a requirement, a constraint or an example. Derived expectations, the selected solution and its realization may then need reassessment.
 
 Follow the affected knowledge back to its origins and rationale and forward to its dependents: the knowledge and deliverables that rely on it. Consider known direct dependents whose assumptions are implicit or unlinked, as well as recorded relationships; an absent correspondence does not imply an absent dependency. Assess whether each dependent remains valid under the relevant conditions, exceptions and evidence qualifications. A dependency does not necessarily require a modification.
 
@@ -182,4 +182,4 @@ For departures affecting verification, also document the evidence required, the 
 
 Adoption requires authorization for the methodological departure itself, not merely for the affected work. Record the decision in the corresponding engineering documentation. Record lasting changes to the shared methodology in this document.
 
-Limitations in automating one evaluation case do not justify omitting feasible executable checks in other cases. Future expressly accepted defining examples remain subject to Automation. There is no standing exception to Automation.
+Automation applies to the examples in the accepted specification. Limitations in automating one case do not justify omitting feasible executable checks in other cases. There is no standing exception to Automation.

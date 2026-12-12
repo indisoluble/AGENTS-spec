@@ -2,7 +2,7 @@
 
 Temporary coordination record for handovers between review conversations. Remove it when the review is complete.
 
-The accepted starting baseline for the Formulation README implementation in `indisoluble/AGENTS-spec` on `clarify` is `801fc28735dfaa9099376b2244c59d72d6d2474e`.
+The accepted starting baseline for the progressive refinement clarification in `indisoluble/AGENTS-spec` on `clarify` is `43591c3970195106899f92f7c74519001d2b3619`.
 
 ## Review strategy
 
@@ -11,16 +11,23 @@ The accepted starting baseline for the Formulation README implementation in `ind
 
 ## Review position
 
-- Shared documentation and Discovery documentation are reviewed and accepted.
-- Formulation's first pass is underway. The requester has agreed on its purpose, principal activities, outputs and documentation navigation. The README implements that agreement and awaits independent review. [`02.0-formulation/README.md`](02.0-formulation/README.md)
+- Shared documentation and Discovery documentation at the starting baseline are reviewed and accepted.
+- The Formulation README at that baseline passed independent review. The first-pass review of Formulation's supporting documentation is underway. [`02.0-formulation/README.md`](02.0-formulation/README.md)
 - Specification-level acceptance is agreed, implemented and reviewed. [Specification-level acceptance decision](docs/decisions.md#specification-level-acceptance)
+- Progressive refinement was independently assessed and accepted as a shared engineering principle. Its implementation awaits independent review. [Progressive refinement decision](docs/decisions.md#progressive-refinement-of-engineering-knowledge)
 - Subsequent stages still await substantive review following the limited cross-stage reconciliation for specification-level acceptance.
 
 ## Formulation documentation
 
 ### Supporting-documentation review
 
-- Review how requirements relate to Discovery proposals, objectives and rationale, and how readers can find those relationships without unnecessary duplication. Review requirements notation and identification, the intended organization of requirements, constraints and specification examples, and the disposition of the existing coverage matrix. [Current example coverage matrix](02.0-formulation/deliverables/example-coverage.md)
+The four agreed practices are to formulate requirements and constraints, explore concrete examples, review and confirm the specification, and maintain the specification.
+
+The agreed notation preferences are [EARS](docs/conventions.md#requirements-notation) where suitable for requirements, precise natural language or another suitable representation where appropriate, and Given/When/Then for concrete examples.
+
+- **Next discussion.** Discuss how progressive refinement applies to the relationships between Discovery objectives and rationale, proposed rules and Formulation requirements, including traceability and discoverability without unnecessary duplication. The precise Formulation reference conventions remain open.
+- **Scope of Discovery rules.** Whether and how proposed rules should cover product properties, internally established constraints and externally imposed constraints remains open.
+- Review requirement identification, the intended organization of requirements, constraints and specification examples, and the disposition of the existing coverage matrix. [Current example coverage matrix](02.0-formulation/deliverables/example-coverage.md)
 - Review ownership and organization of acceptance provenance. Check that Formulation guidance specializes the shared methodology. Remove the redundant prospective guidance from the historical acceptance record. [Formulation guidance](02.0-formulation/docs/maintaining-formulation.md) · [Historical acceptance record](02.0-formulation/docs/acceptance-record.md)
 
 ### README follow-up

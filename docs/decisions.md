@@ -10,7 +10,7 @@ Consult the records relevant to the work rather than the whole collection. Curre
 | --- | --- |
 | Identifying and linking to engineering knowledge | [Stage identifiers and references to identified knowledge](#stage-identifiers-and-references-to-identified-knowledge) · [Identification of traceable knowledge](#identification-of-traceable-knowledge) · [Engineering relationships and transitional indexes](#engineering-relationships-and-transitional-indexes) |
 | Stage interfaces, dependencies and the consumer boundary | [Complete solution specification](#complete-solution-specification-and-evaluation-independence) · [Seven-stage architecture](#seven-stage-pipeline-and-shared-evaluation-engine) · [Candidate staging](#conventional-candidate-stage-with-a-five-file-staging-boundary) |
-| Engineering methodology and independence from the product | [Proportionate application of engineering practices](#proportionate-application-of-engineering-practices) · [Individual and collaborative engineering work](#individual-and-collaborative-engineering-work) · [Person-led engineering and documentation readership](#person-led-engineering-and-documentation-readership) · [Engineering and product independence](#engineering-and-product-independence) · [Shared engineering principles](#shared-engineering-principles) · [Engineering relationships](#engineering-relationships-and-transitional-indexes) |
+| Engineering methodology and independence from the product | [Progressive refinement](#progressive-refinement-of-engineering-knowledge) · [Proportionate application of engineering practices](#proportionate-application-of-engineering-practices) · [Individual and collaborative engineering work](#individual-and-collaborative-engineering-work) · [Person-led engineering and documentation readership](#person-led-engineering-and-documentation-readership) · [Engineering and product independence](#engineering-and-product-independence) · [Shared engineering principles](#shared-engineering-principles) · [Engineering relationships](#engineering-relationships-and-transitional-indexes) |
 | Shared conventions, stage entry points and Authority removal | [Documentation roles within numbered stages](#documentation-roles-within-numbered-stages) · [Conceptual integration](#conceptual-integration-of-shared-engineering-documentation) · [Shared conventions and stage autonomy](#shared-conventions-and-stage-autonomy) · [Identification of traceable knowledge](#identification-of-traceable-knowledge) · [Redistribution of Authority](#redistribution-of-authority) |
 | Current engineering decision authority and product acceptance | [Specification-level acceptance](#specification-level-acceptance) · [Requester-only engineering decision authority](#requester-only-engineering-decision-authority) · [Redistribution of Authority](#redistribution-of-authority) |
 | Decision history and selective retrieval | [Decision records and historical retrieval](#decision-records-and-historical-retrieval) |
@@ -19,6 +19,14 @@ Consult the records relevant to the work rather than the whole collection. Curre
 | Earlier shared documentation arrangements | [Writing and maintenance guidance](#shared-guidance-for-writing-and-maintaining-documentation) · [Focused shared owners](#focused-owners-for-shared-engineering-documentation) · [Separate owners](#separate-owners-for-architecture-authority-and-decision-rationale) · [Conventions within existing owners](#documentation-conventions-within-existing-owners) |
 
 ## Architecture decisions
+
+### Progressive refinement of engineering knowledge
+
+**Accepted.** During the Formulation review, the requester accepted progressive refinement as a principle for all seven stages, shared engineering knowledge and the shared engine. The clarification connects iterative development and progressive specification with canonical knowledge ownership and change-impact analysis. [`docs/methodology.md` § Progressive refinement](methodology.md#progressive-refinement)
+
+The guidance on findings and changes left contributors to infer how it applied while they were developing more specific knowledge. Checking whether the foundations are adequate during that work can reveal a gap before a downstream assumption conceals it. Following the relevant relationships upstream as far as necessary helps contributors address consequential deficiencies at their source.
+
+Judging adequacy against the particular knowledge being established keeps development incremental and the work proportionate. Independent work can continue, and exploration can inform an upstream decision without settling it.
 
 ### Specification-level acceptance
 

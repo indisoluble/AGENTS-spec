@@ -99,6 +99,16 @@ Discovery, design, implementation and evaluation all establish knowledge: an und
 
 Maintain affected knowledge as it evolves. This does not require synchronizing every artifact after each individual edit. Temporary inconsistencies and unfinished work must remain explicit, and validation of an increment must check the consistency relevant to its outcome.
 
+### Progressive refinement
+
+Engineering knowledge develops through progressive refinement within and across its responsible scopes. When developing more specific knowledge, ensure that its foundations are sufficiently complete and precise for the knowledge being established.
+
+If the work exposes a consequential gap, ambiguity or inconsistency in its foundations, investigate and address it with the responsible knowledge owner. Continue upstream as far as necessary rather than compensating for inadequate foundations downstream. Distinguish such deficiencies from details legitimately determined within the current scope.
+
+Preserve unresolved questions and their consequences. Continue independent work where possible, and use investigation and exploration to inform unresolved upstream decisions without presuming their outcomes.
+
+When foundational knowledge changes, reconsider the affected knowledge and its relationships.
+
 ### Canonical knowledge ownership
 
 Each piece of engineering knowledge has a canonical owner: the scope responsible for maintaining it. Knowing the owner tells contributors where the knowledge is maintained and where a change to it belongs. Determine the owner from the knowledge's responsibility and scope, regardless of whether the knowledge is represented in documentation, code, tests, fixtures, configuration or another artifact. The architecture defines the responsibilities of the engineering system. [`docs/architecture.md` § Stage interfaces](architecture.md#stage-interfaces)

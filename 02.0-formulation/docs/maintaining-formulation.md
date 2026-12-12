@@ -1,37 +1,61 @@
 # Maintaining Formulation
 
-## Establish what the decision covers
+You can start with a proposed rule, a disputed example or feedback about an existing requirement. Move among the four practices as the question warrants. When you pause, make it easy to see what is settled, what remains open and which work depends on the answer.
 
-Read the proposed specification alongside the existing requirements and constraints, the relevant objective and rationale, and any Discovery cases, decisions or open questions that bear on it. [`02.0-formulation/deliverables/baseline.md`](../deliverables/baseline.md) · [`01-discovery/deliverables/objectives-and-rationale.md`](../../01-discovery/deliverables/objectives-and-rationale.md) · [`01-discovery/deliverables/open-questions.md`](../../01-discovery/deliverables/open-questions.md)
+## Formulate requirements and constraints
 
-Identify the requester's decision, the version they reviewed, and the outcome, conditions, exceptions, and examples their decision covers. Make the decision traceable from the entry. Several rules can share one source, as BR1–BR10 share the owner-reported acceptance account ([`02.0-formulation/docs/acceptance-record.md` § Behavioral acceptance and editorial provenance](acceptance-record.md#behavioral-acceptance-and-editorial-provenance)). Distinguish the editor’s interpretation from what the source establishes about the decision maker’s reasons.
+Use Discovery's objectives, priorities and rationale to understand the intended outcome. Read the relevant proposed rules, examples, open questions and requester conclusions together. Compare the outcome with existing requirements and applicable constraints. [`01-discovery/README.md` § Discovery outputs](../../01-discovery/README.md#discovery-outputs)
 
-For a partial decision, formulate the settled outcome and link the remaining choice to its Discovery question ([`01-discovery/deliverables/open-questions.md`](../../01-discovery/deliverables/open-questions.md)). New evidence may reopen a question. Revising accepted intent takes a product decision, distinct from mechanism selection, implementation authorization and release permission. [`docs/methodology.md` § Changing established engineering knowledge](../../docs/methodology.md#changing-established-engineering-knowledge)
+For behavior, state who acts, under what conditions and with what observable result. For a product property, specify what must hold and when. Preserve the difference between obligations, permissions and qualified recommendations.
 
-## Write or amend the rule
+Describe what each constraint governs, how strongly it applies, how to measure it where relevant and which exceptions it allows. For example, treating the preferred size of the delivered contract as a hard ceiling would remove an established exception. [`02.0-formulation/deliverables/baseline.md` § Portability and standing-context qualifications](../deliverables/baseline.md#portability-and-standing-context-qualifications)
 
-1. Identify the actor or artifact, the circumstances that trigger the rule, and an outcome a reader could observe. Ask what a satisfying response and a violation would look like under the same conditions. Vary a condition to expose a permission or exception. If the decision leaves it unclear whether a response is allowed, take that distinction back to Discovery.
-2. State the rule in the vocabulary of the task. The baseline uses EARS (Easy Approach to Requirements Syntax) to connect conditions to required responses. For an event-driven duty, the form is “When [event], the [actor] shall [response].” A state can qualify when the duty applies. Keep exceptions close and use additional sentences when needed. Preserve the difference between a duty, a permissible choice, and a recommendation with justified departures. EARS is Formulation's specification technique. BDD uses concrete examples to establish shared understanding. [Cucumber on Formulation](https://cucumber.io/docs/bdd/#formulation-what-it-should-do)
-3. Keep the requirement’s ID when amending it. Give a newly accepted outcome its own baseline entry and ID if no existing requirement covers it. Compare what the decision and the proposed wording require, recommend, permit, or prohibit, for whom and when. Check interacting rules, priorities, and applicable constraints, including their measurement and exceptions. An editorial clarification preserves what would satisfy or violate the existing rule. A newly required response, an earlier deadline, or a lost exception needs authority for that change.
+Ask whether another mechanism could produce the same permitted outcome. Keep that option open wherever the requirement and constraints allow it. [PR1 — Self-contained operating contract](../deliverables/baseline.md#established-product-requirement), for instance, requires the contract itself to contain every operative instruction. It leaves open how a bridge loads the contract.
 
-For example, read [`02.0-formulation/deliverables/baseline.md` § BR3 — Autonomy within authorization and prior direction](../deliverables/baseline.md#br3--autonomy-within-authorization-and-prior-direction) against two actions by an agent considering a new consequential architectural direction. Obtaining direction before adopting it satisfies the consultation duty when the specific choice lacks prior authorization. Disclosing the choice afterwards addresses a separate duty and cannot supply prior authorization. Extending that same mandatory timing to *every* unsettled material choice would also change BR3, which gives other choices a qualified ask-first recommendation. The R2 rationale ([`01-discovery/deliverables/objectives-and-rationale.md` § R2](../../01-discovery/deliverables/objectives-and-rationale.md#r2)) explains the interest in requester control.
+Prefer EARS where its patterns suit behavioral requirements. For product properties, use EARS or precise natural language as appropriate. Express constraints in precise prose or another representation suited to the knowledge. [`docs/conventions.md` § Requirements notation](../../docs/conventions.md#requirements-notation)
 
-Keep essential qualifications with the rule. Link its rationale and acceptance source from the baseline. Ask whether a different mechanism could yield the same permitted outcomes under the same constraints. For example, [`02.0-formulation/deliverables/baseline.md` § BR6 — Learning from observed results](../deliverables/baseline.md#br6--learning-from-observed-results) requires the agent to use observed results in subsequent work. It leaves room for more than one way to learn from them.
+## Explore concrete examples
 
-## Formulate examples of intended behavior
+Use relevant Discovery examples or develop cases during Formulation. Choose cases for the distinctions they reveal. Look for a situation where plausible interpretations lead to different answers. Try a counterexample or vary a condition to expose a missing qualification, an exception or the boundary between a permitted outcome and a violation.
 
-Use a case from Discovery or develop one while formulating the requirement. Describe the starting facts, the event or action and the observable outcome. Given/When/Then can make that sequence readable. Review the rule and its examples together when confirming intended behavior with the requester. If a case exposes an unresolved choice, take that question back to Discovery. [Cucumber on concrete examples](https://cucumber.io/docs/bdd/examples/)
+Consider [BR3 — Autonomy within authorization and prior direction](../deliverables/baseline.md#br3--autonomy-within-authorization-and-prior-direction). An agent wants to adopt a new consequential architectural direction. If the requester has already authorized that specific choice, the agent need not ask again. Otherwise, the agent must obtain direction first. Disclosure afterwards cannot supply missing authorization. Extending that duty to every unsettled material choice would turn a qualified recommendation into an obligation.
 
-Make clear which facts determine the outcome. For example, when a rule grants a permission, showing one permitted response should leave the other permitted responses available. Vary an incidental detail or substitute a different mechanism. If that changes what the reader would judge correct, check whether the requester intended that restriction.
+### Formulate examples of intended behavior
 
-Keep the example with the requirement it clarifies and preserve the conditions covered by the decision. When it draws on a Discovery case, refer back to the source so readers can recover the exploration and any qualifications. The source may include alternatives outside the scope of the accepted specification.
+Prefer Given/When/Then, as in Discovery. Make the relevant facts, event and observable outcome clear enough for a reader to understand and use in automation. Choose another form when it conveys the distinction more clearly. [`01-discovery/docs/practices.md` § Add or revise a proposed example](../../01-discovery/docs/practices.md#add-or-revise-a-proposed-example)
 
-## Verify the rule and its coverage
+Show how the requirement applies in those circumstances. If the example shows one permitted response, check that incidental details leave other permitted responses available. When drawing on a Discovery case, link to it and distinguish the details covered by the accepted specification from alternatives still under exploration.
 
-Compare the baseline with the decision and the previous version, including adjacent qualifications, interacting rules and constraints. Check that a reader can distinguish permitted outcomes from violations using the baseline alone. Report a missing decision or an ambiguity with the conditions that expose it.
+## Review and confirm the specification
 
-Coverage in the existing matrix describes how proposed Discovery examples illustrate accepted rules. An association supplies no evidence of product acceptance, execution or satisfaction.
+Read the requirements, constraints and examples together. Check that they faithfully express the requester's intent and are consistent, feasible and verifiable. Look beyond the examples for conditions where the wording could weaken a duty, turn a permission into an obligation or lose an exception.
 
-Use the coverage matrix ([`02.0-formulation/deliverables/example-coverage.md`](../deliverables/example-coverage.md)) when an accepted requirement relates to a Discovery case. Compare the proposed outcome with the requirement and its qualifications. Index the current subject-scoped EX identifier once under its primary requirement in the appropriate coverage column. For a Detail review entry, name the procedure or interpretation that needs separate consideration. List the same identifier under each other requirement the case exercises.
+Is the specification precise enough for Acceptance to derive criteria for evaluating satisfaction independently of the chosen solution? Can Design select and specify a solution that meets the requirements and applicable constraints without having to decide what the requester meant? [`docs/architecture.md` § Stage interfaces](../../docs/architecture.md#stage-interfaces)
 
-If a requirement changes name, splits, or no longer applies, revise its associations here. Preserve the Discovery ID and use the historical lookup ([`02.0-formulation/deliverables/example-coverage.md` § Historical example IDs](../deliverables/example-coverage.md#historical-example-ids)) to resolve earlier BR/PR-derived or sequential EX identifiers. Check each mapped ID against the Discovery suite ([`01-discovery/deliverables/example-coverage.md` § Proposed example suites](../../01-discovery/deliverables/example-coverage.md#proposed-example-suites)) containing the example and reconcile both column totals with the mapped cases. A new Discovery proposal can remain unmapped until an accepted requirement relates to it.
+If the work exposes a consequential gap, ambiguity or conflict in its foundations, investigate it with the responsible owner as far upstream as necessary. Return unsettled product intent to Discovery with the circumstances that distinguish the alternatives and their consequences. Continue independent work and explore alternatives to inform the decision without assuming its outcome. [`docs/methodology.md` § Progressive refinement](../../docs/methodology.md#progressive-refinement)
+
+### Establish what the decision covers
+
+A requester conclusion in Discovery can settle a question while acceptance of the specification is still pending. Obtain the requester's acceptance of the specification or the relevant revision. The requester alone decides what to accept. One decision can cover several requirements, constraints and examples together. Examples within its scope are part of the specification and establish how the requirements apply.
+
+Preserve the conditions, exceptions and qualifications of what the requester accepted. For a partial decision, identify what remains uncertain and its effects, and link to the open question in Discovery. Directory placement, normative wording, implementation and passing evaluations cannot establish or extend acceptance. [`docs/methodology.md` § Formulation (02.0)](../../docs/methodology.md#formulation-020)
+
+## Maintain the specification
+
+Integrate accepted changes with the requirements, constraints and examples they affect. The current specification must tell readers what applies and what remains open without requiring them to reconstruct its acceptance history.
+
+You can ordinarily rely on the knowledge its canonical owner maintains as established, within the stated scope and qualifications. In Formulation, this means readers can use the accepted specification without a separate approval reference for each requirement. Investigate consequential uncertainty about status or authority before relying on the affected knowledge. [`docs/methodology.md` § Canonical knowledge ownership](../../docs/methodology.md#canonical-knowledge-ownership)
+
+### Trace requirements to their foundations
+
+Link each requirement directly to the Discovery rules from which it derives. Discovery links those rules to the objectives they serve. Avoid repeating objective links already supplied by the rules. Several rules may inform one requirement and one rule may inform several requirements.
+
+Preserve direct relationships to other knowledge that shapes the requirement, such as a requester decision that establishes an exception or an externally imposed constraint. Make gaps explicit without inventing intermediate rules.
+
+Follow hyperlinks upstream and search the repository for an existing identifier or link target to find dependents. Check the context of each reference to understand which conditions and qualifications carry through. [`docs/conventions.md` § Internal references](../../docs/conventions.md#internal-references)
+
+### Reconsider established knowledge
+
+When feedback challenges the specification, bring the relevant observations, conditions and evidence limitations back to the responsible owner. A clarification that preserves accepted meaning needs no new product decision. A change to what counts as satisfaction requires the requester's acceptance. Reassess affected knowledge and relationships when their foundations change. [`docs/methodology.md` § Changing established engineering knowledge](../../docs/methodology.md#changing-established-engineering-knowledge)
+
+Preserve significant decisions and their rationale, consequential history and material limits on sources and evidence. Distinguish the reasons the requester gave from later interpretations. [`docs/conventions.md` § Decision records](../../docs/conventions.md#decision-records)

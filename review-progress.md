@@ -2,46 +2,29 @@
 
 Temporary coordination record for handovers between review conversations. Remove it when the review is complete.
 
-The accepted starting baseline for the established knowledge clarification in `indisoluble/AGENTS-spec` on `clarify` is `607e3f23eff42f094853f73b288d1b153a691d05`.
+The accepted starting baseline for the Formulation supporting documentation review in `indisoluble/AGENTS-spec` on `clarify` is `f2ede9f696f0fd364284dcc36441a42e9a040179`.
 
 ## Review strategy
 
-1. **First pass.** Establish each stage's engineering practices, responsibilities, documentation and conventions. Review stage READMEs and supporting documentation, with consequential changes to shared documentation where necessary. Limit stage deliverable edits to individually authorized corrections or necessary reference maintenance.
-2. **Second pass.** Once the engineering documentation is established, review and reconcile the stage deliverables against the agreed practices and conventions.
+Apply [progressive refinement](docs/methodology.md#progressive-refinement) and [proportionality](docs/methodology.md#applying-engineering-practices-proportionately) across both passes. Preserve established shared conventions.
+
+1. **First pass.** Review each stage's README and supporting guidance. Establish its purpose, responsibilities, upstream knowledge, principal practices and feedback paths. Explain its outputs precisely enough for subsequent stages to use them and identify when to refine upstream knowledge. Limit deliverable edits to individually authorized corrections or necessary reference maintenance.
+2. **Second pass.** Review, develop and reconcile the actual deliverables. Refine stage guidance and decide organization, local identification, representations, navigation and migration only as the work warrants. Reconsider Discovery's accepted organizational choices only if actual needs emerge.
 
 ## Review position
 
-- Shared documentation and Discovery documentation at the starting baseline are reviewed and accepted.
-- The Formulation README at that baseline passed independent review. The first-pass review of Formulation's supporting documentation is underway. [`02.0-formulation/README.md`](02.0-formulation/README.md)
-- Specification-level acceptance is agreed, implemented and reviewed. [Specification-level acceptance decision](docs/decisions.md#specification-level-acceptance)
-- Progressive refinement at the starting baseline passed independent review. [Progressive refinement decision](docs/decisions.md#progressive-refinement-of-engineering-knowledge)
-- Following independent assessment of the relationship between maintained knowledge and its established status, the requester accepted the shared clarification and removal of the obligation to preserve every reviewed specification version. This implementation awaits independent review. [Reliance on established engineering knowledge](docs/decisions.md#reliance-on-established-engineering-knowledge)
-- Subsequent stages still await substantive review following the limited cross-stage reconciliation for specification-level acceptance.
+- The shared and Discovery documentation are accepted, including the shared decisions on [specification-level acceptance](docs/decisions.md#specification-level-acceptance) and [progressive refinement](docs/decisions.md#progressive-refinement-of-engineering-knowledge). The [Formulation README](02.0-formulation/README.md) passed independent review.
+- The shared clarification on [reliance on established engineering knowledge](docs/decisions.md#reliance-on-established-engineering-knowledge), including removal of the obligation to preserve every reviewed specification version, passed independent review at the starting baseline.
+- Formulation's conceptual discussions are complete. The [supporting guidance](02.0-formulation/docs/README.md) is implemented and awaits independent review.
+- **Review Acceptance (02.1) next** once this implementation is accepted. Subsequent stages still await substantive review following limited cross-stage reconciliation for specification-level acceptance.
 
-## Formulation documentation
+## Formulation agreements
 
-### Supporting-documentation review
+The four related practices are to formulate requirements and constraints, explore concrete examples, review and confirm the specification, and maintain the specification. [`02.0-formulation/docs/maintaining-formulation.md`](02.0-formulation/docs/maintaining-formulation.md)
 
-The four agreed practices are to formulate requirements and constraints, explore concrete examples, review and confirm the specification, and maintain the specification.
-
-The agreed notation preferences are [EARS](docs/conventions.md#requirements-notation) where suitable for requirements, precise natural language or another suitable representation where appropriate, and Given/When/Then for concrete examples.
-
-- **Traceability.** Requirements link directly to the Discovery rules from which they derive. Rules link to the objectives they serve. Avoid repeating objective links already established through rules. Preserve direct relationships to other actual foundations. Apply [progressive refinement](docs/methodology.md#progressive-refinement) when foundations prove insufficient.
-- **Discoverability.** Use stable identifiers, hyperlinks and ordinary repository search. Add navigation aids only for a demonstrated practical need.
-- **Discovery rules.** No separate taxonomy or predefined scope is needed. Consider shortening “proposed behavioral rules” to “proposed rules” only if actual work reveals that the term is too restrictive.
-- **Acceptance provenance.** Formulation maintains the accepted product specification. No separate process for managing acceptance or retaining every reviewed version is required. Maintain actual upstream relationships and preserve significant decisions and consequential provenance under shared guidance. [Canonical knowledge ownership](docs/methodology.md#canonical-knowledge-ownership) · [Decision records](docs/conventions.md#decision-records)
-
-### Next Formulation discussions
-
-1. Deliverable organization and identification for requirements, constraints and specification examples.
-2. Disposition of existing records and migration conventions, including the [current example coverage matrix](02.0-formulation/deliverables/example-coverage.md).
-3. Supporting-documentation organization.
-
-When implementing the agreed practices, align the [Formulation guidance](02.0-formulation/docs/maintaining-formulation.md) with the shared clarification and remove blanket requirements for acceptance sources and approval references. Remove redundant prospective instructions from the [historical acceptance record](02.0-formulation/docs/acceptance-record.md). Preserve its consequential historical content pending the second-pass deliverable review.
-
-### README follow-up
-
-Update the Formulation README's Documentation section to reflect the intended deliverable organization once it has been agreed. [`02.0-formulation/README.md` § Documentation](02.0-formulation/README.md#documentation)
+- **Notation.** Prefer [EARS](docs/conventions.md#requirements-notation) where suitable for behavior, EARS or precise natural language for properties, precise prose or another suitable representation for constraints, and Given/When/Then for examples.
+- **Traceability.** Link requirements to their source Discovery rules and rules to objectives, avoiding redundant links. Preserve other direct foundations and many-to-many relationships. Use existing identifiers, hyperlinks and repository search in either direction. Refine insufficient foundations upstream.
+- **Acceptance provenance.** Formulation maintains the specification the requester accepts, including examples within the decision's scope. No separate approval reference per entry or reconstruction of acceptance history is required for ordinary use. Preserve significant decisions, rationale and consequential provenance. [Canonical knowledge ownership](docs/methodology.md#canonical-knowledge-ownership) · [Decision records](docs/conventions.md#decision-records)
 
 ## Subsequent documentation reviews
 
@@ -57,9 +40,11 @@ Each review will determine whether any changes are warranted.
 ## Second-pass references
 
 - **Discovery deliverables.** Organization and identifier migration, example consolidation and preservation of consequential historical provenance. [Discovery migration record](01-discovery/docs/deliverable-conventions.md#current-records-and-deferred-migration) · [Historical example sources](docs/contract-traces.md#sources-for-the-proposed-examples)
+- **Discovery terminology.** Consider shortening “proposed behavioral rules” to “proposed rules” only if actual work reveals that the term is too restrictive. No separate rule taxonomy or predefined scope is needed.
 - **Discovery objectives.** Existing priorities and the limits of their recorded rationale. [Established objectives](01-discovery/deliverables/objectives-and-rationale.md#established-objectives)
 - **Historically qualified examples.** [EX-AC-005](01-discovery/deliverables/proposed-examples/authorization-and-communication.md#ex-ac-005--disclose-a-material-assumption-at-the-applicable-reporting-occasion) · [EX-AC-007](01-discovery/deliverables/proposed-examples/authorization-and-communication.md#ex-ac-007--normally-ask-about-other-unsettled-material-choices) · [EX-AC-010](01-discovery/deliverables/proposed-examples/authorization-and-communication.md#ex-ac-010--frame-substantial-work-without-creating-an-approval-gate) · [EX-VL-004](01-discovery/deliverables/proposed-examples/validation-and-learning.md#ex-vl-004--failure-is-not-permission-to-lower-the-bar) · [Source qualifications](docs/contract-traces.md#sources-for-the-proposed-examples)
-- **Formulation deliverables.** Specification and example reconciliation. [Product baseline](02.0-formulation/deliverables/baseline.md) · [Example coverage matrix](02.0-formulation/deliverables/example-coverage.md)
+- **Formulation deliverables.** Reconcile the [product baseline](02.0-formulation/deliverables/baseline.md) with Discovery knowledge, including proposed examples. Consider organization, local identification and migration for requirements, constraints and specification examples as needed. Update deliverable navigation in [`02.0-formulation/README.md` § Documentation](02.0-formulation/README.md#documentation) once the organization is agreed.
+- **Formulation records.** Decide the disposition of the [historical acceptance record](02.0-formulation/docs/acceptance-record.md) and [example coverage matrix](02.0-formulation/deliverables/example-coverage.md). Preserve consequential history, qualifications and evidence limits. Repair affected references, including those using legacy identifiers, and verify that reviewed cases remain identifiable.
 - **Requirements review.** Two requester conclusions of November 22, 2026, awaiting requirements review. [Requester conclusions](01-discovery/deliverables/open-questions.md#requester-conclusions-awaiting-requirements-review)
 - **Acceptance and Design.** Existing independent Acceptance coverage gaps and incomplete legacy Design traceability. [Acceptance coverage](02.1-acceptance/deliverables/coverage.md) · [Complete solution specification decision](docs/decisions.md#complete-solution-specification-and-evaluation-independence)
 - **Evaluation definitions.** Provisional evaluation derivation and provenance. [Provisional clause-based coverage](03.1-conformance/deliverables/coverage.md) · [Evaluation model](05-evaluation/docs/evaluation-model.md#from-a-clause-to-a-coverage-claim)

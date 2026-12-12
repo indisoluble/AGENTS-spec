@@ -16,5 +16,3 @@ The requester established PR1 through the requirements-led engineering decision 
 - Constraints retain their stated strength, measurement, exceptions and revision conditions.
 - The requester left the example draft ([`01-discovery/deliverables/example-coverage.md` § Sources and decision scope](../../01-discovery/deliverables/example-coverage.md#sources-and-decision-scope)) unaccepted. All examples remain proposed, including examples of accepted clarifications.
 - Acceptance covers the outcomes and their essential qualifications. It does not extend to every method or wording choice used to express them. The migration-fidelity review ([`docs/decisions.md` § Engineering authority and the runtime contract](../../docs/decisions.md#engineering-authority-and-the-runtime-contract)) had its own authorization and scope.
-
-For a subsequent decision, record its source, the specification version reviewed and the scope and qualifications of the requester's acceptance. [`02.0-formulation/docs/maintaining-formulation.md` § Establish what the decision covers](maintaining-formulation.md#establish-what-the-decision-covers)

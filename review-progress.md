@@ -2,7 +2,7 @@
 
 Temporary coordination record for handovers between review conversations. Remove it when the review is complete.
 
-The accepted starting baseline for the Formulation supporting documentation review in `indisoluble/AGENTS-spec` on `clarify` is `f2ede9f696f0fd364284dcc36441a42e9a040179`.
+The accepted starting baseline for the integrated review corrections in `indisoluble/AGENTS-spec` on `clarify` is `69bdfb7613cd5509f41982f7d4d99d1c9bead512`.
 
 ## Review strategy
 
@@ -14,9 +14,11 @@ Apply [progressive refinement](docs/methodology.md#progressive-refinement) and [
 ## Review position
 
 - The shared and Discovery documentation are accepted, including the shared decisions on [specification-level acceptance](docs/decisions.md#specification-level-acceptance) and [progressive refinement](docs/decisions.md#progressive-refinement-of-engineering-knowledge). The [Formulation README](02.0-formulation/README.md) passed independent review.
-- The shared clarification on [reliance on established engineering knowledge](docs/decisions.md#reliance-on-established-engineering-knowledge), including removal of the obligation to preserve every reviewed specification version, passed independent review at the starting baseline.
-- Formulation's conceptual discussions are complete. The [supporting guidance](02.0-formulation/docs/README.md) is implemented and awaits independent review.
-- **Review Acceptance (02.1) next** once this implementation is accepted. Subsequent stages still await substantive review following limited cross-stage reconciliation for specification-level acceptance.
+- The shared clarification on [reliance on established engineering knowledge](docs/decisions.md#reliance-on-established-engineering-knowledge), including removal of the obligation to preserve every reviewed specification version, passed independent review.
+- Formulation's [supporting guidance](02.0-formulation/docs/README.md) passed independent review at the starting baseline.
+- The requester accepted the independent integrated review of Shared, Discovery and Formulation. It found no blockers and confirmed that the documentation sufficiently establishes responsibilities, interfaces, canonical ownership and independence. Deliverable completeness remains subject to the second pass.
+- The agreed corrections for [N1 — partial specification acceptance](02.0-formulation/docs/maintaining-formulation.md#establish-what-the-decision-covers) and [N2 — collaborative Discovery](01-discovery/README.md) are implemented and await independent review.
+- **Review Acceptance (02.1) next.** Subsequent stages still await substantive review following limited cross-stage reconciliation for specification-level acceptance.
 
 ## Formulation agreements
 
@@ -43,7 +45,7 @@ Each review will determine whether any changes are warranted.
 - **Discovery terminology.** Consider shortening “proposed behavioral rules” to “proposed rules” only if actual work reveals that the term is too restrictive. No separate rule taxonomy or predefined scope is needed.
 - **Discovery objectives.** Existing priorities and the limits of their recorded rationale. [Established objectives](01-discovery/deliverables/objectives-and-rationale.md#established-objectives)
 - **Historically qualified examples.** [EX-AC-005](01-discovery/deliverables/proposed-examples/authorization-and-communication.md#ex-ac-005--disclose-a-material-assumption-at-the-applicable-reporting-occasion) · [EX-AC-007](01-discovery/deliverables/proposed-examples/authorization-and-communication.md#ex-ac-007--normally-ask-about-other-unsettled-material-choices) · [EX-AC-010](01-discovery/deliverables/proposed-examples/authorization-and-communication.md#ex-ac-010--frame-substantial-work-without-creating-an-approval-gate) · [EX-VL-004](01-discovery/deliverables/proposed-examples/validation-and-learning.md#ex-vl-004--failure-is-not-permission-to-lower-the-bar) · [Source qualifications](docs/contract-traces.md#sources-for-the-proposed-examples)
-- **Formulation deliverables.** Reconcile the [product baseline](02.0-formulation/deliverables/baseline.md) with Discovery knowledge, including proposed examples. Consider organization, local identification and migration for requirements, constraints and specification examples as needed. Update deliverable navigation in [`02.0-formulation/README.md` § Documentation](02.0-formulation/README.md#documentation) once the organization is agreed.
+- **Formulation deliverables.** Reconcile the [product baseline](02.0-formulation/deliverables/baseline.md) with Discovery knowledge, including proposed examples. Make the implications of [unresolved product questions](01-discovery/deliverables/open-questions.md#unresolved-outcomes) explicit for each affected requirement. Verify that readers can understand legacy requirements independently of selected solutions. Consider organization, local identification and migration for requirements, constraints and specification examples as needed. Update deliverable navigation in [`02.0-formulation/README.md` § Documentation](02.0-formulation/README.md#documentation) once the organization is agreed.
 - **Formulation records.** Decide the disposition of the [historical acceptance record](02.0-formulation/docs/acceptance-record.md) and [example coverage matrix](02.0-formulation/deliverables/example-coverage.md). Preserve consequential history, qualifications and evidence limits. Repair affected references, including those using legacy identifiers, and verify that reviewed cases remain identifiable.
 - **Requirements review.** Two requester conclusions of November 22, 2026, awaiting requirements review. [Requester conclusions](01-discovery/deliverables/open-questions.md#requester-conclusions-awaiting-requirements-review)
 - **Acceptance and Design.** Existing independent Acceptance coverage gaps and incomplete legacy Design traceability. [Acceptance coverage](02.1-acceptance/deliverables/coverage.md) · [Complete solution specification decision](docs/decisions.md#complete-solution-specification-and-evaluation-independence)

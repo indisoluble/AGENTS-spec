@@ -38,7 +38,7 @@ If the work exposes a consequential gap, ambiguity or conflict in its foundation
 
 A requester conclusion in Discovery can settle a question while acceptance of the specification is still pending. Obtain the requester's acceptance of the specification or the relevant revision. The requester alone decides what to accept. One decision can cover several requirements, constraints and examples together. Examples within its scope are part of the specification and establish how the requirements apply.
 
-Preserve the conditions, exceptions and qualifications of what the requester accepted. For a partial decision, identify what remains uncertain and its effects, and link to the open question in Discovery. Directory placement, normative wording, implementation and passing evaluations cannot establish or extend acceptance. [`docs/methodology.md` § Formulation (02.0)](../../docs/methodology.md#formulation-020)
+Preserve the conditions, exceptions and qualifications of what the requester accepted. For a partial decision, distinguish pending specification acceptance from unresolved product intent. Return unresolved product questions to Discovery and preserve their consequences for the affected work. Directory placement, normative wording, implementation and passing evaluations cannot establish or extend acceptance. [`docs/methodology.md` § Formulation (02.0)](../../docs/methodology.md#formulation-020)
 
 ## Maintain the specification
 

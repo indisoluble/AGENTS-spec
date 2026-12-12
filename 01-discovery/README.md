@@ -4,7 +4,7 @@ Discovery is the behavior-driven development (BDD) practice of exploring what a 
 
 AGENTS-spec applies this practice to developing an operating contract (`AGENTS.md`) that steers the behavior of coding agents. The purpose of Discovery is to understand the needs of people requesting changes from coding agents and determine which behaviors the contract should promote. The requester decides product outcomes and priorities.
 
-As established in the shared methodology, you can explore desired behavior individually or collaboratively. Discussion is optional and can help clarify competing interpretations of what the requester wants. [`docs/methodology.md` § Discovery (01)](../docs/methodology.md#discovery-01)
+As established in the shared methodology, you can explore desired behavior individually or collaboratively. When working collaboratively, establish a shared understanding of the desired behavior and resolve consequential differences in interpretation. Choose a working format appropriate to the circumstances. [`docs/methodology.md` § Discovery (01)](../docs/methodology.md#discovery-01)
 
 ## Exploring desired behavior
 

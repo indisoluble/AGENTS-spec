@@ -2,7 +2,7 @@
 
 Temporary coordination record for handovers between review conversations. Remove it when the review is complete.
 
-Review baseline for `indisoluble/AGENTS-spec` on `clarify` is `d8c906254cdcc86ad9c723197b3c4cfcfe5c1e5a`.
+The accepted starting baseline for the Formulation README implementation in `indisoluble/AGENTS-spec` on `clarify` is `801fc28735dfaa9099376b2244c59d72d6d2474e`.
 
 ## Review strategy
 
@@ -12,14 +12,20 @@ Review baseline for `indisoluble/AGENTS-spec` on `clarify` is `d8c906254cdcc86ad
 ## Review position
 
 - Shared documentation and Discovery documentation are reviewed and accepted.
-- Formulation's first pass is underway. Its purpose and principal activities are conceptually agreed. Specification-level acceptance is agreed, implemented and reviewed. [Specification-level acceptance decision](docs/decisions.md#specification-level-acceptance)
-- Discuss Formulation's outputs next, then review its documentation and navigation, followed by its supporting documentation.
+- Formulation's first pass is underway. The requester has agreed on its purpose, principal activities, outputs and documentation navigation. The README implements that agreement and awaits independent review. [`02.0-formulation/README.md`](02.0-formulation/README.md)
+- Specification-level acceptance is agreed, implemented and reviewed. [Specification-level acceptance decision](docs/decisions.md#specification-level-acceptance)
 - Subsequent stages still await substantive review following the limited cross-stage reconciliation for specification-level acceptance.
 
 ## Formulation documentation
 
-- **Outputs, documentation and navigation.** Review how requirements relate to Discovery proposals, objectives and rationale, and how readers can find those relationships without unnecessary duplication. Review requirements notation and identification, the intended organization of requirements, constraints and specification examples, and the disposition of the existing coverage matrix. [Formulation README](02.0-formulation/README.md) · [Current example coverage matrix](02.0-formulation/deliverables/example-coverage.md)
-- **Supporting documentation.** Review ownership and organization of acceptance provenance. Check that Formulation guidance specializes the shared methodology. Remove the redundant prospective guidance from the historical acceptance record. [Formulation guidance](02.0-formulation/docs/maintaining-formulation.md) · [Historical acceptance record](02.0-formulation/docs/acceptance-record.md)
+### Supporting-documentation review
+
+- Review how requirements relate to Discovery proposals, objectives and rationale, and how readers can find those relationships without unnecessary duplication. Review requirements notation and identification, the intended organization of requirements, constraints and specification examples, and the disposition of the existing coverage matrix. [Current example coverage matrix](02.0-formulation/deliverables/example-coverage.md)
+- Review ownership and organization of acceptance provenance. Check that Formulation guidance specializes the shared methodology. Remove the redundant prospective guidance from the historical acceptance record. [Formulation guidance](02.0-formulation/docs/maintaining-formulation.md) · [Historical acceptance record](02.0-formulation/docs/acceptance-record.md)
+
+### README follow-up
+
+Update the Formulation README's Documentation section to reflect the intended deliverable organization once it has been agreed. [`02.0-formulation/README.md` § Documentation](02.0-formulation/README.md#documentation)
 
 ## Subsequent documentation reviews
 

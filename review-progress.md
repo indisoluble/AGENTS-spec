@@ -2,7 +2,7 @@
 
 Temporary coordination record for handovers between review conversations. Remove it when the review is complete.
 
-The accepted starting baseline for the progressive refinement clarification in `indisoluble/AGENTS-spec` on `clarify` is `43591c3970195106899f92f7c74519001d2b3619`.
+The accepted starting baseline for the established knowledge clarification in `indisoluble/AGENTS-spec` on `clarify` is `607e3f23eff42f094853f73b288d1b153a691d05`.
 
 ## Review strategy
 
@@ -14,7 +14,8 @@ The accepted starting baseline for the progressive refinement clarification in `
 - Shared documentation and Discovery documentation at the starting baseline are reviewed and accepted.
 - The Formulation README at that baseline passed independent review. The first-pass review of Formulation's supporting documentation is underway. [`02.0-formulation/README.md`](02.0-formulation/README.md)
 - Specification-level acceptance is agreed, implemented and reviewed. [Specification-level acceptance decision](docs/decisions.md#specification-level-acceptance)
-- Progressive refinement was independently assessed and accepted as a shared engineering principle. Its implementation awaits independent review. [Progressive refinement decision](docs/decisions.md#progressive-refinement-of-engineering-knowledge)
+- Progressive refinement at the starting baseline passed independent review. [Progressive refinement decision](docs/decisions.md#progressive-refinement-of-engineering-knowledge)
+- Following independent assessment of the relationship between maintained knowledge and its established status, the requester accepted the shared clarification and removal of the obligation to preserve every reviewed specification version. This implementation awaits independent review. [Reliance on established engineering knowledge](docs/decisions.md#reliance-on-established-engineering-knowledge)
 - Subsequent stages still await substantive review following the limited cross-stage reconciliation for specification-level acceptance.
 
 ## Formulation documentation
@@ -25,10 +26,18 @@ The four agreed practices are to formulate requirements and constraints, explore
 
 The agreed notation preferences are [EARS](docs/conventions.md#requirements-notation) where suitable for requirements, precise natural language or another suitable representation where appropriate, and Given/When/Then for concrete examples.
 
-- **Next discussion.** Discuss how progressive refinement applies to the relationships between Discovery objectives and rationale, proposed rules and Formulation requirements, including traceability and discoverability without unnecessary duplication. The precise Formulation reference conventions remain open.
-- **Scope of Discovery rules.** Whether and how proposed rules should cover product properties, internally established constraints and externally imposed constraints remains open.
-- Review requirement identification, the intended organization of requirements, constraints and specification examples, and the disposition of the existing coverage matrix. [Current example coverage matrix](02.0-formulation/deliverables/example-coverage.md)
-- Review ownership and organization of acceptance provenance. Check that Formulation guidance specializes the shared methodology. Remove the redundant prospective guidance from the historical acceptance record. [Formulation guidance](02.0-formulation/docs/maintaining-formulation.md) · [Historical acceptance record](02.0-formulation/docs/acceptance-record.md)
+- **Traceability.** Requirements link directly to the Discovery rules from which they derive. Rules link to the objectives they serve. Avoid repeating objective links already established through rules. Preserve direct relationships to other actual foundations. Apply [progressive refinement](docs/methodology.md#progressive-refinement) when foundations prove insufficient.
+- **Discoverability.** Use stable identifiers, hyperlinks and ordinary repository search. Add navigation aids only for a demonstrated practical need.
+- **Discovery rules.** No separate taxonomy or predefined scope is needed. Consider shortening “proposed behavioral rules” to “proposed rules” only if actual work reveals that the term is too restrictive.
+- **Acceptance provenance.** Formulation maintains the accepted product specification. No separate process for managing acceptance or retaining every reviewed version is required. Maintain actual upstream relationships and preserve significant decisions and consequential provenance under shared guidance. [Canonical knowledge ownership](docs/methodology.md#canonical-knowledge-ownership) · [Decision records](docs/conventions.md#decision-records)
+
+### Next Formulation discussions
+
+1. Deliverable organization and identification for requirements, constraints and specification examples.
+2. Disposition of existing records and migration conventions, including the [current example coverage matrix](02.0-formulation/deliverables/example-coverage.md).
+3. Supporting-documentation organization.
+
+When implementing the agreed practices, align the [Formulation guidance](02.0-formulation/docs/maintaining-formulation.md) with the shared clarification and remove blanket requirements for acceptance sources and approval references. Remove redundant prospective instructions from the [historical acceptance record](02.0-formulation/docs/acceptance-record.md). Preserve its consequential historical content pending the second-pass deliverable review.
 
 ### README follow-up
 
@@ -39,7 +48,7 @@ Update the Formulation README's Documentation section to reflect the intended de
 Each review will determine whether any changes are warranted.
 
 - **Acceptance.** Independent requirements-derived evaluation practices and coverage. [Acceptance guidance](02.1-acceptance/docs/README.md)
-- **Design.** Complete solution specification, requirements traceability and the intended role of the 28 non-normative illustrations. [Design and realization](docs/architecture.md#design-and-realization) · [Design illustrations](03.0-design/docs/design-illustrations.md)
+- **Design.** Complete solution specification, requirements traceability and the intended role of the 28 non-normative illustrations. Reconsider the [instruction to consult requirement acceptance sources](03.0-design/docs/maintaining-design.md#start-from-the-outcome). [Design and realization](docs/architecture.md#design-and-realization) · [Design illustrations](03.0-design/docs/design-illustrations.md)
 - **Conformance.** Complementary evaluation practices and justification of omissions. [Complementary evaluation definitions](03.1-conformance/docs/README.md#complementary-evaluation-definitions)
 - **Candidate.** Consumer-package boundary and realization responsibilities. [Candidate stage and consumer package](docs/architecture.md#candidate-stage-and-consumer-package) · [Candidate README](04-candidate/README.md)
 - **Evaluation.** Evaluation provenance, ownership and maintenance practices. Identify and remove unnecessary statements about the current status of Discovery's example inventory. [Maintaining evaluations](05-evaluation/docs/maintaining-evaluations.md#establish-the-expectation) · [Evaluation model](05-evaluation/docs/evaluation-model.md#from-a-clause-to-a-coverage-claim)

@@ -26,17 +26,17 @@ The established engineering practices and decisions for Discovery and Formulatio
 
 ### Bounded corrections to stage guidance
 
-The requester clarified that practice guidance should remain usable as deliverable entries change. The Discovery and Formulation editorial corrections have been developed and await independent review. [`docs/conventions.md` § Reader-oriented documentation](docs/conventions.md#reader-oriented-documentation)
+The requester clarified that practice guidance should remain usable as deliverable entries change and accepted the Discovery and Formulation editorial corrections at `72d90807193afdaaa7253de16ed3ed21af4df1f1`. [`docs/conventions.md` § Reader-oriented documentation](docs/conventions.md#reader-oriented-documentation)
 
 - **Discovery.** The guidance explains how to identify questions that existing direction leaves open and how proposed cases can illustrate settled conclusions. [`01-discovery/docs/practices.md` § Develop a proposed behavioral rule](01-discovery/docs/practices.md#develop-a-proposed-behavioral-rule) · [`01-discovery/docs/practices.md` § Add or revise a proposed example](01-discovery/docs/practices.md#add-or-revise-a-proposed-example)
 - **Formulation.** The guidance explains how to preserve qualified targets, specify exact product properties independently of their mechanisms and vary conditions to examine prior authorization and normative strength. [`02.0-formulation/docs/maintaining-formulation.md` § Formulate requirements and constraints](02.0-formulation/docs/maintaining-formulation.md#formulate-requirements-and-constraints) · [`02.0-formulation/docs/maintaining-formulation.md` § Explore concrete examples](02.0-formulation/docs/maintaining-formulation.md#explore-concrete-examples)
 
 ### Acceptance first-pass review
 
-The earlier assessment supported the approach and found no need to move substantial shared guidance to Acceptance. The draft requires both corrections identified by the reviewer.
+The earlier assessment supported the approach and found no need to move substantial shared guidance to Acceptance. The first pass remains open.
 
-1. Rework [`02.1-acceptance/README.md`](02.1-acceptance/README.md) into a coherent explanation of how the purpose, work and outputs fit together. Individually correct statements left readers to assemble that account.
-2. Explain the engineering practices independently of evolving deliverable entries, including specific requirements, open questions and constraint values. [`02.1-acceptance/docs/README.md`](02.1-acceptance/docs/README.md) · [`02.1-acceptance/docs/maintaining-acceptance.md`](02.1-acceptance/docs/maintaining-acceptance.md)
+1. **Conceptual introduction.** The rewrite of [`02.1-acceptance/README.md`](02.1-acceptance/README.md) is complete and awaits independent review and requester acceptance. It explains how the accepted specification informs independent evaluation definitions and how those definitions and their coverage guide development and evaluation.
+2. **Supporting documentation.** Correction remains outstanding. Explain the engineering practices independently of evolving deliverable entries, including specific requirements, open questions and constraint values. [`02.1-acceptance/docs/README.md`](02.1-acceptance/docs/README.md) · [`02.1-acceptance/docs/maintaining-acceptance.md`](02.1-acceptance/docs/maintaining-acceptance.md)
 
 The agreed responsibilities and outputs stand. Acceptance derives expectations independently of the solution and pursues feasible coverage regardless of checks elsewhere. Its two agreed practices can be exercised together.
 

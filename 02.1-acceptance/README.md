@@ -30,6 +30,6 @@ A check for the usual case can pass while leaving an exception uncovered. Even w
 
 ## Documentation
 
-The supporting guidance on developing, verifying and maintaining evaluation definitions and coverage remains in draft. [`02.1-acceptance/docs/README.md`](docs/README.md)
+The supporting guidance explains how to develop, verify and maintain evaluation definitions and coverage. [`02.1-acceptance/docs/README.md`](docs/README.md)
 
 Until the deliverables review, consult [`02.1-acceptance/deliverables/coverage.md`](deliverables/coverage.md) for existing coverage and gaps.

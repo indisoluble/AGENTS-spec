@@ -1,6 +1,6 @@
 # Maintaining Formulation
 
-You can start with a proposed rule, a disputed example or feedback about an existing requirement. Move among the four practices as the question warrants. When you pause, make it easy to see what is settled, what remains open and which work depends on the answer.
+You can start with a proposed rule, a disputed example or feedback about an existing requirement. Exercise the four practices together or move among them as the work warrants. When you pause, make it easy to see what is settled, what remains open and which work depends on the answer. [`docs/methodology.md` § Applying engineering practices proportionately](../../docs/methodology.md#applying-engineering-practices-proportionately)
 
 ## Formulate requirements and constraints
 

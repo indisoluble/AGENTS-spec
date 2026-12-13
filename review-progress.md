@@ -2,7 +2,7 @@
 
 Temporary coordination record for handovers between review conversations. Remove it when the review is complete.
 
-The current accepted baseline for `indisoluble/AGENTS-spec` on `clarify` is `1659612f2636f50e82cd3d0d602efc86454a57b6`. The integrated review corrections started from `69bdfb7613cd5509f41982f7d4d99d1c9bead512`.
+The accepted starting baseline for this review increment of `indisoluble/AGENTS-spec` on `clarify` is `23c0336ad16cebab1693129c984a7e70d3870cd2`. The integrated review corrections started from `69bdfb7613cd5509f41982f7d4d99d1c9bead512`.
 
 ## Review strategy
 
@@ -17,7 +17,7 @@ Apply [progressive refinement](docs/methodology.md#progressive-refinement) and [
 - The shared clarification on [reliance on established engineering knowledge](docs/decisions.md#reliance-on-established-engineering-knowledge), including removal of the obligation to preserve every reviewed specification version, passed independent review.
 - Formulation's [supporting guidance](02.0-formulation/docs/README.md) passed independent review at the historical starting baseline.
 - The requester accepted the independent integrated review of Shared, Discovery and Formulation. It found no blockers and confirmed that the documentation sufficiently establishes responsibilities, interfaces, canonical ownership and independence. Deliverable completeness remains subject to the second pass.
-- The corrections for [N1 — partial specification acceptance](02.0-formulation/docs/maintaining-formulation.md#establish-what-the-decision-covers) and [N2 — collaborative Discovery](01-discovery/README.md) passed independent review and are accepted at the current baseline.
+- The corrections for [N1 — partial specification acceptance](02.0-formulation/docs/maintaining-formulation.md#establish-what-the-decision-covers) and [N2 — collaborative Discovery](01-discovery/README.md) passed independent review and were accepted at `1659612f2636f50e82cd3d0d602efc86454a57b6`.
 - **Acceptance (02.1) is the current first-pass review stage.** The completed independent assessment of the proposed approach supports proceeding on the accepted foundations. Acceptance's substantive documentation review remains outstanding. Subsequent stages still await substantive review following limited cross-stage reconciliation for specification-level acceptance.
 
 ### Acceptance review approach
@@ -35,6 +35,21 @@ The four related practices are to formulate requirements and constraints, explor
 - **Notation.** Prefer [EARS](docs/conventions.md#requirements-notation) where suitable for behavior, EARS or precise natural language for properties, precise prose or another suitable representation for constraints, and Given/When/Then for examples.
 - **Traceability.** Link requirements to their source Discovery rules and rules to objectives, avoiding redundant links. Preserve other direct foundations and many-to-many relationships. Use existing identifiers, hyperlinks and repository search in either direction. Refine insufficient foundations upstream.
 - **Acceptance provenance.** Formulation maintains the specification the requester accepts, including examples within the decision's scope. No separate approval reference per entry or reconstruction of acceptance history is required for ordinary use. Preserve significant decisions, rationale and consequential provenance. [Canonical knowledge ownership](docs/methodology.md#canonical-knowledge-ownership) · [Decision records](docs/conventions.md#decision-records)
+
+## Acceptance agreements
+
+Acceptance establishes how to evaluate satisfaction of the accepted product specification independently of the selected solution. It develops and verifies evaluation definitions and independently pursues feasible coverage of the accepted specification.
+
+Evaluation definitions convey their applicable foundations in the accepted specification, expectations, evaluation conditions (including necessary scenarios and fixtures), evaluation criteria (including automated assertions and qualitative criteria), and limitations. Decisions about fields and technical representation remain open. Acceptance maintains knowledge of which aspects of the specification can be evaluated with its definitions and which remain uncovered or only partially assessable. A separate coverage deliverable or traceability matrix is needed only where the work warrants one.
+
+The requester agreed to two principal practices. Contributors can exercise them together or iterate between them as the work warrants, using separate steps or checkpoints only where needed.
+
+1. **Develop evaluation definitions.** Derive expectations, develop definitions, automate wherever feasible and verify the definitions.
+2. **Maintain evaluation definitions and coverage.** Consolidate knowledge, examine coverage and gaps, maintain traceability and refine definitions as their foundations evolve.
+
+Detailed engineering guidance remains subject to the Acceptance review.
+
+The shared clarification and the corresponding adjustment to Formulation's introduction address the concern about procedural overhead. Formulation retains its four established practices. Each stage distinguishes practices according to what helps contributors understand and perform its work. [`docs/methodology.md` § Applying engineering practices proportionately](docs/methodology.md#applying-engineering-practices-proportionately)
 
 ## Subsequent documentation reviews
 

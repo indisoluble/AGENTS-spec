@@ -18,7 +18,9 @@ The seven stages introduced in [`README.md` § Development pipeline](../README.m
 
 ## Applying engineering practices proportionately
 
-Apply established engineering methodologies, practices, standards and conventions in proportion to the needs and complexity of developing and maintaining AGENTS-spec. Where a practice allows flexibility, choose the simplest techniques and representations that serve its purpose and preserve the necessary precision, traceability, verifiability and other relevant engineering guarantees. Keep procedures and documentation to what the work requires.
+Apply established engineering methodologies, practices, standards and conventions in proportion to the needs and complexity of developing and maintaining AGENTS-spec. Where a practice allows flexibility, choose the simplest techniques and representations that serve its purpose and preserve the necessary precision, traceability, verifiability and other relevant engineering guarantees.
+
+Distinguish engineering practices where doing so helps contributors understand and perform the work. Keep procedures and documentation to what the work requires, using separate activities, intermediate deliverables or procedural checkpoints only where needed. Organize and apply practices in ways that suit both individual and collaborative work. Contributors can exercise related practices together where appropriate while completing the necessary work, preserving each practice's guarantees and applicable test-first relationships, and obtaining required requester decisions.
 
 Exercise that flexibility within applicable reference BDD practices, mandatory conventions and established decisions. Follow the existing provisions for resolving methodological questions, obtaining authorization for departures and selecting conventions. [Resolving methodological questions](#resolving-methodological-questions) · [`docs/conventions.md` § Selecting and evolving conventions](conventions.md#selecting-and-evolving-conventions)
 

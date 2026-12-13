@@ -12,7 +12,7 @@ Complementary engineering practices help contributors keep changes manageable, a
 
 Apply established engineering methodologies, practices, standards and conventions in proportion to the needs and complexity of developing and maintaining AGENTS-spec. Where a practice allows flexibility, choose the simplest techniques and representations that serve its purpose and preserve the necessary precision, traceability, verifiability and other relevant engineering guarantees.
 
-Distinguish practices where that helps people understand and perform the work. You can exercise related practices together or move between them as you learn. Keep procedures and documentation to what the work requires, separating activities, producing intermediate deliverables or introducing checkpoints only where needed. Complete the necessary work, preserve each practice's guarantees and applicable test-first relationships, and obtain the required requester decisions.
+Distinguish practices where that helps people understand and perform the work. Organize and apply them in ways that suit both individual and collaborative work. You can exercise related practices together or move between them as you learn. Keep procedures and documentation to what the work requires, separating activities, producing intermediate deliverables or introducing checkpoints only where needed. Complete the necessary work, preserve each practice's guarantees and applicable test-first relationships, and obtain the required requester decisions.
 
 This flexibility stays within established decisions, mandatory conventions and applicable reference BDD practices. See [Resolving methodological questions](#resolving-methodological-questions) for departures and [`docs/conventions.md` § Selecting and evolving conventions](conventions.md#selecting-and-evolving-conventions) for convention choices.
 
@@ -40,7 +40,7 @@ Formulation maintains the accepted product specification. Preserve the scope, st
 
 Automation reveals what the system *actually* does. In reference BDD, each agreed, documented example becomes a test connected to the system. For behavior yet to be implemented, the test fails initially and guides development until it passes. The automated examples continue to guide changes and detect regressions.
 
-In AGENTS-spec, Automation applies to the examples in the accepted specification. Acceptance derives expectations from that specification and can develop additional scenarios and fixtures where it settles the expected outcome. Conformance supplies complementary expectations about the solution selected in Design. Both guide Candidate's implementation and Evaluation's assessment. Changing a mechanism can change what Conformance needs to check while leaving the requirements-derived expectation intact.
+In AGENTS-spec, Automation applies to the examples in the accepted specification. Acceptance derives expectations from that specification and can develop additional scenarios and fixtures where it settles the expected outcome. Conformance supplies complementary expectations about the solution selected in Design. Both guide Candidate's implementation and Evaluation's assessment. If a mechanism changes but the requirement stays the same, expectations derived from the requirement still apply. Expectations specific to a mechanism apply only while that mechanism remains selected.
 
 ## Test-first iteration
 
@@ -53,7 +53,7 @@ Establish the expectation and applicable criteria in time to guide the work.
 
 These relationships apply to the requirement or part of the solution at hand. Design can proceed while Acceptance works on other requirements, and Candidate can proceed while Conformance works on other parts of the solution. [`docs/architecture.md` § Design and realization](architecture.md#design-and-realization) · [`docs/architecture.md` § Evaluation definitions](architecture.md#evaluation-definitions)
 
-Implement and exercise executable checks as soon as technically feasible. Run applicable checks frequently during development for early feedback and regression detection. Even when a check cannot yet run, the expectation and criteria can guide implementation. If the contract already meets a newly established expectation, that expectation alone requires no change to the contract.
+Implement executable checks as soon as technically feasible. Run applicable checks frequently during development to guide implementation, provide early feedback and detect regressions. Even when a check cannot yet run, the expectation and criteria can guide implementation. If the contract already meets a newly established expectation, that expectation alone requires no change to the contract.
 
 Return to an earlier practice whenever you need more information. What you learn can confirm an expectation, reveal a defect in a check or prompt reconsideration of the solution or the requirement.
 
@@ -65,7 +65,7 @@ Include the changes and verification needed to achieve the objective, avoid unre
 
 ### Adequate validation
 
-Choose verification methods suited to the nature, scope and consequences of the change. Establish that the intended outcome has been achieved and unaffected behavior and guarantees have been preserved. Check the consistency of affected knowledge and artifacts as far as the effects of the change extend. Routine changes need no repository-wide certification.
+Choose verification methods suited to the nature, scope and consequences of the change. Establish that the intended outcome has been achieved and unaffected behavior and guarantees have been preserved. Check the consistency of affected knowledge and artifacts as far as the effects of the change extend. There is no separate requirement to certify the entire repository.
 
 An evaluation definition explains how to assess an expectation under particular conditions. In a run, the conditions that actually arose and the observations captured determine what evidence is available. Evaluation applies the criteria to that evidence. The resulting assessments can reveal findings worth investigating and support conclusions about the properties examined.
 
@@ -113,7 +113,7 @@ Where a demonstrated practical need warrants an integrated index, organize it fo
 
 The requester retains sole engineering decision authority. Requirement acceptance, mechanism selection, implementation authorization and release permission are distinct decisions. Existing authorization can leave implementation choices to those doing the work. Respect decisions as made. Extending, restricting or reinterpreting them requires explicit direction or existing authorization covering the change.
 
-Keep a durable record of significant engineering decisions and their rationale, even when implementation is deferred. A description of the current solution alone may omit why it was chosen and the conditions under which the choice holds. Record proposals when this supports an informed decision or preserves consequential knowledge. Routine implementation choices and exploratory discussions need no separate record as a matter of course. [`docs/conventions.md` § Decision records](conventions.md#decision-records)
+Keep a durable record of significant engineering decisions and their rationale, even when implementation is deferred. A description of the current solution alone may omit why it was chosen and the conditions under which the choice holds. If recording a proposal would support an informed decision or preserve consequential engineering knowledge, do so before the decision is made. Routine implementation choices and exploratory discussions need no separate record as a matter of course. [`docs/conventions.md` § Decision records](conventions.md#decision-records)
 
 ## Investigating and addressing findings
 
@@ -127,7 +127,7 @@ A symptom in Evaluation can have its cause elsewhere. Investigate the cause and 
 
 A finding can justify reconsidering a decision. Findings, examples, evaluation definitions and results cannot independently establish or change accepted requirements or selected mechanisms. Preserve consequential questions and limitations even when no change is needed.
 
-For a correction, establish its authority and follow its effects as described in [Changing established engineering knowledge](#changing-established-engineering-knowledge). Verify the correction against the original finding and applicable criteria, preserving unaffected guarantees and reporting remaining gaps.
+For a correction, establish its authority and follow its effects as described in [Changing established engineering knowledge](#changing-established-engineering-knowledge). Apply [Adequate validation](#adequate-validation) to verify the correction against the original finding and applicable criteria, preserve unaffected guarantees and report remaining gaps.
 
 ## Changing established engineering knowledge
 

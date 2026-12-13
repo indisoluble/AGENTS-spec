@@ -4,7 +4,12 @@ Temporary coordination record for reviews of `indisoluble/AGENTS-spec` on `clari
 
 - **Last accepted baseline** — `699e71e2d176ac206373c324944da067e9002ff9`, including the proportionality clarification.
 - **Acceptance documentation draft** — `03e471d69e9fe473dd01ea6225996c778d8db459`. It has not passed independent review or received requester acceptance. Corrections are required.
-- **Shared Documentation consolidation** — changes since the draft revision await separate review and requester acceptance. Approving them would leave the Acceptance draft unchanged and unaccepted.
+- **Shared Documentation consolidation** — `27f152588c8e1cd576751f1c5af66973009deea0` remains unaccepted. The independent semantic regression assessment found improvements in readability, conceptual progression, consistency, conciseness and maintainability, along with eight issues requiring correction.
+- **Targeted Shared Documentation corrections** — the changes against the consolidation await independent review and requester acceptance. Review of these changes remains separate from Acceptance's first pass.
+
+The three blocking corrections restore the dependency rule relative to the consuming stage (B1), the requirement to record qualifying proposals before a decision (B2) and the need to organize and apply practices for both individual and collaborative work (B3).
+
+The non-blocking corrections tie validation to the effects of a change (N1), distinguish intended from actual coverage (N2), clarify when mechanism-specific expectations apply (N3) and link findings directly to validation guidance (N4). The timing correction (U1) distinguishes implementing checks from exercising them. The assessment did not measure human comprehension, agent reliability, task completion time or token consumption (U2).
 
 ## Review strategy
 

@@ -52,7 +52,7 @@ An expectation's source and purpose determine its owner, regardless of granulari
 
 Acceptance derives its criteria from the behavior and properties specified by the requirements, applicable constraints and examples. Design cannot redefine accepted requirements or weaken requirements-derived expectations to accommodate a solution.
 
-Each owner records what its definitions can assess and where coverage is partial or missing. Each consuming stage judges whether that coverage suffices for its work. Conformance alone determines whether actual Acceptance coverage makes an additional mechanism-specific check unnecessary. It must justify each omission against the property in question. A passing run alone cannot establish that coverage.
+These responsibilities describe the intended system. Existing definitions may fall short of the required coverage, so each owner records what its definitions can assess and where coverage is partial or missing. Each consuming stage judges whether that coverage suffices for its work. Conformance alone determines whether actual Acceptance coverage makes an additional mechanism-specific check unnecessary. It must justify each omission against the property in question. A passing run alone cannot establish that coverage.
 
 Evaluation integrates the definitions, selects cases and their order, binds them to an identified Candidate and runs them using the shared engine. It retains evidence and provenance and records automated and qualitative assessments against the criteria. It reports the aggregate outcome and any pending human review, consolidates findings and draws engineering conclusions within the limits of the evidence.
 
@@ -68,7 +68,7 @@ A numbered stage may depend only on its own knowledge, earlier stages and shared
 
 Apply this rule to Markdown links and displayed paths, executable imports, fixture and resource lookups, subprocess commands and working directories, and test helpers. It also applies indirectly. A shared page, helper or launcher cannot make a later stage a prerequisite.
 
-Shared engineering guidance must be understandable and usable without consulting numbered-stage artifacts. Links from shared documentation to stage entry points or outputs can provide navigation. The engine, its documentation and its tests must work with all numbered stages absent.
+For each consuming stage, the applicable shared guidance must be understandable and usable without consulting artifacts from later stages. Links from shared documentation to stage entry points or outputs can provide navigation. The engine, its documentation and its tests must work with all numbered stages absent.
 
 Feedback can travel upstream. If Evaluation exposes an ambiguity in a requirement, preserve the relevant conditions, observations and evidence limits with the upstream knowledge so Formulation can address it independently of Evaluation's artifacts.
 

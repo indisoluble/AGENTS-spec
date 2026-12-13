@@ -8,9 +8,9 @@ Use Discovery's objectives, priorities and rationale to understand the intended 
 
 For behavior, state who acts, under what conditions and with what observable result. For a product property, specify what must hold and when. Preserve the difference between obligations, permissions and qualified recommendations.
 
-Describe what each constraint governs, how strongly it applies, how to measure it where relevant and which exceptions it allows. For example, treating the preferred size of the delivered contract as a hard ceiling would remove an established exception. [`02.0-formulation/deliverables/baseline.md` § Portability and standing-context qualifications](../deliverables/baseline.md#portability-and-standing-context-qualifications)
+Describe what each constraint governs, how strongly it applies, how to measure it where relevant and which exceptions it allows. A measurement can show that an outcome exceeds a target. The constraint's strength and any applicable exception determine whether that excess is permitted. Treating a qualified target as a hard ceiling can rule out outcomes the specification permits.
 
-Ask whether another mechanism could produce the same permitted outcome. Keep that option open wherever the requirement and constraints allow it. [PR1 — Self-contained operating contract](../deliverables/baseline.md#established-product-requirement), for instance, requires the contract itself to contain every operative instruction. It leaves open how a bridge loads the contract.
+A requirement can specify an exact product property while leaving the mechanism open. Ask whether another mechanism could satisfy that property or produce the same permitted outcome. Keep that option open wherever the requirement and constraints allow it.
 
 Prefer EARS where its patterns suit behavioral requirements. For product properties, use EARS or precise natural language as appropriate. Express constraints in precise prose or another representation suited to the knowledge. [`docs/conventions.md` § Requirements notation](../../docs/conventions.md#requirements-notation)
 
@@ -18,7 +18,7 @@ Prefer EARS where its patterns suit behavioral requirements. For product propert
 
 Use relevant Discovery examples or develop cases during Formulation. Choose cases for the distinctions they reveal. Look for a situation where plausible interpretations lead to different answers. Try a counterexample or vary a condition to expose a missing qualification, an exception or the boundary between a permitted outcome and a violation.
 
-Consider [BR3 — Autonomy within authorization and prior direction](../deliverables/baseline.md#br3--autonomy-within-authorization-and-prior-direction). An agent wants to adopt a new consequential architectural direction. If the requester has already authorized that specific choice, the agent need not ask again. Otherwise, the agent must obtain direction first. Disclosure afterwards cannot supply missing authorization. Extending that duty to every unsettled material choice would turn a qualified recommendation into an obligation.
+In a hypothetical library, staff must get approval before lending an item from a special collection unless the loan is already authorized. For ordinary loans with unusual terms, staff should normally ask first. A special-collection loan with existing authorization can proceed without another request. If staff lend the same item without approval, reporting the loan afterwards leaves the prior approval requirement unmet. Making prior approval mandatory for ordinary loans with unusual terms would turn the recommendation into a duty.
 
 ### Formulate examples of intended behavior
 

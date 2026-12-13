@@ -2,14 +2,11 @@
 
 Temporary coordination record for reviews of `indisoluble/AGENTS-spec` on `clarify`. Remove it when the review is complete.
 
-- **Last accepted baseline** — `699e71e2d176ac206373c324944da067e9002ff9`, including the proportionality clarification.
+- **Previous accepted baseline** — `699e71e2d176ac206373c324944da067e9002ff9`, including the proportionality clarification.
+- **Accepted Shared Documentation baseline** — `fea07dfafc46f828393ef30f589faa87a453bec1`. The initial independent assessment found improvements in readability, conceptual progression, consistency, conciseness and maintainability in the consolidation at `27f152588c8e1cd576751f1c5af66973009deea0` and identified eight issues. The cumulative consolidation and semantic regression corrections passed the final independent assessment and the requester accepted them at this revision.
 - **Acceptance documentation draft** — `03e471d69e9fe473dd01ea6225996c778d8db459`. It has not passed independent review or received requester acceptance. Corrections are required.
-- **Shared Documentation consolidation** — `27f152588c8e1cd576751f1c5af66973009deea0` remains unaccepted. The independent semantic regression assessment found improvements in readability, conceptual progression, consistency, conciseness and maintainability, along with eight issues requiring correction.
-- **Targeted Shared Documentation corrections** — the changes against the consolidation await independent review and requester acceptance. Review of these changes remains separate from Acceptance's first pass.
 
-The three blocking corrections restore the dependency rule relative to the consuming stage (B1), the requirement to record qualifying proposals before a decision (B2) and the need to organize and apply practices for both individual and collaborative work (B3).
-
-The non-blocking corrections tie validation to the effects of a change (N1), distinguish intended from actual coverage (N2), clarify when mechanism-specific expectations apply (N3) and link findings directly to validation guidance (N4). The timing correction (U1) distinguishes implementing checks from exercising them. The assessment did not measure human comprehension, agent reliability, task completion time or token consumption (U2).
+The three blocking corrections restored the dependency rule relative to the consuming stage, the requirement to record qualifying proposals before a decision and the need to organize and apply practices for both individual and collaborative work. The other corrections tied validation to the effects of a change, distinguished intended from actual coverage, clarified when mechanism-specific expectations apply, linked findings directly to validation guidance and distinguished implementing checks from exercising them. The initial assessment left human comprehension, agent reliability, task completion time and token consumption unmeasured.
 
 ## Review strategy
 
@@ -20,7 +17,7 @@ Apply progressive refinement, proportionality and established shared conventions
 
 ## Review position
 
-Shared Documentation, Discovery and Formulation remain accepted at the baseline. The requester accepted the integrated independent review. It found no blockers in responsibilities, interfaces, canonical ownership or independence. Deliverables await the second pass.
+The established engineering practices and decisions for Discovery and Formulation remain accepted. The requester accepted the earlier integrated review, which found no blockers in responsibilities, interfaces, canonical ownership or independence. Deliverables await the second pass.
 
 - The accepted clarification on reliance passed independent review and removed the obligation to preserve every reviewed specification version. Related decisions remain in force. [`docs/decisions.md` § Specification-level acceptance](docs/decisions.md#specification-level-acceptance) · [`docs/decisions.md` § Progressive refinement of engineering knowledge](docs/decisions.md#progressive-refinement-of-engineering-knowledge) · [`docs/decisions.md` § Reliance on established engineering knowledge](docs/decisions.md#reliance-on-established-engineering-knowledge)
 - Formulation's introduction and supporting guidance passed independent review before the integrated corrections. [`02.0-formulation/README.md`](02.0-formulation/README.md) · [`02.0-formulation/docs/README.md`](02.0-formulation/docs/README.md)
@@ -29,10 +26,10 @@ Shared Documentation, Discovery and Formulation remain accepted at the baseline.
 
 ### Bounded corrections to stage guidance
 
-The requester clarified that practice guidance should remain usable as deliverable entries change. Correct these illustrations separately, preserving accepted stage decisions, navigation and artifact-specific records. [`docs/conventions.md` § Reader-oriented documentation](docs/conventions.md#reader-oriented-documentation)
+The requester clarified that practice guidance should remain usable as deliverable entries change. The Discovery and Formulation editorial corrections have been developed and await independent review. [`docs/conventions.md` § Reader-oriented documentation](docs/conventions.md#reader-oriented-documentation)
 
-- **Discovery.** Decouple the rule and example guidance from the conclusion on reading project documentation, the open benchmark question and the status of [EX-BI-007](01-discovery/deliverables/proposed-examples/bounded-inquiry.md#ex-bi-007--reading-existing-project-documents-remains-context-gathering). [`01-discovery/docs/practices.md` § Develop a proposed behavioral rule](01-discovery/docs/practices.md#develop-a-proposed-behavioral-rule) · [`01-discovery/docs/practices.md` § Add or revise a proposed example](01-discovery/docs/practices.md#add-or-revise-a-proposed-example)
-- **Formulation.** Decouple the illustrations from the contract size preference and exception, bridge loading under [PR1](02.0-formulation/deliverables/baseline.md#established-product-requirement) and prior direction under [BR3](02.0-formulation/deliverables/baseline.md#br3--autonomy-within-authorization-and-prior-direction). [`02.0-formulation/docs/maintaining-formulation.md` § Formulate requirements and constraints](02.0-formulation/docs/maintaining-formulation.md#formulate-requirements-and-constraints) · [`02.0-formulation/docs/maintaining-formulation.md` § Explore concrete examples](02.0-formulation/docs/maintaining-formulation.md#explore-concrete-examples)
+- **Discovery.** The guidance explains how to identify questions that existing direction leaves open and how proposed cases can illustrate settled conclusions. [`01-discovery/docs/practices.md` § Develop a proposed behavioral rule](01-discovery/docs/practices.md#develop-a-proposed-behavioral-rule) · [`01-discovery/docs/practices.md` § Add or revise a proposed example](01-discovery/docs/practices.md#add-or-revise-a-proposed-example)
+- **Formulation.** The guidance explains how to preserve qualified targets, specify exact product properties independently of their mechanisms and vary conditions to examine prior authorization and normative strength. [`02.0-formulation/docs/maintaining-formulation.md` § Formulate requirements and constraints](02.0-formulation/docs/maintaining-formulation.md#formulate-requirements-and-constraints) · [`02.0-formulation/docs/maintaining-formulation.md` § Explore concrete examples](02.0-formulation/docs/maintaining-formulation.md#explore-concrete-examples)
 
 ### Acceptance first-pass review
 

@@ -28,7 +28,7 @@ Discovery records preserve the following product knowledge.
 - Unresolved product questions.
 - Requester conclusions and their applicable conditions and qualifications.
 
-A requester conclusion can settle a product question while acceptance of the requirement is still pending. An example retained in Discovery can illustrate that conclusion and still be a proposal. Formulation draws on this knowledge to specify intended behavior. The requester's decision determines which requirements, constraints and examples the accepted specification covers.
+A requester conclusion can settle a product question while acceptance of the requirement is still pending. An example retained in Discovery can illustrate that conclusion and still be a proposal. The requester's decision determines which requirements, constraints and examples the accepted specification covers.
 
 Discovery is iterative. Feedback from subsequent engineering work may reveal new needs, expose ambiguities or provide grounds for reconsidering previous conclusions. Preserve the relevant observations, conditions and evidence limitations when incorporating such feedback.
 

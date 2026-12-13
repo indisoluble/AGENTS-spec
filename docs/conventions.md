@@ -169,7 +169,7 @@ A familiar route from a stage overview to task guidance helps readers find equiv
 
 1. Introduce the underlying engineering practice or responsibility and explain how it applies to AGENTS-spec.
 2. Describe the stage's principal activities and responsibilities and the inputs they draw on.
-3. Describe the resulting knowledge and deliverables. Explain what the stage owns and how others use its outputs.
+3. Describe the resulting knowledge and deliverables. Explain what the stage owns, including the meaning, intended purpose, qualifications and limitations of its outputs.
 4. Link to `docs/README.md` for supporting guidance and to the outputs in `deliverables/`.
 
 In `docs/README.md`, describe the tasks readers come to perform and link directly to the relevant practices, conventions or both. Group topics according to how readers use the knowledge and how it evolves. Existing documentation can keep its organization when consistency would be the only reason to change it.

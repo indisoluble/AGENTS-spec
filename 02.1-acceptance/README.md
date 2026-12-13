@@ -18,17 +18,15 @@ An **evaluation definition** ties the expectation to its basis in the specificat
 
 ## Guiding development and evaluation
 
-Acceptance establishes the expectation and criteria for each requirement or constraint before Design selects how to satisfy it. Design can then compare alternative solutions against the same criteria. Changing the mechanism or the wording of the contract alone leaves the expectation intact. [`docs/methodology.md` § Test-first iteration](../docs/methodology.md#test-first-iteration)
+Acceptance establishes the expectation and applicable criteria for each requirement or constraint before Design selects how to satisfy it. The criteria make clear what would count as satisfaction even before a check can run. Changing the mechanism or the wording of the contract alone leaves the expectation intact. [`docs/methodology.md` § Test-first iteration](../docs/methodology.md#test-first-iteration)
 
-The criteria can guide Candidate's implementation even before a check can run. Acceptance develops and verifies the definitions, drawing on the shared engine where needed. It implements executable checks and automated assertions as soon as technically feasible. Where assessment requires human judgment, qualitative criteria specify what a reviewer should look for.
+Acceptance develops each definition and verifies that it distinguishes permitted outcomes from violations under the specified conditions. It implements executable checks and automated assertions as soon as technically feasible, drawing on the shared engine where needed. Where assessment requires human judgment, qualitative criteria specify what a qualified reviewer should look for.
 
-A check can pass for the usual case while leaving an exception unexamined. **Coverage** describes which parts of the specification the available definitions can assess and under what conditions. Acceptance maintains the definitions and their coverage as the specification evolves, making partial coverage and gaps explicit.
+**Coverage** describes which behaviors and properties in the accepted specification the available definitions can assess and under what conditions. Acceptance maintains the definitions and their coverage as the specification evolves, making partial coverage, gaps and limitations explicit.
 
-Checks derived from a design can overlook a requirement the design itself missed. Acceptance therefore pursues coverage of every accepted requirement and applicable constraint as far as reasonably and technically feasible, regardless of checks elsewhere.
+Checks derived from a design can overlook a requirement the design itself missed. Acceptance therefore pursues coverage of every accepted requirement and applicable constraint as far as reasonably and technically feasible, regardless of checks elsewhere. [`docs/architecture.md` § Evaluation definitions](../docs/architecture.md#evaluation-definitions)
 
-Conformance uses actual Acceptance coverage to identify what else to check against the selected Design. [`docs/architecture.md` § Evaluation definitions](../docs/architecture.md#evaluation-definitions)
-
-Evaluation uses Acceptance's criteria to judge which conclusions the evidence from a run supports. For instance, a test may cover an exception, yet a run in which the exception never arose leaves the agent's response to it unverified.
+A check for the usual case can pass while leaving an exception uncovered. Even when a test covers the exception, the conclusions a run supports depend on what was observed. If the exception never arose, the agent's response to it remains unverified.
 
 ## Documentation
 

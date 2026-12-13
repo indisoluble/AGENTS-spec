@@ -26,9 +26,7 @@ Formulation maintains the accepted product specification, which records three ki
 - Applicable constraints, including their scope, strength and exceptions.
 - Concrete examples specifying how requirements apply in particular circumstances.
 
-Maintain the relationships to the Discovery knowledge and requester decisions from which the specification derives.
-
-The specification provides the basis for Acceptance to establish how requirement satisfaction will be evaluated and for Design to specify how the product will satisfy its requirements and constraints. [`docs/architecture.md` § Stage interfaces](../docs/architecture.md#stage-interfaces)
+Maintain the relationships to the Discovery knowledge and requester decisions from which the specification derives. [`docs/architecture.md` § Stage interfaces](../docs/architecture.md#stage-interfaces)
 
 Formulation is iterative. Feedback from subsequent engineering work may expose ambiguities, inconsistencies or reasons to reconsider established requirements.
 

@@ -6,29 +6,27 @@ The project uses behavior-driven development (BDD) to establish the desired beha
 
 ## Development pipeline
 
-In [reference BDD](https://cucumber.io/docs/bdd/), people build shared understanding through three iterative practices. *Discovery* explores desired behavior through concrete examples. *Formulation* documents agreed examples precisely enough to automate and checks that they express the intended behavior. *Automation* connects them to the system as tests and develops the implementation they describe, using the tests for feedback.
+In [reference BDD](https://cucumber.io/docs/bdd/), people build shared understanding through three iterative practices. *Discovery* explores desired behavior through concrete examples. *Formulation* documents agreed examples precisely enough to automate and checks that they express the intended behavior. *Automation* connects them to the system as tests that guide implementation and provide feedback.
 
-AGENTS-spec applies these practices to developing an operating contract. Its product specification states the requirements and applicable constraints and uses concrete examples to show what satisfies them. The work spans seven stages, each responsible for part of the project's engineering knowledge.
+AGENTS-spec divides this work among seven stages. Discovery and Formulation each have a stage of their own. The other five share Automation.
 
 | Stage | Fundamental question or task |
 | --- | --- |
 | 01 Discovery | What do we want to achieve, and what agent behavior would help? |
 | 02.0 Formulation | What must the product do, and which constraints apply? |
-| 02.1 Acceptance | How will we check whether the requirements are met? |
-| 03.0 Design | How will we satisfy the requirements? |
+| 02.1 Acceptance | How will we check whether the requirements and applicable constraints are met? |
+| 03.0 Design | How will we satisfy the requirements within the applicable constraints? |
 | 03.1 Conformance | What else must we check to ensure that the contract realizes the design correctly? |
 | 04 Candidate | Produce the contract and its supporting files according to the design. |
 | 05 Evaluation | Run the checks, assess the evidence and draw conclusions. |
 
-The requester alone accepts product requirements. Formulation records what the requester accepted in the specification, including any examples the decision covers. In the pipeline, Acceptance names the stage that uses the accepted specification to define how to evaluate whether the requirements and applicable constraints are met.
+The requester alone decides what to accept in the product specification. Formulation records the requirements, constraints and examples each decision covers. An example within that scope specifies how a requirement applies in particular circumstances.
 
-Design defines the solution, and Candidate realizes it in the files delivered to consumers. Defining the solution does not mean adding something new for every requirement: some requirements can be realized directly as stated, while others need a mechanism, such as a procedure the agent follows.
+A requirement can stay the same even when the solution changes. Acceptance uses the specification to establish how to check whether a requirement is met, independently of the solution. Design determines how to meet the requirement, either directly as stated or through a mechanism such as a procedure the agent follows.
 
-Acceptance and Conformance both define checks, but answer different questions. A requirement can stay the same even when we change how to meet it. Acceptance asks whether the requirements are satisfied, independently of the chosen solution. Conformance asks whether that solution is correctly realized, adding checks where Acceptance coverage is insufficient.
+Conformance adds checks wherever Acceptance coverage is insufficient to assess whether the contract matches the selected design. Candidate realizes that design in the files delivered to consumers. Evaluation runs both sets of checks and assesses the evidence, using a shared engine for execution and evidence capture. The engine is independent of all seven stages.
 
-The diagram shows how the stages principally relate. Each arrow shows what its source provides to the stage it points to. The *Automation* group contains the five stages among which AGENTS-spec divides BDD's Automation practice; Discovery and Formulation each have a single stage. The shared engine is not a stage: it provides reusable infrastructure for executing evaluations and capturing evidence, and it does not depend on any of the stages.
-
-The numbering and arrows show conceptual progression and principal relationships, not a required order of handoffs or every dependency. Work can overlap, repeat and reopen earlier work, and a stage can also draw on any applicable earlier stage and shared foundation. For example, Candidate can consult requirements directly, and evaluations can inspect the Candidate against them.
+Each arrow below points from the source of an input to the stage that uses it. The diagram shows the main relationships. A stage can also draw on shared foundations and any applicable earlier stage. The numbering shows conceptual progression. Work can overlap, repeat and reopen earlier questions without waiting for whole stages to finish.
 
 ```mermaid
 ---

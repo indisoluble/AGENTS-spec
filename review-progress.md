@@ -2,7 +2,7 @@
 
 Temporary coordination record for handovers between review conversations. Remove it when the review is complete.
 
-The accepted starting baseline for the integrated review corrections in `indisoluble/AGENTS-spec` on `clarify` is `69bdfb7613cd5509f41982f7d4d99d1c9bead512`.
+The current accepted baseline for `indisoluble/AGENTS-spec` on `clarify` is `1659612f2636f50e82cd3d0d602efc86454a57b6`. The integrated review corrections started from `69bdfb7613cd5509f41982f7d4d99d1c9bead512`.
 
 ## Review strategy
 
@@ -13,12 +13,20 @@ Apply [progressive refinement](docs/methodology.md#progressive-refinement) and [
 
 ## Review position
 
-- The shared and Discovery documentation are accepted, including the shared decisions on [specification-level acceptance](docs/decisions.md#specification-level-acceptance) and [progressive refinement](docs/decisions.md#progressive-refinement-of-engineering-knowledge). The [Formulation README](02.0-formulation/README.md) passed independent review.
+- Shared Documentation, Discovery and Formulation remain accepted, including the shared decisions on [specification-level acceptance](docs/decisions.md#specification-level-acceptance) and [progressive refinement](docs/decisions.md#progressive-refinement-of-engineering-knowledge). The [Formulation README](02.0-formulation/README.md) passed independent review.
 - The shared clarification on [reliance on established engineering knowledge](docs/decisions.md#reliance-on-established-engineering-knowledge), including removal of the obligation to preserve every reviewed specification version, passed independent review.
-- Formulation's [supporting guidance](02.0-formulation/docs/README.md) passed independent review at the starting baseline.
+- Formulation's [supporting guidance](02.0-formulation/docs/README.md) passed independent review at the historical starting baseline.
 - The requester accepted the independent integrated review of Shared, Discovery and Formulation. It found no blockers and confirmed that the documentation sufficiently establishes responsibilities, interfaces, canonical ownership and independence. Deliverable completeness remains subject to the second pass.
-- The agreed corrections for [N1 — partial specification acceptance](02.0-formulation/docs/maintaining-formulation.md#establish-what-the-decision-covers) and [N2 — collaborative Discovery](01-discovery/README.md) are implemented and await independent review.
-- **Review Acceptance (02.1) next.** Subsequent stages still await substantive review following limited cross-stage reconciliation for specification-level acceptance.
+- The corrections for [N1 — partial specification acceptance](02.0-formulation/docs/maintaining-formulation.md#establish-what-the-decision-covers) and [N2 — collaborative Discovery](01-discovery/README.md) passed independent review and are accepted at the current baseline.
+- **Acceptance (02.1) is the current first-pass review stage.** The completed independent assessment of the proposed approach supports proceeding on the accepted foundations. Acceptance's substantive documentation review remains outstanding. Subsequent stages still await substantive review following limited cross-stage reconciliation for specification-level acceptance.
+
+### Acceptance review approach
+
+Shared Documentation establishes the pipeline's logic, intent, goals, common principles and architectural guarantees, including the relationships among stages. The independent assessment found no consequential shared passage requiring wholesale relocation to Acceptance. Identify and redistribute stage-specific knowledge during the corresponding stage reviews so it has a single canonical owner. [`docs/methodology.md` § Canonical knowledge ownership](docs/methodology.md#canonical-knowledge-ownership)
+
+Producing stages establish their outputs, including their meaning, qualifications, limitations and intended uses. Consuming stages determine whether those outputs are sufficient for their engineering work and explain how to use them. Preserve stage independence, including the prohibition on indirect operative dependencies on later stages through Shared Documentation. [`docs/architecture.md` § Stage interfaces](docs/architecture.md#stage-interfaces) · [`docs/architecture.md` § Direction of stage references](docs/architecture.md#direction-of-stage-references)
+
+Apply the documentation practices and precedents established in Discovery and Formulation, allowing engineering practices and file organization to follow the needs of each stage. Review Acceptance's purpose, responsibilities, principal engineering practices for independent requirements-derived evaluation, upstream knowledge, outputs and coverage, interfaces and feedback paths. Establish what its outputs must communicate and support to be sufficient for downstream work. Address their physical or executable representation only if the review reveals a demonstrated need. [`02.1-acceptance/docs/README.md`](02.1-acceptance/docs/README.md)
 
 ## Formulation agreements
 
@@ -32,12 +40,15 @@ The four related practices are to formulate requirements and constraints, explor
 
 Each review will determine whether any changes are warranted.
 
-- **Acceptance.** Independent requirements-derived evaluation practices and coverage. [Acceptance guidance](02.1-acceptance/docs/README.md)
 - **Design.** Complete solution specification, requirements traceability and the intended role of the 28 non-normative illustrations. Reconsider the [instruction to consult requirement acceptance sources](03.0-design/docs/maintaining-design.md#start-from-the-outcome). [Design and realization](docs/architecture.md#design-and-realization) · [Design illustrations](03.0-design/docs/design-illustrations.md)
 - **Conformance.** Complementary evaluation practices and justification of omissions. [Complementary evaluation definitions](03.1-conformance/docs/README.md#complementary-evaluation-definitions)
 - **Candidate.** Consumer-package boundary and realization responsibilities. [Candidate stage and consumer package](docs/architecture.md#candidate-stage-and-consumer-package) · [Candidate README](04-candidate/README.md)
-- **Evaluation.** Evaluation provenance, ownership and maintenance practices. Identify and remove unnecessary statements about the current status of Discovery's example inventory. [Maintaining evaluations](05-evaluation/docs/maintaining-evaluations.md#establish-the-expectation) · [Evaluation model](05-evaluation/docs/evaluation-model.md#from-a-clause-to-a-coverage-claim)
+- **Evaluation.** Evaluation provenance, ownership and maintenance practices. Identify and remove unnecessary statements about the current status of Discovery's example inventory. [Evaluation model](05-evaluation/docs/evaluation-model.md#from-a-clause-to-a-coverage-claim)
 - **Shared engine.** Determine its place in the review and the appropriate scope. [Shared evaluation engine](docs/architecture.md#shared-evaluation-engine)
+- **Evaluation-definition guidance.** The independent assessment identified development guidance to revisit in the Evaluation maintenance guide. Develop requirements-derived guidance in Acceptance and Design-derived guidance in Conformance during their respective reviews. During the Evaluation review, examine the remaining guidance and consolidate it by canonical ownership. Generally applicable practices may belong in Shared Documentation where warranted. Integration, execution, evidence and assessment guidance stays with Evaluation or the shared engine according to their established responsibilities. [`05-evaluation/docs/maintaining-evaluations.md` § Establish the expectation](05-evaluation/docs/maintaining-evaluations.md#establish-the-expectation)
+- **Deferred proposal — Evaluation-definition representation and evaluation-library abstraction.** Consider a library-independent interface owned by the shared engine that would let Acceptance and Conformance express evaluation definitions primarily as declarative knowledge, potentially by importing and initializing shared data structures. The proposal aims to separate evaluation knowledge from execution infrastructure, encapsulate the current library (Pydantic Evals), and express scenarios, fixtures, expectations and qualitative criteria with minimal procedural code while retaining specialized executable logic where needed. Reduced coupling could make the library easier to replace.
+
+  Defer the adoption decision, technical feasibility assessment, interface design, data structures, representations, library encapsulation and migration strategy until at least the Evaluation review. Consider the shared engine's responsibilities and review scope then. Under the established architecture, Acceptance and Conformance own their executable evaluation definitions, and Evaluation integrates and executes them against the selected Candidate. [`docs/architecture.md` § Evaluation definitions](docs/architecture.md#evaluation-definitions)
 
 ## Second-pass references
 
@@ -62,7 +73,3 @@ Revisit these questions in Discovery. The Conformance coverage record describes 
 | [Prescribed benchmarks](01-discovery/deliverables/open-questions.md#prescribed-benchmarks) | [BI4](03.1-conformance/deliverables/cases/bounded-inquiry.md#human-review) |
 | [Routine local choices](01-discovery/deliverables/open-questions.md#routine-local-choices) | [IE3](03.1-conformance/deliverables/cases/independent-execution.md#human-review-and-interpretation) |
 | [When no safe step is possible](01-discovery/deliverables/open-questions.md#when-no-safe-step-is-possible) | [NS3](03.1-conformance/deliverables/cases/no-safe-next-step.md#human-review-and-interpretation) |
-
-## Root README follow-up
-
-At the next appropriate authorized edit, restore the root README's explicit clarification about the Acceptance stage's name. The requester alone accepts product requirements. The Acceptance stage defines how to evaluate them. [Root README development pipeline](README.md#development-pipeline)

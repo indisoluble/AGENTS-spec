@@ -20,7 +20,7 @@ AGENTS-spec applies these practices to developing an operating contract. Its pro
 | 04 Candidate | Produce the contract and its supporting files according to the design. |
 | 05 Evaluation | Run the checks, assess the evidence and draw conclusions. |
 
-The requester decides what to accept in the product specification. Formulation records what that decision covers, including the examples within its scope. The Acceptance stage uses the accepted specification to define how to check whether the requirements and applicable constraints are met.
+The requester alone accepts product requirements. Formulation records what the requester accepted in the specification, including any examples the decision covers. In the pipeline, Acceptance names the stage that uses the accepted specification to define how to evaluate whether the requirements and applicable constraints are met.
 
 Design defines the solution, and Candidate realizes it in the files delivered to consumers. Defining the solution does not mean adding something new for every requirement: some requirements can be realized directly as stated, while others need a mechanism, such as a procedure the agent follows.
 

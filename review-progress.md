@@ -35,7 +35,7 @@ The requester clarified that practice guidance should remain usable as deliverab
 
 The earlier assessment supported the approach and found no need to move substantial shared guidance to Acceptance. The first pass remains open.
 
-1. **Conceptual introduction.** The rewrite of [`02.1-acceptance/README.md`](02.1-acceptance/README.md) is complete and awaits independent review and requester acceptance. It explains how the accepted specification informs independent evaluation definitions and how those definitions and their coverage guide development and evaluation.
+1. **Conceptual introduction.** Independent review of [`02.1-acceptance/README.md`](02.1-acceptance/README.md) at `a3aff57d019c2e1b5fa8e0c7d154d4fae73c1824` found the explanation clearer but too focused on existing examples and too detailed about downstream practices. The correction grounds evaluation definitions in the full accepted specification, including provisions without examples, and limits downstream discussion to the intended uses of Acceptance's outputs. The corrected README awaits independent review and requester acceptance.
 2. **Supporting documentation.** Correction remains outstanding. Explain the engineering practices independently of evolving deliverable entries, including specific requirements, open questions and constraint values. [`02.1-acceptance/docs/README.md`](02.1-acceptance/docs/README.md) · [`02.1-acceptance/docs/maintaining-acceptance.md`](02.1-acceptance/docs/maintaining-acceptance.md)
 
 The agreed responsibilities and outputs stand. Acceptance derives expectations independently of the solution and pursues feasible coverage regardless of checks elsewhere. Its two agreed practices can be exercised together.

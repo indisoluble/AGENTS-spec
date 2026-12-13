@@ -1,6 +1,6 @@
 # Working in Formulation
 
-For the purpose of Formulation and how Acceptance and Design use the accepted product specification, see [`02.0-formulation/README.md`](../README.md).
+For the purpose of Formulation, its responsibilities and outputs, see [`02.0-formulation/README.md`](../README.md).
 
 - Express the intended outcome and the limits on possible solutions. [`02.0-formulation/docs/maintaining-formulation.md` § Formulate requirements and constraints](maintaining-formulation.md#formulate-requirements-and-constraints)
 - Test an interpretation against particular circumstances. [`02.0-formulation/docs/maintaining-formulation.md` § Explore concrete examples](maintaining-formulation.md#explore-concrete-examples)

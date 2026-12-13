@@ -30,7 +30,7 @@ Show how the requirement applies in those circumstances. If the example shows on
 
 Read the requirements, constraints and examples together. Check that they faithfully express the requester's intent and are consistent, feasible and verifiable. Look beyond the examples for conditions where the wording could weaken a duty, turn a permission into an obligation or lose an exception.
 
-Is the specification precise enough for Acceptance to derive criteria for evaluating satisfaction independently of the chosen solution? Can Design select and specify a solution that meets the requirements and applicable constraints without having to decide what the requester meant? [`docs/architecture.md` § Stage interfaces](../../docs/architecture.md#stage-interfaces)
+Check that the specification is precise enough to distinguish satisfying outcomes from violations independently of the selected solution. State the intended behavior and applicable constraints clearly enough that realizing a solution requires no assumptions about unsettled product intent. [`docs/architecture.md` § Stage interfaces](../../docs/architecture.md#stage-interfaces)
 
 If the work exposes a consequential gap, ambiguity or conflict in its foundations, investigate it with the responsible owner as far upstream as necessary. Return unsettled product intent to Discovery with the circumstances that distinguish the alternatives and their consequences. Continue independent work and explore alternatives to inform the decision without assuming its outcome. [`docs/methodology.md` § Progressive refinement](../../docs/methodology.md#progressive-refinement)
 

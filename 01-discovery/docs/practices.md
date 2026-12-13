@@ -36,14 +36,12 @@ Write precisely enough for a reader to understand and challenge the proposed out
 
 Record who decided what and when, the proposal or version reviewed, the reasons given and the conditions, exceptions and cases covered. Mark the question settled to that extent. Keep any remaining question open and identify uncertainty about what can be attributed to the decision.
 
-A requester conclusion may settle a product question while requirement acceptance is pending. If a conclusion addresses only one aspect of an example, record that limit with the case. Retaining the example preserves the exploration. Formulation records the behavior covered by a product acceptance decision. Implementing a change requires its own authorization.
+A requester conclusion may settle a product question while requirement acceptance is pending. If a conclusion addresses only one aspect of an example, record that limit with the case. Retaining the example preserves the exploration. Implementing a change requires its own authorization.
 
 ## Consolidate a bounded increment
 
-When completing a bounded increment of Discovery work, bring the resulting knowledge together with the existing objectives, rules, examples, questions and conclusions it affects. Follow the effects beyond the original subject. For example, a new exception to one rule may change how a case shared with another rule should be understood.
+When completing a bounded increment of Discovery work, bring the resulting knowledge together with the existing objectives, rules, examples, questions and conclusions it affects. Make those relationships clear enough for readers to understand the explored behavior and established intent without reconstructing the exploration. Follow the effects beyond the original subject. For example, a new exception to one rule may change how a case shared with another rule should be understood.
 
 Compare overlapping accounts, merge what they establish in common and preserve distinctions that change an outcome or the scope of a decision. Where accounts conflict, identify the incompatible claims, their sources and what would resolve the conflict. Keep established decisions within their recorded scope. Retain the reasons, qualifications, uncertainties and references someone needs to continue or revisit the work. Remove redundant cases, incidental observations and working material once their consequential content is preserved.
 
 An increment can finish with an unresolved question. Record what was learned, what remains open and which proposals are affected. This consolidation is part of completing the work, including when the subject needs further exploration before Formulation.
-
-In Formulation, contributors use this knowledge to define precisely the behavior and constraints the requester accepts. A proposal may inform several requirements, several rules may contribute to one requirement, and some proposals or alternatives may go no further. Preserve enough of the distinguishing cases and the requester's reasoning to make those choices understandable without reconstructing the exploration.

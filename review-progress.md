@@ -37,14 +37,14 @@ The recommended stage documentation pattern asked producers to explain how other
 
 The Discovery and Formulation READMEs drop the descriptions of downstream work while preserving the distinctions between proposals, requester conclusions and specification acceptance. Acceptance's README explains why its expectations hold across solution changes and distinguishes coverage from what observations can establish. The requester accepted the convention and all three conceptual README corrections at `cca2ea5fca074a5b146f051f9649ca9390cf6c5a`.
 
-The four supporting-documentation corrections are complete and await independent review and requester acceptance. They cover Discovery's guidance on requester decisions and consolidation and Formulation's supporting index and specification review.
+The requester accepted the four Discovery and Formulation supporting-documentation corrections at `8a73c1132b7988a229a953bfa2d7fc1906256b61`. They cover Discovery's guidance on requester decisions and consolidation and Formulation's supporting index and specification review.
 
 ### Acceptance first-pass review
 
 The earlier assessment supported the approach and found no need to move substantial shared guidance to Acceptance. The first pass remains open.
 
 1. **Conceptual introduction.** Independent review of [`02.1-acceptance/README.md`](02.1-acceptance/README.md) at `a3aff57d019c2e1b5fa8e0c7d154d4fae73c1824` found the explanation clearer but too focused on existing examples and too detailed about downstream practices. The revision at `2af39c1faf4df597336285a64ac639b2896bd463` grounded definitions in the full accepted specification, including provisions without examples. The requester found that correction satisfactory but identified the remaining descriptions of consuming stages' practices. The requester accepted the corrected introduction at `cca2ea5fca074a5b146f051f9649ca9390cf6c5a`.
-2. **Supporting documentation.** Correction remains outstanding. Explain the engineering practices independently of evolving deliverable entries, including specific requirements, open questions and constraint values. Explain Acceptance's own practices and outputs and leave guidance on how to use those outputs with the consuming stages. [`02.1-acceptance/docs/README.md`](02.1-acceptance/docs/README.md) · [`02.1-acceptance/docs/maintaining-acceptance.md`](02.1-acceptance/docs/maintaining-acceptance.md)
+2. **Supporting documentation.** The correction is complete, pending independent review and requester acceptance. General guidance and one hypothetical case replace illustrations tied to specific requirements, constraint values and open questions. The index directs readers to Acceptance's own tasks. The guide retains necessary observations, evidence limits and feedback boundaries while leaving execution, evidence retention, run provenance and assessment procedures with their owners. [`02.1-acceptance/docs/README.md`](02.1-acceptance/docs/README.md) · [`02.1-acceptance/docs/maintaining-acceptance.md`](02.1-acceptance/docs/maintaining-acceptance.md)
 
 The agreed responsibilities and outputs stand. Acceptance derives expectations independently of the solution and pursues feasible coverage regardless of checks elsewhere. Its two agreed practices can be exercised together.
 

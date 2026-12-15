@@ -9,7 +9,7 @@ The documentation practices below primarily address supporting engineering docum
 
 ## Selecting and evolving conventions
 
-Use the following order of preference when choosing how to perform the work.
+Use the following order of preference when choosing how to perform the work. For the general selection criteria, see [`docs/methodology.md` § Selecting complementary engineering practices](methodology.md#selecting-complementary-engineering-practices).
 
 1. Follow applicable mandatory shared conventions.
 2. Prefer suitable recommended shared conventions.

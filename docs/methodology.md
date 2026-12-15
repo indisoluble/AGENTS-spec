@@ -8,13 +8,23 @@ In AGENTS-spec, seven stages share this work. They keep exploratory proposals se
 
 Complementary engineering practices help contributors keep changes manageable, assess evidence and maintain knowledge as it evolves. The same methodology, architecture, practices and conventions apply whether you work individually or with others, with or without AI assistance. The requester retains sole engineering decision authority in either setting.
 
+## Selecting complementary engineering practices
+
+Choose methodologies, practices, standards and conventions that suit the engineering problem at hand and preserve the guarantees the work requires. Prefer recognized, established and credible approaches, drawing on existing mechanisms where they meet the need. A formal standard has no inherent priority over an established practice.
+
+Contributors must have free access to enough reference material to understand and apply the chosen approach. Permission to apply it free of charge in commercial environments is a separate requirement. Supplementary publications, training, software tools and services may carry a fee.
+
+Weigh the effort to learn, adopt, apply and maintain an approach against its expected engineering benefits. Avoid approaches whose complexity, formalism, procedures or required artifacts are disproportionate to those benefits.
+
+For conventions, follow the order of preference in [`docs/conventions.md` § Selecting and evolving conventions](conventions.md#selecting-and-evolving-conventions).
+
 ## Applying engineering practices proportionately
 
 Apply established engineering methodologies, practices, standards and conventions in proportion to the needs and complexity of developing and maintaining AGENTS-spec. Where a practice allows flexibility, choose the simplest techniques and representations that serve its purpose and preserve the necessary precision, traceability, verifiability and other relevant engineering guarantees.
 
 Distinguish practices where that helps people understand and perform the work. Organize and apply them in ways that suit both individual and collaborative work. You can exercise related practices together or move between them as you learn. Keep procedures and documentation to what the work requires, separating activities, producing intermediate deliverables or introducing checkpoints only where needed. Complete the necessary work, preserve each practice's guarantees and applicable test-first relationships, and obtain the required requester decisions.
 
-This flexibility stays within established decisions, mandatory conventions and applicable reference BDD practices. See [Resolving methodological questions](#resolving-methodological-questions) for departures and [`docs/conventions.md` § Selecting and evolving conventions](conventions.md#selecting-and-evolving-conventions) for convention choices.
+When choosing and applying practices, respect established decisions, mandatory conventions and applicable reference BDD practices. See [Resolving methodological questions](#resolving-methodological-questions) for departures.
 
 ## Applying the three practices
 
@@ -143,7 +153,7 @@ Apply [Test-first iteration](#test-first-iteration) and [Adequate validation](#a
 
 ## Resolving methodological questions
 
-Where AGENTS-spec has not established a methodological practice, follow [Cucumber's reference BDD practices](https://cucumber.io/docs/bdd/). Where those provide no applicable guidance, draw on established engineering practices. Resolve questions proportionately to their significance, respecting established decisions and the scope of the work.
+Where AGENTS-spec has not established a methodological practice, follow [Cucumber's reference BDD practices](https://cucumber.io/docs/bdd/). Where those provide no applicable guidance, draw on [established engineering practices](#selecting-complementary-engineering-practices). Resolve questions proportionately to their significance, respecting established decisions and the scope of the work.
 
 Neither the choice of a convention nor a difficulty applying a practice authorizes a methodological departure. In particular, there is no standing exception to Automation. Limitations in automating one case do not justify omitting feasible executable checks in others.
 

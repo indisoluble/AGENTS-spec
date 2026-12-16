@@ -137,7 +137,7 @@ Keep decision status independent of implementation status. An accepted decision 
 
 Retain consequential rejected and superseded decisions, their rationale, material alternatives and successor relationships. Identify the provisions replaced and those still applicable. Correct editorial inaccuracies without attributing later thinking to earlier decisions. Preserve lasting knowledge at its current owner before retiring obsolete development narratives.
 
-Organize records so contributors can find and consult those relevant to the work without processing the whole collection. Consult the applicable records, keeping current specifications understandable without reconstructing past decisions. Collections can be reorganized to ease retrieval while retaining consequential history. No particular archive or index is required.
+Organize records so contributors can find and consult those relevant to the work without processing the whole collection. Consult the applicable records, keeping current specifications understandable without reconstructing past decisions. Collections can be reorganized to ease retrieval while retaining consequential history. No particular archive or index is required. See [Decision representation](#decision-representation) for the recommended format and alternatives.
 
 ## Recommended conventions
 
@@ -147,7 +147,19 @@ For textual requirements, prefer [EARS](https://alistairmavin.com/ears/) where i
 
 ### Decision representation
 
-Prefer [architecture decision records (ADRs)](https://cognitect.com/blog/2011/11/15/documenting-architecture-decisions) for significant engineering decisions. A durable record alongside a specification or within a scope's architecture is an alternative when it meets the decision-record requirements above. Related choices can share a record without a separate file or prescribed template.
+Prefer architecture decision records (ADRs) for significant engineering decisions. Michael Nygard's format is the shared recommendation for ADRs. Its five elements help future readers understand a choice and judge when to revisit it.
+
+- **Title** — Name the choice in a short, descriptive phrase.
+- **Context** — Describe the situation neutrally, including competing needs, constraints and the evidence that shaped the choice.
+- **Decision** — State the proposal or the requester's decision, its scope and the reasons for it. Explain how material alternatives influenced the choice.
+- **Status** — Use the [project's decision statuses](#decision-records) to show where the choice stands, independently of implementation. Identify any successor and what it replaces.
+- **Consequences** — Explain what follows from the choice, including benefits, costs, risks and neutral effects.
+
+Adapt the presentation and level of detail to the decision. Related choices can share a record without a separate file or prescribed template. The decision to adopt this format illustrates how a heading and short paragraphs can serve as an ADR. [`docs/decisions.md` § Nygard's ADR format for AGENTS-spec](decisions.md#nygards-adr-format-for-agents-spec)
+
+The [decision-record requirements](#decision-records) apply to every representation. Alternatives to an ADR include a durable account alongside a specification or within a scope's architecture.
+
+For clarification of the format, consult Nygard's [Documenting Architecture Decisions](https://cognitect.com/blog/2011/11/15/documenting-architecture-decisions). AGENTS-spec conventions take precedence. The recommendation covers only the format and leaves existing practices for organizing, identifying and authorizing decisions unchanged.
 
 ### Reader-oriented documentation
 

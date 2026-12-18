@@ -1,6 +1,6 @@
 # Maintaining Formulation
 
-You can start with a proposed rule, a disputed example or feedback about an existing requirement. Exercise the four practices together or move among them as the work warrants. When you pause, make it easy to see what is settled, what remains open and which work depends on the answer. [`docs/methodology.md` § Applying engineering practices proportionately](../../docs/methodology.md#applying-engineering-practices-proportionately)
+You can start with a proposed rule, a disputed example or feedback about an existing requirement. Exercise the four practices together or move among them as the work warrants. When you complete an increment or pause, make it easy to see what is settled, what remains open and which work depends on the answer. [`docs/methodology.md` § Applying engineering practices proportionately](../../docs/methodology.md#applying-engineering-practices-proportionately) · [`docs/methodology.md` § Consolidating engineering knowledge](../../docs/methodology.md#consolidating-engineering-knowledge)
 
 ## Formulate requirements and constraints
 
@@ -44,7 +44,7 @@ Preserve the conditions, exceptions and qualifications of what the requester acc
 
 Integrate accepted changes with the requirements, constraints and examples they affect. The current specification must tell readers what applies and what remains open without requiring them to reconstruct its acceptance history.
 
-You can ordinarily rely on the knowledge its canonical owner maintains as established, within the stated scope and qualifications. In Formulation, this means readers can use the accepted specification without a separate approval reference for each requirement. Investigate consequential uncertainty about status or authority before relying on the affected knowledge. [`docs/methodology.md` § Canonical knowledge ownership](../../docs/methodology.md#canonical-knowledge-ownership)
+Readers can ordinarily rely on the accepted specification as established, within its stated scope and qualifications, without a separate approval reference for each requirement. [`docs/methodology.md` § Canonical knowledge ownership](../../docs/methodology.md#canonical-knowledge-ownership)
 
 ### Trace requirements to their foundations
 
@@ -52,10 +52,10 @@ Link each requirement directly to the Discovery rules from which it derives. Dis
 
 Preserve direct relationships to other knowledge that shapes the requirement, such as a requester decision that establishes an exception or an externally imposed constraint. Make gaps explicit without inventing intermediate rules.
 
-Follow hyperlinks upstream and search the repository for an existing identifier or link target to find dependents. Check the context of each reference to understand which conditions and qualifications carry through. [`docs/conventions.md` § Internal references](../../docs/conventions.md#internal-references)
+Follow hyperlinks upstream to a requirement's foundations. A requirement needs no links to the knowledge that depends on it. Find its dependents by searching for its identifier or link target and checking each reference in context. [`docs/methodology.md` § Canonical knowledge ownership](../../docs/methodology.md#canonical-knowledge-ownership)
 
 ### Reconsider established knowledge
 
-When feedback challenges the specification, bring the relevant observations, conditions and evidence limitations back to the responsible owner. A clarification that preserves accepted meaning needs no new product decision. A change to what counts as satisfaction requires the requester's acceptance. Reassess affected knowledge and relationships when their foundations change. [`docs/methodology.md` § Changing established engineering knowledge](../../docs/methodology.md#changing-established-engineering-knowledge)
+When feedback challenges the specification, keep the observations, conditions and evidence limitations it brings with the knowledge they concern, in Formulation or, for unsettled product intent, in Discovery. A clarification that preserves accepted meaning needs no new product decision. A change to what counts as satisfaction requires the requester's acceptance. When a requirement's foundations change, reassess the requirement and its relationships. [`docs/methodology.md` § Changing established engineering knowledge](../../docs/methodology.md#changing-established-engineering-knowledge)
 
 Preserve significant decisions and their rationale, consequential history and material limits on sources and evidence. Distinguish the reasons the requester gave from later interpretations. [`docs/conventions.md` § Decision records](../../docs/conventions.md#decision-records)

@@ -17,6 +17,7 @@ After the introductory model in [`README.md` § Development pipeline](../README.
 | When you need to | Where to start |
 | --- | --- |
 | Change established engineering knowledge, including its representation or location | [`docs/methodology.md` § Changing established engineering knowledge](methodology.md#changing-established-engineering-knowledge) |
+| Complete an increment, including one that ends with open questions or confirms existing work | [`docs/methodology.md` § Consolidating engineering knowledge](methodology.md#consolidating-engineering-knowledge) |
 | Investigate a finding, including a pass that leaves the intended conclusion unverified | [`docs/methodology.md` § Investigating and addressing findings](methodology.md#investigating-and-addressing-findings) |
 | Select a convention or reconsider a shared recommendation | [`docs/conventions.md` § Selecting and evolving conventions](conventions.md#selecting-and-evolving-conventions) |
 | Resolve a methodological question or propose a departure | [`docs/methodology.md` § Resolving methodological questions](methodology.md#resolving-methodological-questions) |

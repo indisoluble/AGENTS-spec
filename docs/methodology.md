@@ -16,6 +16,8 @@ Contributors must have free access to enough reference material to understand an
 
 Weigh the effort to learn, adopt, apply and maintain an approach against its expected engineering benefits. Avoid approaches whose complexity, formalism, procedures or required artifacts are disproportionate to those benefits.
 
+The significance, complexity and lasting consequences of an engineering problem inform how much formalism and methodological investment it warrants. A routine clarification needs little beyond careful work within established guidance. A choice that is difficult to reverse, affects several owners or shapes how the product is evaluated can justify a recognized method, an explicit comparison of alternatives and a durable decision record.
+
 For conventions, follow the order of preference in [`docs/conventions.md` § Selecting and evolving conventions](conventions.md#selecting-and-evolving-conventions).
 
 ## Applying engineering practices proportionately
@@ -52,6 +54,22 @@ Automation reveals what the system *actually* does. In reference BDD, each agree
 
 In AGENTS-spec, Automation applies to the examples in the accepted specification. Acceptance derives expectations from that specification and can develop additional scenarios and fixtures where it settles the expected outcome. Conformance supplies complementary expectations about the solution selected in Design. Both guide Candidate's implementation and Evaluation's assessment. If a mechanism changes but the requirement stays the same, expectations derived from the requirement still apply. Expectations specific to a mechanism apply only while that mechanism remains selected.
 
+## How the practices work together
+
+The same engineering concerns recur throughout AGENTS-spec, whether you are developing something new, revising it or reassessing it. Each stage specializes them for the knowledge it owns. Recognizing them shows how the guidance in this document fits together and helps you find equivalent guidance across stages.
+
+- **Understand the applicable foundations.** Identify the knowledge, decisions and conventions the work relies on, with their scope and qualifications, and check whether they suffice. [Progressive refinement](#progressive-refinement) · [Canonical knowledge ownership](#canonical-knowledge-ownership)
+- **Develop or revise knowledge and realizations.** Apply the responsible owner's practices, with expectations and criteria established in time to guide the work. [Test-first iteration](#test-first-iteration)
+- **Consolidate the affected knowledge.** Integrate what the work establishes with the existing knowledge it affects. [Consolidating engineering knowledge](#consolidating-engineering-knowledge)
+- **Verify and assess the result.** Establish what the work achieved, what it preserved and what the evidence supports. [Adequate validation](#adequate-validation)
+- **Reconsider in response to findings or changed circumstances.** Examine whether established knowledge still holds and follow any change as far as its effects extend. [Investigating and addressing findings](#investigating-and-addressing-findings) · [Changing established engineering knowledge](#changing-established-engineering-knowledge)
+
+These concerns describe what engineering work typically addresses, not steps, phases or a required set of activities. The linked guidance states what applies. This overview adds no obligations, checkpoints or approvals. The concerns overlap and inform one another. Verifying a definition can expose a gap in its foundations, and consolidation can reveal a conflict that calls for reconsideration.
+
+Their emphasis shifts with the situation. Initial development concentrates on whether the foundations suffice and on creating what does not yet exist. Revision starts from established knowledge and a reason to change it, and the effects of the change determine how far the other concerns extend. Reassessment examines whether existing work remains adequate after a finding, a changed foundation or improved understanding. It can confirm adequacy, identify work needing renewed development or leave a question open.
+
+A small, well-understood change can address every concern in a single pass. A consequential one can warrant deliberate effort on each. Stage documentation explains how the concerns apply to the knowledge it owns and refers to shared guidance where that already covers the work. It need not be organized around this overview.
+
 ## Test-first iteration
 
 An *expectation* states what should be observable when a requirement or constraint is met or the selected solution is correctly realized. *Evaluation criteria* tell us how to judge those observations. An automated assertion tests a condition. A qualitative criterion describes what to look for when judgment is needed.
@@ -71,7 +89,7 @@ Return to an earlier practice whenever you need more information. What you learn
 
 Organize work into focused increments so the relationship between a change and its effects stays understandable. Match the depth of investigation, reasoning, implementation and validation to the work's complexity and consequences. Correctness, completeness and consistency take precedence over minimizing effort or resource use.
 
-Include the changes and verification needed to achieve the objective, avoid unrelated changes and identify consequential problems outside the increment for later consideration. Prefer coherent, independently reviewable increments. Record temporary inconsistencies and unfinished work. For executable components, maintain a working, testable state between increments wherever feasible.
+Include the changes and verification needed to achieve the objective, avoid unrelated changes and identify consequential problems outside the increment for later consideration. Completing an increment includes [consolidating the knowledge it affects](#consolidating-engineering-knowledge). Prefer coherent, independently reviewable increments. Record temporary inconsistencies and unfinished work. For executable components, maintain a working, testable state between increments wherever feasible.
 
 ### Adequate validation
 
@@ -111,7 +129,25 @@ Traceability lets contributors follow knowledge back to its origins and rational
 
 For example, several requirements can inform one mechanism and one requirement can inform several mechanisms. Design maintains those relationships to requirements. Readers can follow them in either direction without reciprocal links or a dependency from Formulation on Design.
 
+To find what depends on a piece of knowledge, search the repository for its identifier, heading or link target. Check each reference in context to see which conditions and qualifications carry through, and look for implicit assumptions that no reference reveals. Where existing references and search suffice, no traceability matrix or additional record is needed. [`docs/conventions.md` § Internal references](conventions.md#internal-references)
+
 A navigation link helps readers find material. Historical provenance explains origins without making a historical source an operative dependency. A correspondence between artifacts alone cannot establish requirement satisfaction, complete realization or achievement of an objective. Those conclusions require evidence.
+
+### Consolidating engineering knowledge
+
+Consolidation is part of completing every bounded engineering increment, whether in a numbered stage, shared documentation or the shared engine. As the work progresses, integrate consequential knowledge with the existing knowledge it affects, at its canonical owners. Readers should be able to understand what is established, and why, without reconstructing the work that produced it. Follow the effects beyond the original subject. A revised definition of a term, for example, can change how other provisions using it should be read.
+
+Where accounts overlap, merge what they establish in common and preserve the distinctions that change an outcome, the scope of a decision or what the evidence supports. Where they conflict, identify the incompatible claims, their sources and what would resolve the conflict. Neither the more recent nor the more convenient account prevails by default. Keep decisions within their recorded scope. Retain the rationale, qualifications, uncertainties and references someone needs to continue or revisit the work. Remove redundant material and working notes once their consequential content is preserved.
+
+An increment can legitimately conclude without changing established knowledge. Make the outcome clear in proportion to its consequences for later work.
+
+- **Unresolved questions or insufficient evidence.** Record what was learned, what remains open or unverified, which knowledge depends on the answer and what could resolve it. Keep the affected conclusions open. [Progressive refinement](#progressive-refinement)
+- **Rejected alternatives.** Preserve the reasons where they could inform a later decision or spare a repeated investigation. [Recording and respecting decisions](#recording-and-respecting-decisions)
+- **Confirmation that existing work remains adequate.** No change is needed. Where the confirmation matters to later work, note with the knowledge concerned what was examined and under which conditions.
+
+Keep these outcomes distinct from one another and from established knowledge. An open question is not a negative answer, inconclusive evidence is not confirmation and a rejected proposal leaves established knowledge unchanged.
+
+Consolidation requires no separate phase, report, intermediate artifact or checkpoint, and its extent follows the effects of the increment. A local correction may need only a check of the knowledge immediately around it. Unfinished work and temporary inconsistencies remain explicit, as [Bounded engineering work](#bounded-engineering-work) requires. Stage documentation explains how consolidation applies to the knowledge it owns.
 
 ### Appropriate documentation
 
@@ -145,7 +181,7 @@ Identify the knowledge being changed and its [canonical owner](#canonical-knowle
 
 Check that explicit direction or existing authorization covers the work and any change to an [established decision](#recording-and-respecting-decisions). An editorial change that preserves accepted meaning needs no new product decision. When moving or renaming a heading, update the affected links, labels and fragments. Changing what counts as correct behavior in a requirement, constraint or example requires the requester's acceptance. That decision alone grants no implementation or release permission.
 
-Trace the change back to its origins and rationale and forward to the knowledge and deliverables that depend on it. Include known direct dependents with implicit or unlinked assumptions. Assess whether each remains valid under the relevant conditions, exceptions and evidence qualifications. A change to a requirement, for example, can affect expectations, the selected solution and its realization without necessarily requiring edits to all three.
+Trace the change back to its origins and rationale and forward to the knowledge and deliverables that depend on it. Include known direct dependents with implicit or unlinked assumptions. [Canonical knowledge ownership](#canonical-knowledge-ownership) explains how to find them. Assess whether each remains valid under the relevant conditions, exceptions and evidence qualifications. A change to a requirement, for example, can affect expectations, the selected solution and its realization without necessarily requiring edits to all three.
 
 Follow the consequences as far as they extend. Within authorization, update affected knowledge, deliverables, relationships and documentation with their owners. Preserve significant decisions and rationale, and protect behavior, meaning, interfaces and guarantees outside the intended change. Identify necessary work beyond the increment or authorization and any inconsistencies left open.
 

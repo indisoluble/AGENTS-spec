@@ -40,7 +40,7 @@ Apply the shared decision-record and historical-reference conventions. Historica
 
 ## Local engineering decisions
 
-**Accepted.** During the review of Discovery's supporting documentation, the requester chose objectives and proposed behavioral rules as the principal units of knowledge and made consolidation part of completing each bounded increment. [Organization around objectives and rules](#organization-around-objectives-and-rules) · [`01-discovery/docs/practices.md` § Consolidate a bounded increment](practices.md#consolidate-a-bounded-increment)
+**Accepted.** During the review of Discovery's supporting documentation, the requester chose objectives and proposed behavioral rules as the principal units of knowledge and made consolidation part of completing each bounded increment. The requester later extended that consolidation responsibility to all engineering work. [Organization around objectives and rules](#organization-around-objectives-and-rules) · [`01-discovery/docs/practices.md` § Consolidate a bounded increment](practices.md#consolidate-a-bounded-increment) · [`docs/decisions.md` § Consolidation as part of completing engineering increments](../../docs/decisions.md#consolidation-as-part-of-completing-engineering-increments)
 
 Example Mapping and Given/When/Then are recommended ways to organize an exploration and communicate a recorded case. A short note can suffice when it captures the distinction that matters.
 

@@ -40,8 +40,10 @@ A requester conclusion may settle a product question while requirement acceptanc
 
 ## Consolidate a bounded increment
 
-When completing a bounded increment of Discovery work, bring the resulting knowledge together with the existing objectives, rules, examples, questions and conclusions it affects. Make those relationships clear enough for readers to understand the explored behavior and established intent without reconstructing the exploration. Follow the effects beyond the original subject. For example, a new exception to one rule may change how a case shared with another rule should be understood.
+Consolidation is part of completing every bounded increment of Discovery work, including when the subject needs further exploration before Formulation. The shared methodology explains the general responsibility and how to distinguish an increment's possible outcomes. [`docs/methodology.md` § Consolidating engineering knowledge](../../docs/methodology.md#consolidating-engineering-knowledge)
 
-Compare overlapping accounts, merge what they establish in common and preserve distinctions that change an outcome or the scope of a decision. Where accounts conflict, identify the incompatible claims, their sources and what would resolve the conflict. Keep established decisions within their recorded scope. Retain the reasons, qualifications, uncertainties and references someone needs to continue or revisit the work. Remove redundant cases, incidental observations and working material once their consequential content is preserved.
+In Discovery, bring the resulting knowledge together with the objectives, rules, examples, questions and conclusions it affects. Readers should be able to understand the explored behavior and established intent without reconstructing the exploration. Follow the effects beyond the original subject. For example, a new exception to one rule may change how a case shared with another rule should be understood.
 
-An increment can finish with an unresolved question. Record what was learned, what remains open and which proposals are affected. This consolidation is part of completing the work, including when the subject needs further exploration before Formulation.
+Where cases overlap, keep those whose distinctions change an outcome or the scope of a requester conclusion, and remove redundant cases and incidental observations once their consequential content is preserved. Where accounts of desired behavior conflict, identify the incompatible claims and their sources. If resolving the conflict depends on what the requester wants, it becomes a question for a product decision.
+
+An increment can finish with an unresolved question. Record what was learned, what remains open and which proposals are affected.

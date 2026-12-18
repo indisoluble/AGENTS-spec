@@ -14,9 +14,7 @@ Choose methodologies, practices, standards and conventions that suit the enginee
 
 Contributors must have free access to enough reference material to understand and apply the chosen approach. Permission to apply it free of charge in commercial environments is a separate requirement. Supplementary publications, training, software tools and services may carry a fee.
 
-Weigh the effort to learn, adopt, apply and maintain an approach against its expected engineering benefits. Avoid approaches whose complexity, formalism, procedures or required artifacts are disproportionate to those benefits.
-
-The significance, complexity and lasting consequences of an engineering problem inform how much formalism and methodological investment it warrants. A routine clarification needs little beyond careful work within established guidance. A choice that is difficult to reverse, affects several owners or shapes how the product is evaluated can justify a recognized method, an explicit comparison of alternatives and a durable decision record.
+Weigh the effort to learn, adopt, apply and maintain an approach against its expected engineering benefits. Avoid approaches whose complexity, formalism, procedures or required artifacts are disproportionate to those benefits. The significance, complexity and lasting consequences of the problem determine how much investment is warranted. A routine clarification needs little beyond careful work within established guidance. A choice that is difficult to reverse, affects several owners or shapes how the product is evaluated can justify a recognized method, an explicit comparison of alternatives and a durable decision record.
 
 For conventions, follow the order of preference in [`docs/conventions.md` § Selecting and evolving conventions](conventions.md#selecting-and-evolving-conventions).
 
@@ -56,19 +54,21 @@ In AGENTS-spec, Automation applies to the examples in the accepted specification
 
 ## How the practices work together
 
-The same engineering concerns recur throughout AGENTS-spec, whether you are developing something new, revising it or reassessing it. Each stage specializes them for the knowledge it owns. Recognizing them shows how the guidance in this document fits together and helps you find equivalent guidance across stages.
+Throughout AGENTS-spec, engineering work keeps returning to the same concerns. Each stage specializes them for the knowledge it owns.
 
 - **Understand the applicable foundations.** Identify the knowledge, decisions and conventions the work relies on, with their scope and qualifications, and check whether they suffice. [Progressive refinement](#progressive-refinement) · [Canonical knowledge ownership](#canonical-knowledge-ownership)
 - **Develop or revise knowledge and realizations.** Apply the responsible owner's practices, with expectations and criteria established in time to guide the work. [Test-first iteration](#test-first-iteration)
-- **Consolidate the affected knowledge.** Integrate what the work establishes with the existing knowledge it affects. [Consolidating engineering knowledge](#consolidating-engineering-knowledge)
+- **Consolidate the affected knowledge.** Integrate what the work establishes with the existing knowledge it affects as you go. [Consolidating engineering knowledge](#consolidating-engineering-knowledge)
 - **Verify and assess the result.** Establish what the work achieved, what it preserved and what the evidence supports. [Adequate validation](#adequate-validation)
 - **Reconsider in response to findings or changed circumstances.** Examine whether established knowledge still holds and follow any change as far as its effects extend. [Investigating and addressing findings](#investigating-and-addressing-findings) · [Changing established engineering knowledge](#changing-established-engineering-knowledge)
 
-These concerns describe what engineering work typically addresses, not steps, phases or a required set of activities. The linked guidance states what applies. This overview adds no obligations, checkpoints or approvals. The concerns overlap and inform one another. Verifying a definition can expose a gap in its foundations, and consolidation can reveal a conflict that calls for reconsideration.
+The concerns are not steps. They overlap and inform one another, and the linked sections state what each requires. Verifying a definition can expose a gap in its foundations, and consolidation can reveal a conflict that calls for reconsideration. Their emphasis depends on the situation.
 
-Their emphasis shifts with the situation. Initial development concentrates on whether the foundations suffice and on creating what does not yet exist. Revision starts from established knowledge and a reason to change it, and the effects of the change determine how far the other concerns extend. Reassessment examines whether existing work remains adequate after a finding, a changed foundation or improved understanding. It can confirm adequacy, identify work needing renewed development or leave a question open.
+- **Initial development** concentrates on whether the foundations suffice and on creating what does not yet exist, then connecting it with what already exists.
+- **Revision** starts from established knowledge and a reason to change it. The effects of the change determine how far the other concerns extend.
+- **Reassessment** examines whether existing work remains adequate after a finding, a changed foundation or improved understanding. It can confirm adequacy without any modification, identify work needing renewed development or leave a question open.
 
-A small, well-understood change can address every concern in a single pass. A consequential one can warrant deliberate effort on each. Stage documentation explains how the concerns apply to the knowledge it owns and refers to shared guidance where that already covers the work. It need not be organized around this overview.
+A small, well-understood change can address every concern in a single pass. A consequential one can warrant deliberate effort on each.
 
 ## Test-first iteration
 
@@ -127,27 +127,25 @@ A requirement, an evaluation expectation, a mechanism specification and an imple
 
 Traceability lets contributors follow knowledge back to its origins and rationale and forward to what a change may affect. Each owner maintains the actual relationships of its knowledge to applicable upstream knowledge, preserving the source scope, conditions and qualifications. Keep missing relationships explicit. A gap in traceability does not invalidate an established decision.
 
-For example, several requirements can inform one mechanism and one requirement can inform several mechanisms. Design maintains those relationships to requirements. Readers can follow them in either direction without reciprocal links or a dependency from Formulation on Design.
-
-To find what depends on a piece of knowledge, search the repository for its identifier, heading or link target. Check each reference in context to see which conditions and qualifications carry through, and look for implicit assumptions that no reference reveals. Where existing references and search suffice, no traceability matrix or additional record is needed. [`docs/conventions.md` § Internal references](conventions.md#internal-references)
+For example, several requirements can inform one mechanism and one requirement can inform several mechanisms. Design maintains those relationships to requirements. Readers can follow them in either direction without reciprocal links or a dependency from Formulation on Design. To find what depends on a piece of knowledge, search the repository for its identifier, heading or link target. Check each reference in context to see which conditions and qualifications carry through, and look for implicit assumptions that no reference reveals. Where existing references and search suffice, no traceability matrix or additional record is needed. [`docs/conventions.md` § Internal references](conventions.md#internal-references)
 
 A navigation link helps readers find material. Historical provenance explains origins without making a historical source an operative dependency. A correspondence between artifacts alone cannot establish requirement satisfaction, complete realization or achievement of an objective. Those conclusions require evidence.
 
 ### Consolidating engineering knowledge
 
-Consolidation is part of completing every bounded engineering increment, whether in a numbered stage, shared documentation or the shared engine. As the work progresses, integrate consequential knowledge with the existing knowledge it affects, at its canonical owners. Readers should be able to understand what is established, and why, without reconstructing the work that produced it. Follow the effects beyond the original subject. A revised definition of a term, for example, can change how other provisions using it should be read.
+Consolidation is part of completing every bounded increment, whether in a stage, shared documentation or the engine. As the work progresses, integrate consequential knowledge with the existing knowledge it affects, at their canonical owners, without a separate phase, report, intermediate artifact or checkpoint. Readers should be able to understand what is established, and why, without reconstructing the work that produced it. Follow the effects beyond the original subject. A revised definition of a term, for example, can change how other provisions using it should be read. The extent of consolidation follows those effects, and a local correction may need only a check of the knowledge immediately around it.
 
-Where accounts overlap, merge what they establish in common and preserve the distinctions that change an outcome, the scope of a decision or what the evidence supports. Where they conflict, identify the incompatible claims, their sources and what would resolve the conflict. Neither the more recent nor the more convenient account prevails by default. Keep decisions within their recorded scope. Retain the rationale, qualifications, uncertainties and references someone needs to continue or revisit the work. Remove redundant material and working notes once their consequential content is preserved.
+Where one owner holds overlapping accounts that serve the same purpose, merge what they establish in common and preserve the distinctions that change an outcome, the scope of a decision or what the evidence supports. Related knowledge with different owners or purposes stays separate even when it overlaps. An expectation derived independently of Design, for example, keeps its independence from the mechanism it checks. Where accounts conflict, identify the incompatible claims, their sources and what would resolve the conflict. Neither the more recent nor the more convenient account prevails by default. Keep decisions within their recorded scope and retain the rationale, qualifications, uncertainties and references someone needs to continue or revisit the work.
 
-An increment can legitimately conclude without changing established knowledge. Make the outcome clear in proportion to its consequences for later work.
+Once its consequential content is preserved, you can remove duplication and incidental working material. Consolidation alone does not justify discarding historical records, the evidence behind a conclusion or what reproduction or maintenance still needs. [`docs/conventions.md` § Historical references](conventions.md#historical-references)
 
-- **Unresolved questions or insufficient evidence.** Record what was learned, what remains open or unverified, which knowledge depends on the answer and what could resolve it. Keep the affected conclusions open. [Progressive refinement](#progressive-refinement)
+An increment can legitimately conclude without changing established knowledge. Make its outcome clear in proportion to the consequences for later work.
+
+- **Unresolved questions or insufficient evidence.** Record what was learned, what remains open or unverified, which knowledge depends on the answer and what could resolve it. [Progressive refinement](#progressive-refinement)
 - **Rejected alternatives.** Preserve the reasons where they could inform a later decision or spare a repeated investigation. [Recording and respecting decisions](#recording-and-respecting-decisions)
-- **Confirmation that existing work remains adequate.** No change is needed. Where the confirmation matters to later work, note with the knowledge concerned what was examined and under which conditions.
+- **Confirmation that existing work remains adequate.** Where the confirmation matters to later work, note with the knowledge concerned what was examined and under which conditions.
 
 Keep these outcomes distinct from one another and from established knowledge. An open question is not a negative answer, inconclusive evidence is not confirmation and a rejected proposal leaves established knowledge unchanged.
-
-Consolidation requires no separate phase, report, intermediate artifact or checkpoint, and its extent follows the effects of the increment. A local correction may need only a check of the knowledge immediately around it. Unfinished work and temporary inconsistencies remain explicit, as [Bounded engineering work](#bounded-engineering-work) requires. Stage documentation explains how consolidation applies to the knowledge it owns.
 
 ### Appropriate documentation
 

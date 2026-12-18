@@ -52,7 +52,7 @@ Link each requirement directly to the Discovery rules from which it derives. Dis
 
 Preserve direct relationships to other knowledge that shapes the requirement, such as a requester decision that establishes an exception or an externally imposed constraint. Make gaps explicit without inventing intermediate rules.
 
-A requirement needs no links to the knowledge that depends on it. Searching for its identifier or link target finds that knowledge. [`docs/methodology.md` § Canonical knowledge ownership](../../docs/methodology.md#canonical-knowledge-ownership)
+A requirement needs no links to the knowledge that depends on it. Searching for its identifier or link target finds explicit references, but dependents that rely on it without a reference need further investigation. [`docs/methodology.md` § Canonical knowledge ownership](../../docs/methodology.md#canonical-knowledge-ownership)
 
 ### Reconsider established knowledge
 

@@ -10,7 +10,7 @@ The seven stages are peers. Their numbering shows conceptual progression, with d
 
 The stage producing an output establishes its meaning, intended uses, qualifications and limitations. Each consuming stage determines whether the output suffices for its work and explains how to use it. For instance, Acceptance establishes what its definitions can evaluate. Conformance uses that coverage to identify what else needs checking against the selected solution.
 
-The table lists principal inputs. The [direction of stage references](#direction-of-stage-references) allows each stage to draw on shared foundations and any applicable earlier stage.
+The table describes each stage's responsibilities and principal inputs. The [direction of stage references](#direction-of-stage-references) explains which other sources a stage may use.
 
 | Stage and entry point | Principal inputs | What the stage owns |
 | --- | --- | --- |
@@ -18,8 +18,8 @@ The table lists principal inputs. The [direction of stage references](#direction
 | **02.0 Formulation** · [`02.0-formulation/README.md`](../02.0-formulation/README.md) | Discovery records and the requester's product acceptance decisions | The accepted product specification, including requirements, applicable constraints and examples within the scope of acceptance |
 | **02.1 Acceptance** · [`02.1-acceptance/README.md`](../02.1-acceptance/README.md) | The accepted product specification and reusable engine facilities where needed | Requirements-derived evaluation definitions independent of the solution, their coverage and gaps |
 | **03.0 Design** · [`03.0-design/README.md`](../03.0-design/README.md) | The accepted product specification and authorized design decisions | The complete specification of the selected solution, including mechanisms where needed, decisions and rationale |
-| **03.1 Conformance** · [`03.1-conformance/README.md`](../03.1-conformance/README.md) | The selected Design, applicable requirements and constraints, Acceptance coverage and reusable engine facilities where needed | Complementary Design-derived evaluation definitions, their coverage, gaps and justified omissions |
-| **04 Candidate** · [`04-candidate/README.md`](../04-candidate/README.md) | The selected solution specification, applicable requirements and constraints, and Acceptance and Conformance criteria | The staged consumer files, delivery mapping, maintenance procedures, known realization defects and remediation status |
+| **03.1 Conformance** · [`03.1-conformance/README.md`](../03.1-conformance/README.md) | The selected Design, applicable requirements and constraints, applicable Acceptance definitions and their actual coverage, and reusable engine facilities where needed | Complementary Design-derived evaluation definitions, their coverage, gaps and justified omissions |
+| **04 Candidate** · [`04-candidate/README.md`](../04-candidate/README.md) | The complete selected solution specification and applicable requirements and constraints | The staged consumer files, delivery mapping, maintenance procedures, known realization defects and remediation status |
 | **05 Evaluation** · [`05-evaluation/README.md`](../05-evaluation/README.md) | Applicable definitions and criteria, an identified Candidate, the engine for execution and run evidence for assessment | Integrated evaluator requirements and suite, run evidence and provenance, assessments, reported outcomes, findings and engineering conclusions |
 
 The numbered-stage entry points are defined by the shared structure convention. [`docs/conventions.md` § Numbered-stage structure](conventions.md#numbered-stage-structure)
@@ -32,7 +32,11 @@ Design specifies mechanisms where needed. Where a requirement or constraint suff
 
 A requirement's precision and the complexity of its realization are independent. Even a precise requirement can need a complex mechanism. Resolve ambiguity about required behavior with the responsible upstream owner before relying on an interpretation in Design or Candidate.
 
-Candidate realizes the selected solution in operational instructions and supporting files, guided by the applicable Acceptance and Conformance criteria. Design is its principal interface for realization. Candidate can consult Formulation directly and has discretion over realization and implementation details within established decisions and authorization. If the solution leaves a requirement unaddressed, deciding how to address it belongs to Design.
+Candidate realizes the complete selected solution in operational instructions and supporting files. Design is its principal interface for realization. Candidate can consult Formulation directly and has discretion over realization and implementation details within established decisions and authorization. If the solution leaves a requirement unaddressed, deciding how to address it belongs to Design.
+
+Design determines how to satisfy the accepted specification independently of Acceptance's evaluation definitions. Candidate realizes the solution independently of both Acceptance and Conformance definitions. Both Design and Candidate can use an accepted example from Formulation even when Acceptance also uses it in a test.
+
+If knowledge needed to establish required behavior or the selected solution exists only in an evaluation definition, investigate the gap with the responsible upstream owner. Definitions and findings can prompt reconsideration but cannot themselves establish requirements, select mechanisms or prescribe an otherwise unspecified solution. Contributors can still collaborate, build shared understanding and perform several responsibilities themselves. [`docs/methodology.md` § Test-first iteration](methodology.md#test-first-iteration)
 
 A Candidate property can correspond directly to a requirement and be evaluated against it. That correspondence alone proves neither satisfaction nor complete realization. Likewise, Design's responsibility for the whole solution does not establish that existing artifacts already address every requirement. The existing Design remains established despite incomplete independent traceability to requirements. Keep qualified and missing relationships explicit.
 
@@ -64,15 +68,21 @@ Capture and assessment remain distinct even within one run. An observation can b
 
 ## Direction of stage references
 
-A numbered stage may depend only on its own knowledge, earlier stages and shared foundations. Its work must remain maintainable without later stages. For example, Acceptance can establish an expectation before Design selects a solution, and Design can specify that solution independently of Candidate's wording.
+The development pipeline graph alone defines the permissible input–output paths between numbered stages. [`README.md` § Development pipeline](../README.md#development-pipeline)
 
-Apply this rule to Markdown links and displayed paths, executable imports, fixture and resource lookups, subprocess commands and working directories, and test helpers. It also applies indirectly. A shared page, helper or launcher cannot make a later stage a prerequisite.
+A numbered stage may depend only on its own knowledge, applicable shared foundations and knowledge from upstream stages. A stage is upstream if one or more consecutive input arrows lead from it to the consuming stage. The labels describe the principal inputs. Numbering alone grants no permission.
 
-For each consuming stage, the applicable shared guidance must be understandable and usable without consulting artifacts from later stages. Links from shared documentation to stage entry points or outputs can provide navigation. The engine, its documentation and its tests must work with all numbered stages absent.
+Ordinarily, begin with the principal inputs of the work at hand. Follow relevant upstream relationships as needed, not every available path. You can consult a canonical source directly without reading or reproducing intermediate documents. For example, the path through Design lets Candidate consult Formulation directly. No path leads from Acceptance to Candidate.
 
-Feedback can travel upstream. If Evaluation exposes an ambiguity in a requirement, preserve the relevant conditions, observations and evidence limits with the upstream knowledge so Formulation can address it independently of Evaluation's artifacts.
+Except as qualified below, each stage's work must remain understandable and maintainable without other numbered stages outside its upstream paths. Apply this test to direct and indirect dependencies alike: documentation, links and displayed paths, executable imports, fixtures, resources, helpers, launchers, subprocess commands and working directories. A shared helper that loads another stage's fixture makes its caller depend on that stage. Likewise, shared guidance must be understandable and usable by each consuming stage without consulting sources that stage cannot depend on.
 
-**Existing exceptions.** Conformance provisionally maintains legacy behavioral definitions derived from Candidate clauses. Their original criteria, provenance and interpretation limits remain in force. Some verdicts still depend on those clauses, and some rubrics rely on Evaluation's evidence layout and review procedures. The exceptions extend only to the documented dependencies. A citation that records provenance alone creates no operative dependency. [`03.1-conformance/deliverables/coverage.md` § Remaining dependency exceptions](../03.1-conformance/deliverables/coverage.md#remaining-dependency-exceptions)
+The shared engine is a reusable foundation outside the graph's numbered-stage paths. The engine, its documentation and its tests must work with all numbered stages absent. Acceptance, Conformance and Evaluation can use its facilities where needed.
+
+Navigation and historical provenance alone create no operative dependency. For example, the links to stage entry points in the [interface table](#stage-interfaces) help readers find those stages without requiring them to consult each one. You can also trace the impact of a change forward without making downstream artifacts necessary to maintain the source. The stricter [consumer package boundary](#candidate-stage-and-consumer-package) excludes even optional links back to engineering documentation. [`docs/methodology.md` § Canonical knowledge ownership](methodology.md#canonical-knowledge-ownership)
+
+Feedback can travel upstream throughout development. If Evaluation exposes an ambiguity in a requirement, preserve the relevant conditions, observations and evidence limits with the upstream knowledge so Formulation can investigate independently of Evaluation's artifacts. Neither feedback nor test-first ordering adds a dependency path. [`docs/methodology.md` § Test-first iteration](methodology.md#test-first-iteration)
+
+**Existing exceptions.** Conformance provisionally maintains legacy behavioral definitions derived from Candidate clauses. Their original criteria, provenance and interpretation limits remain in force. Some verdicts still depend on those clauses, and some rubrics rely on Evaluation's evidence layout and review procedures. The exceptions extend only to the documented dependencies. They add no path to the graph, extend no stage's upstream reach and authorize no further dependency. A citation that records provenance alone creates no operative dependency. [`03.1-conformance/deliverables/coverage.md` § Remaining dependency exceptions](../03.1-conformance/deliverables/coverage.md#remaining-dependency-exceptions)
 
 ## Independence between engineering and product
 

@@ -26,7 +26,7 @@ A requirement can stay the same even when the solution changes. Acceptance uses 
 
 Conformance adds checks wherever Acceptance coverage is insufficient to assess whether the contract matches the selected design. Candidate realizes that design in the files delivered to consumers. Evaluation runs both sets of checks and assesses the evidence, using a shared engine for execution and evidence capture. The engine is independent of all seven stages.
 
-Each arrow below points from the source of an input to the stage that uses it. The diagram shows the main relationships. A stage can also draw on shared foundations and any applicable earlier stage. The numbering shows conceptual progression. Work can overlap, repeat and reopen earlier questions without waiting for whole stages to finish.
+Each arrow points from the source of an input to the stage that uses it. To see which numbered stages your work can rely on, follow the arrows upstream. These paths alone determine the permitted dependencies between stages. Numbering shows conceptual progression. Work can overlap, repeat and reopen earlier questions without waiting for whole stages to finish. Shared Architecture explains how to use the graph and shared foundations. [`docs/architecture.md` § Direction of stage references](docs/architecture.md#direction-of-stage-references)
 
 ```mermaid
 ---
@@ -56,12 +56,13 @@ flowchart TB
   D -->|proposals| F
   F -->|accepted product specification| A
   F -->|accepted product specification| M
-  M -->|selected solution specification| K
-  M -->|selected Design| C
-  A -->|coverage to consider| C
-  A -->|requirements-derived criteria| E
-  C -->|Design-derived criteria| E
+  M -->|complete selected solution specification| K
+  M -->|complete selected solution specification| C
+  A -->|applicable definitions and actual coverage| C
+  A -->|requirements-derived evaluation definitions| E
+  C -->|Design-derived evaluation definitions| E
   K -->|Candidate under evaluation| E
+  %% Layout only
   E ~~~ X
   X -->|execution and evidence capture| E
 ```

@@ -18,7 +18,7 @@ Use the following order of preference when choosing how to perform the work. For
 
 The order guides selection without requiring a separate investigation of every option. Stages may establish specialized conventions within their responsibilities. Specialization concerns scope and has no effect on the order of preference.
 
-Maintain specialized conventions with their responsible scopes. Introduce a generally applicable convention as a shared recommendation even if only one stage initially uses it. When a stage adopts a generally applicable alternative to a shared recommendation, make that alternative discoverable alongside the recommendation. Contributors should be able to find these choices without consulting a later stage.
+Maintain specialized conventions with their responsible scopes. Introduce a generally applicable convention as a shared recommendation even if only one stage initially uses it. When a stage adopts a generally applicable alternative to a shared recommendation, make that alternative discoverable alongside the recommendation. Contributors should be able to find these choices without consulting a numbered stage outside the upstream paths of their work. [`docs/architecture.md` § Direction of stage references](architecture.md#direction-of-stage-references)
 
 Reconsider a shared recommendation when experience suggests an alternative would better suit AGENTS-spec. Technical superiority or the number of stages using it is insufficient on its own. A stage can choose an alternative locally. Replacing the shared recommendation requires a requester decision and does not automatically require migration of existing artifacts.
 

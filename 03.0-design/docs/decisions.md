@@ -1,21 +1,64 @@
-# Contract design decisions and alternatives
-
-Current choices and superseded controls are distinguished below. The shared decision-record conventions describe status and historical retention. [`docs/conventions.md` § Decision records](../../docs/conventions.md#decision-records)
+# Design decisions and alternatives
 
 ## Architecture decisions
 
+Decisions about **how to do Design work** belong here in supporting documentation. See [one practice for developing the solution](#one-practice-for-developing-the-solution), [Quick Design Session](#quick-design-session-for-solution-choices) and [documentation ownership](#ownership-of-contract-design-documentation).
+
+Decisions about **what solution to realize** belong with the resulting specification in Design's deliverables. The [index of current choices and superseded controls](#selected-design-and-retained-decisions) remains here pending migration. Both kinds of decision use the shared statuses: Proposed, Accepted, Rejected and Superseded. [`docs/conventions.md` § Decision records](../../docs/conventions.md#decision-records)
+
+### One practice for developing the solution
+
+**Accepted.** The requester chose a single practice, *Develop and specify the solution*, for new work and reconsideration alike. A separate reassessment practice would repeat the same reasoning about requirements, alternatives and interactions, as well as the shared guidance on findings and change. Reconsideration can confirm a choice without a revision or leave a question open. [`03.0-design/docs/maintaining-design.md` § Develop and specify the solution](maintaining-design.md#develop-and-specify-the-solution)
+
+The responsibility covers direct realization as well as mechanisms. Make reliance on Formulation discoverable without duplicating the specification or prescribing a record for every provision. The shared decision establishes the boundary between solution choices and realization discretion. [`docs/decisions.md` § Complete solution specification and evaluation independence](../../docs/decisions.md#complete-solution-specification-and-evaluation-independence)
+
+### Quick Design Session for solution choices
+
+**Context.** A small change to an instruction can affect decisions throughout a task. Settling for the first plausible mechanism can hide these effects. A full design exercise for every local clarification would add work even where the existing solution is adequate.
+
+The [Agile Alliance account of Quick Design Session](https://agilealliance.org/glossary/quick-design-session/) describes developers coming together at a whiteboard for choices with far-reaching consequences. It favors several credible alternatives, ideally three or more, examined through a specific scenario such as the course of an acceptance test. Ron Jeffries places these sessions alongside planning and ongoing design through refactoring in [Essential XP: Emergent Design](https://ronjeffries.com/xprog/classics/expemergentdesign/).
+
+**Decision.** The requester adopted a proportionate adaptation within Design. The freely available glossary account gives contributors enough guidance to challenge a proposed solution when the choice arises, without a separate design phase, paid publication or specialized tool. Keep the comparison of credible alternatives in concrete situations. Use the accepted specification and its examples rather than evaluation definitions. Include retaining a suitable solution when relevant.
+
+**Status.** Accepted as a complementary engineering practice. It neither replaces reference BDD nor prescribes a method for agents using the contract. [`docs/methodology.md` § Selecting complementary engineering practices](../../docs/methodology.md#selecting-complementary-engineering-practices)
+
+**Consequences.** Work individually or collaboratively, with or without AI assistance. A mental walkthrough, a discussion or a sketch can expose a trade-off. No meeting, whiteboard, time limit, particular representation or minimum number of alternatives is required. Do not invent competitors to fill a quota. Comparison can reveal assumptions but cannot demonstrate agent behavior or authorize a choice. Preserve consequential proposals, decisions and reasons under the shared methodology. [`03.0-design/docs/maintaining-design.md` § Investigate credible alternatives](maintaining-design.md#investigate-credible-alternatives)
+
+### Ownership of contract-design documentation
+
+**Context.** A single document would save links but mix the tasks of understanding the architecture, maintaining individual prescriptions and investigating earlier choices.
+
+**Decision.** The requester approved separate owners for the contract architecture, detailed specifications, decisions and alternatives, and editorial review with non-normative illustrations. Keep prescriptions with the rationale needed to apply them. Use direct references to connect these accounts.
+
+**Status.** Accepted. The requester authorized local implementation. The approval and independent review concerned documentation ownership, not acceptance of mechanisms or evidence of agent behavior. [`docs/decisions.md` § Separate owners for architecture, authority, and decision rationale](../../docs/decisions.md#separate-owners-for-architecture-authority-and-decision-rationale)
+
+**Consequences.** Readers can go directly to the owner of a question. Moving an owner requires maintaining those references. [`03.0-design/deliverables/contract-design.md`](../deliverables/contract-design.md) now leads to five mechanism specifications, delivery and portability, and methods and references. Two subsequent changes qualify the original arrangement:
+
+- The owner authorized separate specifications for how an authorized increment progresses and when a blocking question warrants investigation, including the evidence for stopping or continuing. [`03.0-design/deliverables/mechanisms/work-cycle.md`](../deliverables/mechanisms/work-cycle.md) · [`03.0-design/deliverables/mechanisms/bounded-inquiry.md`](../deliverables/mechanisms/bounded-inquiry.md)
+- The editorial checks and illustrations were separated. Checks evolve with the reader's task; illustrations evolve with the mechanisms they depict. [`03.0-design/docs/design-review.md`](design-review.md) · [`03.0-design/docs/design-illustrations.md`](design-illustrations.md)
+
+Neither change altered the meaning or status of mechanisms or requirements. The stage interfaces distinguish the specification from product requirements, operating instructions and evaluation criteria. [`docs/architecture.md` § Stage interfaces](../../docs/architecture.md#stage-interfaces)
+
+The requester subsequently distinguished engineering decisions from solution decisions and required material awaiting migration to remain identifiable until its placement is resolved. [`03.0-design/docs/README.md` § Transitional — pending migration](README.md#transitional--pending-migration)
+
+## Product solution decisions
+
+**Transitional — pending migration.** This qualification concerns placement only. The requester confirmed that both “Selected current design” and “Selected integration design” mean **Accepted** within the scope of the selection. Each prescription retains its strength, conditions, exceptions and qualifications until an authorized decision changes or supersedes it.
+
+Selection does not establish an enduring Formulation requirement, implementation, fidelity or measured effectiveness. Some inherited prescriptions still lack independent requirements traceability. Neither their current rationale nor the correspondence to a requirement establishes a missing historical derivation.
+
 ### Selected design and retained decisions
 
-The index points to canonical reasons and consequences without turning every explanation into an ADR or product requirement.
+The qualified contract-size target is an upstream constraint, not a local wording decision. Formulation establishes its measurement, exception, compression review and loading headroom. [`02.0-formulation/deliverables/baseline.md` § Portability and standing-context qualifications](../../02.0-formulation/deliverables/baseline.md#portability-and-standing-context-qualifications)
 
 | Choice | Status and rationale |
 | --- | --- |
-| Work cycle, progression guards, triggered rules | **Selected current design.** Layer composition ([`03.0-design/deliverables/contract-design.md` § Three interacting layers](../deliverables/contract-design.md#three-interacting-layers)) explains cross-phase applicability and why phase placement must not confine duties. No permanent three-layer requirement or measured benefit is claimed. |
-| Bounded commitments, PDSA, focused practices | **Selected current design; recorded as sufficient for the agreed design.** Method selection ([`03.0-design/deliverables/methods-and-references.md` § Choosing or replacing methods](../deliverables/methods-and-references.md#choosing-or-replacing-methods)) explains complementary responsibilities without additional umbrella frameworks; replacement remains possible under selection constraints. |
-| Role-specific knowledge ownership | **Selected current design.** Role-specific ownership supersedes the default ranking of project sources. [`03.0-design/deliverables/mechanisms/knowledge-and-documentation.md` § Documentation choices](../deliverables/mechanisms/knowledge-and-documentation.md#documentation-choices) explains why different knowledge owners cannot share one precedence ladder and how unresolved conflicts are handled. |
-| Provider-specific bridges | **Selected integration design.** Bridge rationale ([`03.0-design/deliverables/delivery-and-portability.md` § Why the bridges differ](../deliverables/delivery-and-portability.md#why-the-bridges-differ)) distinguishes import from read/follow, preserves provenance, and explains provider limits and the absence of common bootstrap policy. |
-| Qualified size target and compact wording | **Retained established constraint; identified wording compromises recorded as accepted.** Portability qualifications ([`02.0-formulation/deliverables/baseline.md` § Portability and standing-context qualifications](../../02.0-formulation/deliverables/baseline.md#portability-and-standing-context-qualifications)) and wording trade-offs ([`03.0-design/deliverables/delivery-and-portability.md` § Current wording trade-offs](../deliverables/delivery-and-portability.md#current-wording-trade-offs)) retain exception/review conditions and acceptance limited to those compromises. |
-| [Effort-baseline checkpoints](#superseded-effort-baseline-checkpoint), [advance inquiry declarations](#superseded-inquiry-announcement-and-stopping-rule), [routine-report suppression and consultation strength](#superseded-report-suppression-and-consultation-strength), [method-reference inquiry exemption](#superseded-method-reference-inquiry-exemption) | **Historical/superseded.** Each record explains the earlier choice and links to its successor in the current design. These reasons establish neither enduring product acceptance nor measured effects on agent adherence or token use. |
+| Work cycle, progression guards, triggered rules | **Accepted.** Layer composition ([`03.0-design/deliverables/contract-design.md` § Three interacting layers](../deliverables/contract-design.md#three-interacting-layers)) explains cross-phase applicability and why phase placement must not confine duties. No permanent three-layer requirement or measured benefit is claimed. |
+| Bounded commitments, PDSA, focused practices | **Accepted.** The combination was judged sufficient for the agreed design. Method selection ([`03.0-design/deliverables/methods-and-references.md` § Choosing or replacing methods](../deliverables/methods-and-references.md#choosing-or-replacing-methods)) explains complementary responsibilities without additional umbrella frameworks; replacement remains possible under selection constraints. |
+| Role-specific knowledge ownership | **Accepted.** Role-specific ownership supersedes the default ranking of project sources. [`03.0-design/deliverables/mechanisms/knowledge-and-documentation.md` § Documentation choices](../deliverables/mechanisms/knowledge-and-documentation.md#documentation-choices) explains why different knowledge owners cannot share one precedence ladder and how unresolved conflicts are handled. |
+| Provider-specific bridges | **Accepted** for integration. Bridge rationale ([`03.0-design/deliverables/delivery-and-portability.md` § Why the bridges differ](../deliverables/delivery-and-portability.md#why-the-bridges-differ)) distinguishes import from read/follow, preserves provenance, and explains provider limits and the absence of common bootstrap policy. |
+| Compact wording | **Accepted** only for the identified compromises. A new trade-off requires requester review even if no rule change is intended. [`03.0-design/deliverables/delivery-and-portability.md` § Current wording trade-offs](../deliverables/delivery-and-portability.md#current-wording-trade-offs) |
+| [Effort-baseline checkpoints](#superseded-effort-baseline-checkpoint), [advance inquiry declarations](#superseded-inquiry-announcement-and-stopping-rule), [routine-report suppression and consultation strength](#superseded-report-suppression-and-consultation-strength), [method-reference inquiry exemption](#superseded-method-reference-inquiry-exemption) | **Superseded.** Each record explains the earlier choice and links to its successor in the current design. These reasons establish neither enduring product acceptance nor measured effects on agent adherence or token use. |
 
 ### Superseded effort-baseline checkpoint
 
@@ -40,15 +83,3 @@ The superseded consultation rule treated asking about unsettled consequential ch
 Narrow consultation to clarify material method ambiguity was exempt from inquiry framing. The exemption kept explanatory links usable without opening a broader research assignment, but it also exempted consultation that investigated a blocking uncertainty. Disclosure of the ambiguity, source, and interpretation was still required.
 
 Current reference rules ([`03.0-design/deliverables/methods-and-references.md` § Principles and reference boundaries](../deliverables/methods-and-references.md#principles-and-reference-boundaries)) permit the same narrow reading and require disclosure without importing obligations. Its purpose determines whether inquiry notification and conduct rules apply, including the exception for uncertainty and significance already communicated in the request or task framing. Clear rules must not be researched. Before broader research, the agent must explain the unresolved uncertainty and ask the requester for direction.
-
-### Ownership of contract-design documentation
-
-**The requester approved the documentation structure and authorized local implementation.** The shared decision and its independent review concern documentation ownership. Acceptance of a mechanism or a claim about agent behavior requires its own evidence. [`docs/decisions.md` § Separate owners for architecture, authority, and decision rationale](../../docs/decisions.md#separate-owners-for-architecture-authority-and-decision-rationale)
-
-[`03.0-design/deliverables/contract-design.md`](../deliverables/contract-design.md) explains the architecture and leads to five mechanism owners, delivery and portability, and methods and references. Each keeps prescriptions with the rationale needed to apply them. This record owns decisions and alternatives. A single file would save links but mix these reading and maintenance tasks. Direct references let readers go to the owner of a question and require maintenance when owners move.
-
-The approved structure grouped editorial review with the non-normative illustrations. Contributors reviewing an explanation now use the editorial checks ([`03.0-design/docs/design-review.md`](design-review.md)). Readers looking up a particular interaction use the illustration collection ([`03.0-design/docs/design-illustrations.md`](design-illustrations.md)). The checks change with the reader task and the illustrations change with the mechanism they depict.
-
-The owner authorized separate specifications in [`03.0-design/deliverables/mechanisms/work-cycle.md`](../deliverables/mechanisms/work-cycle.md) and [`03.0-design/deliverables/mechanisms/bounded-inquiry.md`](../deliverables/mechanisms/bounded-inquiry.md) within the approved structure. The former explains how an authorized increment progresses. The latter explains when a blocking question calls for investigation and what evidence justifies stopping or continuing. This amendment concerns documentation ownership only. The selected mechanisms and product requirements retain their existing meaning and status.
-
-The stage architecture ([`docs/architecture.md` § Stage interfaces](../../docs/architecture.md#stage-interfaces)) locates these owners within Design. Product requirements, runtime instructions, and evaluation criteria each retain their own authority.

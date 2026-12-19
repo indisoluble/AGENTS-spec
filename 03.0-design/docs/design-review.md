@@ -1,5 +1,7 @@
 # Reviewing Design explanations
 
+**Transitional — pending migration.** These checks remain available for reviewing explanations of the current solution. They add no operating duties or evaluation criteria.
+
 Read the explanation as someone choosing or maintaining a mechanism. Use the specifications ([`03.0-design/deliverables/contract-design.md` § Crosscutting Concepts](../deliverables/contract-design.md#crosscutting-concepts)) and [`03.0-design/docs/decisions.md`](decisions.md) to check what was selected and why. Use the situations in [`03.0-design/docs/design-illustrations.md`](design-illustrations.md) to test the explanation.
 
 ## Meaning and evidence checks
@@ -10,4 +12,4 @@ Read the explanation as someone choosing or maintaining a mechanism. Use the spe
 4. **Continuity:** retain distinct framing, notification, advance-disclosure, and consolidation timings. Routine-report recommendations are neither a ban nor a per-increment duty. Handoffs transfer results, authorization/limits including consumed allowances, direction, next-step bounds/conditions, evidence, and uncertainty rather than activity logs.
 5. **Evidence.** Distinguish intended effects from observed results. Textual consistency alone cannot establish comprehension, behavioral equivalence or token savings.
 
-Design explanations have no numeric length target. Keep qualifications near the claims they limit, and use enough detail for a reader to follow interactions. Ask a reader to explain a mechanism in their own words. Distinguish difficulty finding an explanation from misunderstanding it. Keep observations in working or review records.
+Keep qualifications near the claims they limit, and use enough detail for a reader to follow interactions. Ask a reader to explain a mechanism in their own words. Distinguish difficulty finding an explanation from misunderstanding it. Keep observations in working or review records. [`docs/conventions.md` § Reader-oriented documentation](../../docs/conventions.md#reader-oriented-documentation) · [`docs/conventions.md` § Verifying documentation](../../docs/conventions.md#verifying-documentation)

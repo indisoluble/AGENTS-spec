@@ -1,5 +1,7 @@
 # Design illustrations
 
+**Transitional — pending migration.** The collection remains available for its existing uses while its placement and relationship to other examples await review.
+
 These 28 situations illustrate distinctions in the current design. Use them to look up an interaction or to review an explanation ([`03.0-design/docs/design-review.md` § Meaning and evidence checks](design-review.md#meaning-and-evidence-checks)).
 
 The illustrations are non-normative and their role in requirements-led work remains open. To explore whether a distinction should endure, start with the Discovery decision record and related proposals ([`01-discovery/deliverables/open-questions.md`](../../01-discovery/deliverables/open-questions.md)). If the requester accepts that distinction as part of the product specification, Formulation records what the decision covers. These illustrations establish neither coverage nor results. [`02.0-formulation/docs/maintaining-formulation.md` § Establish what the decision covers](../../02.0-formulation/docs/maintaining-formulation.md#establish-what-the-decision-covers)

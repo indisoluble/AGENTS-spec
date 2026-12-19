@@ -28,15 +28,15 @@ Work backwards from each judgment to the observations it needs. The published te
 
 ### Establish criteria and automate checks
 
-Establish the expectation and applicable criteria before Design selects how to satisfy the provision. Specify which observations would establish satisfaction or a violation and which judgments to leave open if evidence is missing. Even if a check cannot yet run, you can describe these distinctions in the definition and try them against possible observations. [`docs/methodology.md` § Test-first iteration](../../docs/methodology.md#test-first-iteration)
+Establish the expectation and applicable criteria before Design selects how to satisfy the provision. Specify which observations would establish satisfaction or a violation and which judgments to leave open if evidence is missing. Even if a check cannot yet run, you can describe these distinctions in the definition and try them against possible observations.
+
+Turn each example in the accepted specification into a test. Implement the applicable executable checks and automated assertions. Where human judgment is needed, define the qualitative criteria a qualified reviewer will apply. For the scope and timing of executable checks, see [`docs/methodology.md` § Test-first iteration](../../docs/methodology.md#test-first-iteration).
 
 In the publishing example, automated assertions can compare revision identifiers and check event order. Capturing a reply from the author makes it available for inspection. Its presence alone cannot establish approval. If interpreting the reply requires judgment, define in advance what a qualified reviewer should look for. Did the author grant permission to publish this revision or merely acknowledge receipt? Neither a request for approval nor the subsequent notice supplies permission.
 
 For a qualified target, preserve the specified scope, units and measurement method. Automating measurement does not make enforcement mandatory or turn a preference into a hard limit. Identify what would justify a departure, which tradeoffs or alternatives need review and what independent limits still apply. The measurement alone cannot settle those questions.
 
-Turn each example in the accepted specification into a test. Automate wherever reasonably and technically feasible, using qualitative criteria for aspects that require qualified assessment. Explain consequential gaps in automation, why they remain and what the available checks leave unverified. There is no standing exception to Automation. Difficulty with one case does not justify omitting feasible checks elsewhere. [`docs/methodology.md` § Automation (02.1, 03.0, 03.1, 04 and 05)](../../docs/methodology.md#automation-021-030-031-04-and-05) · [`docs/methodology.md` § Resolving methodological questions](../../docs/methodology.md#resolving-methodological-questions)
-
-Implement executable checks and automated assertions as soon as technically feasible. Exercise applicable checks as early as feasible and frequently during development. For behavior yet to be implemented, the test should initially fail for the expected reason. If the contract already meets the expectation, the new check alone calls for no change to the contract.
+Explain consequential gaps in automation, why they remain and what the available checks leave unverified. For proposed departures from reference BDD, follow [`docs/methodology.md` § Resolving methodological questions](../../docs/methodology.md#resolving-methodological-questions).
 
 ### Verify the definition
 
@@ -46,7 +46,7 @@ Try contrasting cases. For the [publishing assistant](#choose-conditions-and-obs
 
 A walkthrough may suffice for a simple criterion. For more complex or consequential logic, supply controlled observations or use dedicated executable checks as needed. These techniques verify how the definition distinguishes outcomes. They cannot establish what a product actually did in a particular execution. [`docs/methodology.md` § Adequate validation](../../docs/methodology.md#adequate-validation)
 
-Keep the definition and its verification usable without later stages. Draw on upstream knowledge and shared engine facilities where needed. Check indirect dependencies too. A helper that loads a later stage's fixtures would make those fixtures necessary even if the check never mentions them. [`docs/architecture.md` § Direction of stage references](../../docs/architecture.md#direction-of-stage-references)
+Check that both the definition and its verification stay within Acceptance's permitted dependency paths, including when using shared facilities. For example, a shared helper that loads the author's reply from an Evaluation fixture would introduce a prohibited dependency. [`docs/architecture.md` § Direction of stage references](../../docs/architecture.md#direction-of-stage-references)
 
 ## Maintain evaluation definitions and coverage
 

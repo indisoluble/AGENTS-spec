@@ -88,6 +88,8 @@ Retain what still works. Where confirmation matters, explain what remains adequa
 
 ### Compare mechanisms in use
 
+This [product example](#product-examples) awaits migration. It explores a possible replacement for PDSA without adding requirements or selecting a new method.
+
 For a method addition or replacement, check the selection constraints and assigned sources ([`03.0-design/deliverables/methods-and-references.md` § Choosing or replacing methods](../deliverables/methods-and-references.md#choosing-or-replacing-methods)). Describe the specific job the method would do, where a contributor can learn enough to apply it, and any overlap with existing practices or expansion of obligations. A change to a selection constraint is a decision in its own right. [`02.0-formulation/deliverables/baseline.md` § Method-selection qualifications](../../02.0-formulation/deliverables/baseline.md#method-selection-qualifications)
 
 Consider replacing PDSA under [BR6 — Learning from observed results](../../02.0-formulation/deliverables/baseline.md#br6--learning-from-observed-results). In the quoted-comma investigation ([`03.0-design/deliverables/mechanisms/work-cycle.md` § Requirements, acceptance conditions, and predictions](../deliverables/mechanisms/work-cycle.md#requirements-acceptance-conditions-and-predictions)), a sample disproves the prediction that the reader handles the input. It can answer the investigation while the importer still needs a fix. Try the proposed approach on that result. How would it preserve the distinction between learning and completion, use the finding to choose a next step, and respect the limits on further work? A pass/fail check on the importer alone leaves the learning decision unexplained.

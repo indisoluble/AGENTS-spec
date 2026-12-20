@@ -2,9 +2,11 @@
 
 ## Architecture decisions
 
+Decisions about **what solution to realize** appear in the [index of accepted choices and superseded controls](#selected-design-and-retained-decisions). These records belong with the specification in Design's deliverables and remain here pending migration.
+
 Decisions about **how to do Design work** belong here in supporting documentation. See [one practice for developing the solution](#one-practice-for-developing-the-solution), [Quick Design Session](#quick-design-session-for-solution-choices) and [documentation ownership](#ownership-of-contract-design-documentation).
 
-Decisions about **what solution to realize** belong with the resulting specification in Design's deliverables. The [index of current choices and superseded controls](#selected-design-and-retained-decisions) remains here pending migration. Both kinds of decision use the shared statuses: Proposed, Accepted, Rejected and Superseded. [`docs/conventions.md` § Decision records](../../docs/conventions.md#decision-records)
+Both kinds of decision use the shared statuses of Proposed, Accepted, Rejected and Superseded. [`docs/conventions.md` § Decision records](../../docs/conventions.md#decision-records)
 
 ### One practice for developing the solution
 
@@ -19,6 +21,8 @@ The responsibility covers direct realization as well as mechanisms. Make relianc
 The [Agile Alliance account of Quick Design Session](https://agilealliance.org/glossary/quick-design-session/) describes developers coming together at a whiteboard for choices with far-reaching consequences. It favors several credible alternatives, ideally three or more, examined through a specific scenario such as the course of an acceptance test. Ron Jeffries places these sessions alongside planning and ongoing design through refactoring in [Essential XP: Emergent Design](https://ronjeffries.com/xprog/classics/expemergentdesign/).
 
 **Decision.** The requester adopted a proportionate adaptation within Design. The freely available glossary account gives contributors enough guidance to challenge a proposed solution when the choice arises, without a separate design phase, paid publication or specialized tool. Keep the comparison of credible alternatives in concrete situations. Use the accepted specification and its examples rather than evaluation definitions. Include retaining a suitable solution when relevant.
+
+Neither account specifies a fee or restriction on applying the method. Under [Article 2 of the WIPO Copyright Treaty](https://www.boe.es/buscar/doc.php?id=BOE-A-2010-9638), copyright protects expression and excludes procedures and methods of operation as such. This supports applying the adaptation free of charge in commercial work. The assessment covers comparing alternatives in the project's own scenarios and implies no permission to reproduce the authors' protected material.
 
 **Status.** Accepted as a complementary engineering practice. It neither replaces reference BDD nor prescribes a method for agents using the contract. [`docs/methodology.md` § Selecting complementary engineering practices](../../docs/methodology.md#selecting-complementary-engineering-practices)
 
@@ -43,11 +47,11 @@ The requester subsequently distinguished engineering decisions from solution dec
 
 ## Product solution decisions
 
-**Transitional — pending migration.** This qualification concerns placement only. The requester confirmed that both “Selected current design” and “Selected integration design” mean **Accepted** within the scope of the selection. Each prescription retains its strength, conditions, exceptions and qualifications until an authorized decision changes or supersedes it.
+### Selected design and retained decisions
+
+**Transitional — pending migration.** This qualification concerns only where Design keeps its solution decisions and their history. The requester confirmed that both “Selected current design” and “Selected integration design” mean **Accepted** within the scope of the selection. Each prescription retains its strength, conditions, exceptions and qualifications until an authorized decision changes or supersedes it.
 
 Selection does not establish an enduring Formulation requirement, implementation, fidelity or measured effectiveness. Some inherited prescriptions still lack independent requirements traceability. Neither their current rationale nor the correspondence to a requirement establishes a missing historical derivation.
-
-### Selected design and retained decisions
 
 The qualified contract-size target is an upstream constraint, not a local wording decision. Formulation establishes its measurement, exception, compression review and loading headroom. [`02.0-formulation/deliverables/baseline.md` § Portability and standing-context qualifications](../../02.0-formulation/deliverables/baseline.md#portability-and-standing-context-qualifications)
 
@@ -62,24 +66,24 @@ The qualified contract-size target is an upstream constraint, not a local wordin
 
 ### Superseded effort-baseline checkpoint
 
-The agent set task and increment effort baselines using requester direction where available and its own judgment otherwise. The baselines could be qualitative and served as fixed comparison points across attempts and handoffs. Material growth required disclosure and requester direction before added effort, even within agreed scope. Only the requester could revise a baseline or approve the disclosed growth. The checkpoint aimed to expose both unexpectedly heavy work within an increment and cumulative growth across increments. It depended on judgment about material growth and had no automatic enforcement.
+The agent set task and increment effort baselines using requester direction where available and its own judgment otherwise. The baselines could be qualitative and served as fixed comparison points across attempts and handoffs. Material growth required disclosure and requester direction before added effort, even within agreed scope. Only the requester could revise a baseline or approve the disclosed growth. The checkpoint aimed to expose both unexpectedly heavy work within an increment and cumulative growth across increments. It depended on judgment about material growth and had no automatic enforcement. [Scope and status of solution decisions pending migration](#product-solution-decisions)
 
 Under the current authorization and limit rules ([`03.0-design/deliverables/mechanisms/requester-decisions-and-reporting.md` § Authorization and requester decisions](../deliverables/mechanisms/requester-decisions-and-reporting.md#authorization-and-requester-decisions)), a higher agent estimate alone creates no checkpoint. The agent must respect requester-imposed limits and checkpoints, reassess cumulative progress before expanding work or starting another increment or attempt, and seek direction if the evidence does not justify the next increment. The separate duty to consult on consequential choices still applies.
 
 ### Superseded inquiry announcement and stopping rule
 
-Inquiry beyond context gathering required an advance declaration of the question, scope, objective, effort limit, and evidence needed. Sufficient evidence or the declared limit ended the attempt and triggered a report, including when the answer remained inconclusive. Declaring an allowance made the commitment visible without enforcing a quota or reserving an approval decision.
+Inquiry beyond context gathering required an advance declaration of the question, scope, objective, effort limit, and evidence needed. Sufficient evidence or the declared limit ended the attempt and triggered a report, including when the answer remained inconclusive. Declaring an allowance made the commitment visible without enforcing a quota or reserving an approval decision. [Scope and status of solution decisions pending migration](#product-solution-decisions)
 
 Current inquiry rules ([`03.0-design/deliverables/mechanisms/bounded-inquiry.md`](../deliverables/mechanisms/bounded-inquiry.md)) require prompt notice of material uncertainty blocking the next decision and its significance unless already communicated in the request or task framing. Context gathering is exempt from inquiry notification and remains subject to scope and limits. Inquiry ends when evidence is sufficient. At an increment's bounds, insufficient evidence requires reassessment before any further investigation. Each further attempt needs justification from preceding findings and must stay within authorization, limits, and checkpoints. Report relevant inquiry outcomes at completion, handoff, or when seeking requester input. Neither a declared allowance nor a report for each attempt is required. Removing the declaration does not establish equivalent behavior or token savings.
 
 ### Superseded report suppression and consultation strength
 
-The prohibition on drafting or sending routine reports unless requested or required aimed to avoid spending effort on unused narration. It reduced opportunities for routine visibility without demonstrating savings. Current reporting ([`03.0-design/deliverables/mechanisms/requester-decisions-and-reporting.md` § Reporting and continued execution](../deliverables/mechanisms/requester-decisions-and-reporting.md#reporting-and-continued-execution)) recommends minimizing routine reports and keeping intermediate updates concise and useful. Consolidation remains mandatory at completion, handoff, or a request for input. Initial framing, inquiry notification, and disclosures affecting authorization or decisions retain their separate triggers and timing.
+The prohibition on drafting or sending routine reports unless requested or required aimed to avoid spending effort on unused narration. It reduced opportunities for routine visibility without demonstrating savings. Current reporting ([`03.0-design/deliverables/mechanisms/requester-decisions-and-reporting.md` § Reporting and continued execution](../deliverables/mechanisms/requester-decisions-and-reporting.md#reporting-and-continued-execution)) recommends minimizing routine reports and keeping intermediate updates concise and useful. Consolidation remains mandatory at completion, handoff, or a request for input. Initial framing, inquiry notification, and disclosures affecting authorization or decisions retain their separate triggers and timing. [Scope and status of solution decisions pending migration](#product-solution-decisions)
 
 The superseded consultation rule treated asking about unsettled consequential choices as a SHOULD alongside mandatory controls for unresolved intent, permission, and baseline growth. Where no mandatory trigger applied, the timing of consultation remained a matter of judgment. The current decision guard ([`03.0-design/deliverables/mechanisms/requester-decisions-and-reporting.md` § Authorization and requester decisions](../deliverables/mechanisms/requester-decisions-and-reporting.md#authorization-and-requester-decisions)) requires requester direction before adopting or implementing new consequential architectural or lasting design direction, or materially departing from established direction, unless the specific choice is already authorized. Asking first about other unsettled material choices remains a SHOULD. Retrospective reports and ADRs cannot supply prior authorization.
 
 ### Superseded method-reference inquiry exemption
 
-Narrow consultation to clarify material method ambiguity was exempt from inquiry framing. The exemption kept explanatory links usable without opening a broader research assignment, but it also exempted consultation that investigated a blocking uncertainty. Disclosure of the ambiguity, source, and interpretation was still required.
+Narrow consultation to clarify material method ambiguity was exempt from inquiry framing. The exemption kept explanatory links usable without opening a broader research assignment, but it also exempted consultation that investigated a blocking uncertainty. Disclosure of the ambiguity, source, and interpretation was still required. [Scope and status of solution decisions pending migration](#product-solution-decisions)
 
 Current reference rules ([`03.0-design/deliverables/methods-and-references.md` § Principles and reference boundaries](../deliverables/methods-and-references.md#principles-and-reference-boundaries)) permit the same narrow reading and require disclosure without importing obligations. Its purpose determines whether inquiry notification and conduct rules apply, including the exception for uncertainty and significance already communicated in the request or task framing. Clear rules must not be researched. Before broader research, the agent must explain the unresolved uncertainty and ask the requester for direction.

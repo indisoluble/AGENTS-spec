@@ -6,8 +6,9 @@ Temporary coordination record for reviews of `indisoluble/AGENTS-spec` on `clari
 - **Accepted Shared Documentation baseline** — `fea07dfafc46f828393ef30f589faa87a453bec1`. The initial independent assessment found improvements in readability, conceptual progression, consistency, conciseness and maintainability in the consolidation at `27f152588c8e1cd576751f1c5af66973009deea0` and identified eight issues. The cumulative consolidation and semantic regression corrections passed the final independent assessment and the requester accepted them at this revision.
 - **Earlier Acceptance documentation draft** — `03e471d69e9fe473dd01ea6225996c778d8db459`. At that revision, the documentation had not passed independent review or received requester acceptance.
 - **Acceptance first-pass baseline** — `4541ef24e716d47ca6ed47f20b6f484406b36ff2`. The requester accepted Acceptance's first-pass documentation at this revision.
+- **Design first-pass baseline** — `262cc39a0f6ae0dd4329579a7fb5fa2b972f5754`. The requester accepted Design's cumulative engineering documentation at this revision.
 
-The three blocking corrections restored the dependency rule relative to the consuming stage, the requirement to record qualifying proposals before a decision and the need to organize and apply practices for both individual and collaborative work. The other corrections tied validation to the effects of a change, distinguished intended from actual coverage, clarified when mechanism-specific expectations apply, linked findings directly to validation guidance and distinguished implementing checks from exercising them. The initial assessment left human comprehension, agent reliability, task completion time and token consumption unmeasured.
+The three blocking corrections to Shared Documentation restored the dependency rule relative to the consuming stage, the requirement to record qualifying proposals before a decision and the need to organize and apply practices for both individual and collaborative work. The other corrections tied validation to the effects of a change, distinguished intended from actual coverage, clarified when mechanism-specific expectations apply, linked findings directly to validation guidance and distinguished implementing checks from exercising them. The initial assessment left human comprehension, agent reliability, task completion time and token consumption unmeasured.
 
 ## Review strategy
 
@@ -62,7 +63,7 @@ The integrated independent assessment passed with 21 satisfactory practical walk
 
 The independent person-led engineering documentation assessment passed across Shared Documentation, Discovery, Formulation and Acceptance. It examined 18 documents, completed 12 satisfactory reader-oriented walkthroughs and required no editorial corrections. The requester accepted the assessed documentation style.
 
-Acceptance's first pass is complete. The acceptance decision covers the first-pass documentation. Actual deliverables, evaluation coverage, product behavior and subsequent-stage documentation await their respective reviews.
+Acceptance's first pass is complete. The acceptance decision covers the first-pass documentation. It left actual deliverables, evaluation coverage, product behavior and subsequent-stage documentation for separate review.
 
 The agreed responsibilities and outputs stand. Acceptance derives expectations independently of the solution and pursues feasible coverage regardless of checks elsewhere. Its two agreed practices can be exercised together.
 
@@ -81,12 +82,21 @@ The pipeline graph retains its connections and now determines permissible number
 
 ### Design first-pass review
 
-**In progress.** The independent assessment at `1d851026501e3a493ce09649908cb0c3687d3468` supported one principal practice and the four-document core with bounded refinements. It identified two blockers: the missing identification and adoption basis for the complementary practice, and the lack of a plan to preserve legacy knowledge and incoming references. It assessed the proposal, not this revision. The requester subsequently settled the engineering choices below. The revised documentation still awaits independent review and requester acceptance.
+The independent assessment of the proposal at `1d851026501e3a493ce09649908cb0c3687d3468` supported one principal practice and the four-document core with bounded refinements. It identified two blockers. The proposal lacked both a named complementary practice with a basis for adoption and a plan to preserve legacy knowledge and incoming references. The requester subsequently settled the engineering choices below.
 
 - **Develop and specify the solution.** This single practice replaces the proposal for separate development and reassessment practices. Apply it to new work, revision and reconsideration. Use Formulation directly without reconstructing approvals. Coordinate test-first timing without relying on Acceptance definitions. Make direct realization discoverable, specify mechanisms and their integration where needed, maintain actual relationships and examine the affected solution as a whole. [`03.0-design/README.md`](03.0-design/README.md) · [`03.0-design/docs/maintaining-design.md` § Develop and specify the solution](03.0-design/docs/maintaining-design.md#develop-and-specify-the-solution)
 - **Investigating alternatives.** The requester selected an adaptation of Quick Design Session based on the Agile Alliance account, with Jeffries as supporting context. Compare credible alternatives proportionately in concrete situations. This is an engineering practice, not a product method or a change to the product's selection constraints. [`03.0-design/docs/decisions.md` § Quick Design Session for solution choices](03.0-design/docs/decisions.md#quick-design-session-for-solution-choices)
 - **Ownership and status.** Engineering decisions stay in supporting guidance; solution decisions belong with Design deliverables. The requester confirmed that both existing selection labels mean Accepted within their scope. The revised index addresses the earlier ADR finding, distinguishing the upstream size constraint, the accepted wording compromises and superseded controls. The documentation-ownership record distinguishes the original authorization from subsequent changes. [`03.0-design/docs/decisions.md` § Architecture decisions](03.0-design/docs/decisions.md#architecture-decisions)
 - **Documentation and migration.** Shared conventions govern explanatory depth, resolving the inconsistent local length statements without changing the product constraint. The requester required explicit identification of [outstanding Design migration](#design-deliverables-and-migration). The existing locations and uses are preserved for now. [`03.0-design/docs/README.md` § Transitional — pending migration](03.0-design/docs/README.md#transitional--pending-migration)
+
+The initial documentation revision at `8b998990e525cfebc9349538d37b8f1d0355aa69` passed independent implementation review. A subsequent independent integrated assessment supported the revised methodology and documentation. It found no blockers, two non-blocking deficiencies requiring correction and no new matters to defer.
+
+- **N-01.** The decision record now explains the basis for applying Quick Design Session free of charge in commercial environments, distinguishing use of the method from reproduction of protected material.
+- **N-02.** Direct links now help readers distinguish permanent engineering guidance from product solution decisions and identify material awaiting migration. Temporary placement leaves decision authority and status unchanged.
+
+Both corrections at `262cc39a0f6ae0dd4329579a7fb5fa2b972f5754` passed independent review. The review verified the supporting references, direct-entry navigation and preservation of meaning. The requester accepted the cumulative engineering documentation at that revision.
+
+**Design's first-pass review is complete.** This acceptance leaves established engineering and solution decisions unchanged and does not extend to product deliverables. The second pass still needs to [reconcile Design deliverables and address migration](#design-deliverables-and-migration) and incorporate the separate [product ADR-format decision](#adr-format-in-the-operating-contract). Independent requirements traceability for inherited mechanisms remains incomplete.
 
 ## Formulation agreements
 
@@ -98,7 +108,7 @@ The four related practices are to formulate requirements and constraints, explor
 
 ## Subsequent documentation reviews
 
-Shared Documentation, Discovery, Formulation and Acceptance have no outstanding first-pass corrections. [Design's first-pass review](#design-first-pass-review) remains open. Subsequent stages await substantive review after limited reconciliation for specification-level acceptance.
+Shared Documentation, Discovery, Formulation, Acceptance and [Design](#design-first-pass-review) have no outstanding first-pass corrections. The remaining stages await substantive first-pass review after limited reconciliation for specification-level acceptance. Conformance (03.1) is next.
 
 The independent ADR assessment at `3b96e8455a4b72d20e14602e3bc4d7933a490a02` identified one confirmed gap for Design and several optional improvements for these reviews. These notes authorize no stage or engine changes. Existing records can keep their form wherever they meet the shared requirements. The assessment found no need for separate ADR collections in Conformance or Candidate. [`docs/conventions.md` § Decision records](docs/conventions.md#decision-records) · [`docs/conventions.md` § Decision representation](docs/conventions.md#decision-representation)
 

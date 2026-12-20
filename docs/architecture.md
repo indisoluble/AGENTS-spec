@@ -46,17 +46,21 @@ Acceptance and Conformance own the evaluation definitions they derive, including
 
 Where needed, a scenario describes the situation to exercise and fixtures supply inputs or establish the initial state. The criteria for judging the observations are set independently of the results of a particular run.
 
-An expectation's source and purpose determine its owner, regardless of granularity. Acceptance may inspect an exact artifact property and Conformance may assess broad behavior.
+An expectation's source and purpose determine its owner, regardless of granularity or evaluation method. Acceptance may inspect an exact artifact property and Conformance may assess broad behavior.
 
 | Responsibility | Acceptance (02.1) | Conformance (03.1) |
 | --- | --- | --- |
 | **Source** | The accepted product specification, independently of selected mechanisms and Candidate wording | The selected Design and applicable requirements and constraints |
 | **Purpose** | Determine whether a requirement or constraint is satisfied | Determine whether the contract realizes the selected Design correctly |
-| **Coverage** | Pursue coverage of every accepted requirement and applicable constraint as far as reasonably and technically feasible, regardless of checks elsewhere | Complement actual Acceptance coverage wherever it is insufficient for the selected Design |
+| **Coverage** | Pursue coverage of every accepted requirement and applicable constraint as far as reasonably and technically feasible, regardless of checks elsewhere | Cover additional properties introduced by the selected solution wherever actual Acceptance coverage is insufficient |
 
 Acceptance derives its criteria from the behavior and properties specified by the requirements, applicable constraints and examples. Design cannot redefine accepted requirements or weaken requirements-derived expectations to accommodate a solution.
 
-These responsibilities describe the intended system. Existing definitions may fall short of the required coverage, so each owner records what its definitions can assess and where coverage is partial or missing. Each consuming stage judges whether that coverage suffices for its work. Conformance alone determines whether actual Acceptance coverage makes an additional mechanism-specific check unnecessary. It must justify each omission against the property in question. A passing run alone cannot establish that coverage.
+Conformance considers the complete selected solution. A mechanism can introduce additional properties through its own prescriptions, its integration or its interactions with other mechanisms or directly realized provisions.
+
+Direct realization of a requirement or constraint introduces no additional property in itself. Verification of that provision ordinarily belongs to Acceptance. Gaps in requirements-derived coverage call for investigation and correction there. Where Design adds no property, there is no complementary check to omit and no need for a separate disposition.
+
+Actual coverage can fall short of these responsibilities. Each owner records what its definitions can assess and where coverage is partial or missing. Each consuming stage judges whether that coverage suffices for its work. For an additional property introduced by Design, Conformance alone decides whether actual Acceptance coverage makes a complementary check unnecessary. It must justify each such omission against the property in question. A passing run alone cannot establish that coverage.
 
 Evaluation integrates the definitions, selects cases and their order, binds them to an identified Candidate and runs them using the shared engine. It retains evidence and provenance and records automated and qualitative assessments against the criteria. It reports the aggregate outcome and any pending human review, consolidates findings and draws engineering conclusions within the limits of the evidence.
 

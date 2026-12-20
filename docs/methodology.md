@@ -50,7 +50,7 @@ Formulation maintains the accepted product specification. Preserve the scope, st
 
 Automation reveals what the system *actually* does. In reference BDD, each agreed, documented example becomes a test connected to the system. For behavior yet to be implemented, the test fails initially and guides development until it passes. The automated examples continue to guide changes and detect regressions.
 
-In AGENTS-spec, Automation applies to the examples in the accepted specification. Acceptance derives expectations from that specification and can develop additional scenarios and fixtures where it settles the expected outcome. Conformance supplies complementary expectations about the solution selected in Design. Evaluation assesses Candidate against both and feeds the results back into development. If a mechanism changes but the requirement stays the same, expectations derived from the requirement still apply. Expectations specific to a mechanism apply only while that mechanism remains selected.
+In AGENTS-spec, Automation applies to the examples in the accepted specification. Acceptance derives expectations from that specification and can develop additional scenarios and fixtures where it settles the expected outcome. Conformance supplies complementary expectations for additional properties introduced by the selected solution. Evaluation assesses Candidate against both and feeds the results back into development. If a mechanism changes but the requirement stays the same, expectations derived from the requirement still apply. Expectations specific to a mechanism apply only while that mechanism remains selected.
 
 ## How the practices work together
 
@@ -77,7 +77,7 @@ An *expectation* states what should be observable when a requirement or constrai
 Establish expectations and applicable criteria first so they can guide development rather than merely confirm what was built. AGENTS-spec applies test-first development at two points:
 
 - **Before Design selects how to address a requirement or constraint**, Acceptance establishes how to determine whether it is satisfied.
-- **Before Candidate realizes a part of the selected solution**, Conformance establishes how to check it against Design wherever actual Acceptance coverage is insufficient.
+- **Before Candidate realizes a part of the selected solution**, Conformance identifies the additional properties involved and establishes how to verify them wherever actual Acceptance coverage is insufficient.
 
 These relationships apply to the requirement or part of the solution at hand. Design can proceed while Acceptance works on other requirements, and Candidate can proceed while Conformance works on other parts of the solution. [`docs/architecture.md` § Design and realization](architecture.md#design-and-realization) · [`docs/architecture.md` § Evaluation definitions](architecture.md#evaluation-definitions)
 

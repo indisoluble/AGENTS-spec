@@ -24,7 +24,7 @@ The requester alone decides what to accept in the product specification. Formula
 
 A requirement can stay the same even when the solution changes. Acceptance uses the specification to establish how to check whether a requirement is met, independently of the solution. Design determines how to meet the requirement, either directly as stated or through a mechanism such as a procedure the agent follows.
 
-Conformance adds checks wherever Acceptance coverage is insufficient to assess whether the contract matches the selected design. Candidate realizes that design in the files delivered to consumers. Evaluation runs both sets of checks and assesses the evidence, using a shared engine for execution and evidence capture. The engine is independent of all seven stages.
+For example, a procedure might specify which step comes first when the requirement leaves the order open. Conformance defines checks for such additional properties wherever Acceptance coverage is insufficient. Candidate realizes the selected design in the files delivered to consumers. Evaluation runs both sets of checks and assesses the evidence, using a shared engine for execution and evidence capture. The engine is independent of all seven stages.
 
 Each arrow points from the source of an input to the stage that uses it. To see which numbered stages your work can rely on, follow the arrows upstream. These paths alone determine the permitted dependencies between stages. Numbering shows conceptual progression. Work can overlap, repeat and reopen earlier questions without waiting for whole stages to finish. Shared Architecture explains how to use the graph and shared foundations. [`docs/architecture.md` § Direction of stage references](docs/architecture.md#direction-of-stage-references)
 

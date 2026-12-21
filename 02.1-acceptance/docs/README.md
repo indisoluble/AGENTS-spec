@@ -2,6 +2,8 @@
 
 For the purpose of Acceptance, its responsibilities and outputs, see [`02.1-acceptance/README.md`](../README.md).
 
+For the techniques behind both practices, from choosing observations to checking collective coverage, see [`docs/methodology.md` § Developing and maintaining evaluation definitions](../../docs/methodology.md#developing-and-maintaining-evaluation-definitions).
+
 ## Develop an evaluation definition
 
 - Derive an expectation and identify questions that need upstream clarification. [`02.1-acceptance/docs/maintaining-acceptance.md` § Develop evaluation definitions](maintaining-acceptance.md#develop-evaluation-definitions)

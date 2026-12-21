@@ -17,6 +17,7 @@ After the introductory model in [`README.md` § Development pipeline](../README.
 | When you need to | Where to start |
 | --- | --- |
 | Determine which numbered stages your work can rely on | [`docs/architecture.md` § Direction of stage references](architecture.md#direction-of-stage-references) |
+| Develop or verify an evaluation definition and assess coverage | [`docs/methodology.md` § Developing and maintaining evaluation definitions](methodology.md#developing-and-maintaining-evaluation-definitions) |
 | Change established engineering knowledge, including its representation or location | [`docs/methodology.md` § Changing established engineering knowledge](methodology.md#changing-established-engineering-knowledge) |
 | Complete an increment, including one that ends with open questions or confirms existing work | [`docs/methodology.md` § Consolidating engineering knowledge](methodology.md#consolidating-engineering-knowledge) |
 | Investigate a finding, including a pass that leaves the intended conclusion unverified | [`docs/methodology.md` § Investigating and addressing findings](methodology.md#investigating-and-addressing-findings) |

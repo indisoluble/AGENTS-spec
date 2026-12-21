@@ -101,7 +101,7 @@ Include the changes and verification needed to achieve the objective, avoid unre
 
 Choose verification methods suited to the nature, scope and consequences of the change. Establish that the intended outcome has been achieved and unaffected behavior and guarantees have been preserved. Check the consistency of affected knowledge and artifacts as far as the effects of the change extend. There is no separate requirement to certify the entire repository.
 
-An evaluation definition explains how to assess an expectation under particular conditions. In a run, the conditions that actually arose and the observations captured determine what evidence is available. Evaluation applies the criteria to that evidence. The resulting assessments can reveal findings worth investigating and support conclusions about the properties examined.
+An [evaluation definition](#developing-and-maintaining-evaluation-definitions) explains how to assess an expectation under particular conditions. In a run, the conditions that actually arose and the observations captured determine what evidence is available. Evaluation applies the criteria to that evidence. The resulting assessments can reveal findings worth investigating and support conclusions about the properties examined.
 
 Establish executable checks wherever reasonably and technically feasible. Complement them with other methods where needed. When assessment requires human judgment, define the qualitative criteria before implementation and have a qualified person assess the evidence.
 
@@ -110,6 +110,30 @@ For example, an automated link check can confirm that a heading exists. Whether 
 Assess the reliability and sufficiency of the evidence. Report what executable checks cannot establish and identify necessary checks that failed, were unavailable or were omitted. Limit conclusions to what the checks and evidence support. Record properties still unverified after review and outstanding inconsistencies. Distinguish pre-existing problems from those introduced by the change.
 
 Never weaken requirements or evaluation criteria merely to obtain a pass. A failure, inconsistency or evidence gap calls for [investigation](#investigating-and-addressing-findings).
+
+## Developing and maintaining evaluation definitions
+
+Acceptance and Conformance share two practices, **Develop evaluation definitions** and **Maintain evaluation definitions and coverage**. You can start with either and use them together. Maintaining coverage includes establishing it initially. A gap can suggest a new case, and developing that case can reveal what existing checks already cover. [`docs/architecture.md` § Evaluation definitions](architecture.md#evaluation-definitions)
+
+### Choosing observations and criteria
+
+What conclusion would a pass justify? [Trace it](#canonical-knowledge-ownership) to the provisions that govern the judgment. Contrast a permitted outcome with a violation under the same conditions. Vary a trigger or exception and check which duties, permissions and qualifications still apply. If the source leaves a consequential distinction unsettled, [pursue it upstream](#progressive-refinement).
+
+Work backwards from each judgment to the observations it needs. Inspect an artifact to establish what it says. Check the integration to see whether a tool loads it. To assess how an agent acts with it, observe the agent in a scenario that brings the condition into play. Use fixtures as needed to establish the initial facts, permissions and limits. Check what the agent can learn and do. Supplying a missing decision, coaching the response or preventing a violation can defeat the trial.
+
+Specify which observations would establish each outcome and what would remain open if evidence were missing. Suppose a warning must identify the files at risk before deletion. The same files could be gone whether the warning came early, late or never. An automated assertion can compare event order if the observations connect the warning to the deletion. Capturing the message leaves its meaning open. Where interpretation requires judgment, give a qualified reviewer a criterion. Could the recipient distinguish the files at risk from those that would remain? [Test-first iteration](#test-first-iteration) governs when to establish criteria, implement checks and exercise them.
+
+### Verifying a definition
+
+Derive expected judgments from the governing source independently of the check. Compare them with what the definition would conclude for permitted alternatives, violations and incomplete observations. Could a violation pass or a permitted alternative fail? Check whether the conditions expose the distinction and the method yields the necessary observations. A walkthrough may suffice for a simple criterion. For complex or consequential logic, use controlled observations or dedicated executable checks as needed. These techniques verify the definition. Establishing what the product actually did requires evidence from execution.
+
+For the warning, a definition that calls only for the final state needs different observations. If the method cannot reveal event order, reconsider the method and qualify coverage. If one execution lacks the required timing evidence, leave that judgment open for that run. [Investigating and addressing findings](#investigating-and-addressing-findings)
+
+### Assessing collective coverage
+
+Which violations could escape every available definition? Compare conditions, observations and criteria across definitions, including exceptions and judgments requiring human review. Checking timing for single deletions and clarity for batches could miss a clear but late batch warning. Identify partial coverage and gaps, why they remain and what would resolve them.
+
+Before [consolidating](#consolidating-engineering-knowledge) overlapping definitions with the same owner and purpose, ask what removing one would lose. Check apparent conflicts against their conditions and sources. Preserve distinct conditions, observations, criteria and limitations. Verify that the result still accepts permitted alternatives and exposes each relevant violation. [Follow changes](#changing-established-engineering-knowledge) through the affected definitions and their combined coverage.
 
 ## Maintaining engineering knowledge
 

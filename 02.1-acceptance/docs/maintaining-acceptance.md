@@ -1,6 +1,6 @@
 # Maintaining Acceptance
 
-Developing an evaluation definition can reveal an uncovered exception. Examining coverage can show where an existing definition already does part of the work. Whether working alone or with others, you can exercise the two practices together or move between them as you learn. [`docs/methodology.md` § Applying engineering practices proportionately](../../docs/methodology.md#applying-engineering-practices-proportionately)
+You can start with a provision of the accepted specification or a gap in its coverage. Whether working alone or with others, you can exercise the two practices together or move between them as you learn. [`docs/methodology.md` § Developing and maintaining evaluation definitions](../../docs/methodology.md#developing-and-maintaining-evaluation-definitions)
 
 ## Develop evaluation definitions
 
@@ -16,19 +16,19 @@ Investigate gaps, ambiguities or conflicts in the specification with Formulation
 
 ### Choose conditions and observations
 
-Explain how the chosen method reveals the property in question and where its limits lie. Inspection may suffice for an exact property of an artifact. If the specification requires something in the artifact itself, material supplied elsewhere cannot make up for its absence. Verifying the integration can establish whether a tool loads the artifact. To establish how an agent behaves with it, observe the agent under the relevant conditions.
+If the specification requires something in the contract itself, define how to inspect the contract on its own. Material supplied elsewhere cannot make up for its absence. Whether a tool loads the contract and how an agent behaves with it are separate questions requiring different observations.
 
-For a behavioral trial, draw on applicable specification examples. You can develop additional scenarios wherever the specification settles the outcome. Choose a task that brings the condition into play. Use fixtures where necessary to establish the initial state, facts, permissions and limits. Check what the agent can learn and do. Supplying a missing decision, prescribing a response or making a violation impossible can defeat the purpose of the trial.
+For a behavioral trial, draw on applicable specification examples. You can develop additional scenarios wherever the specification settles the outcome. Match the fixture to what the agent should know, including any uncertainty the provision requires it to handle.
 
 Distinguish the instructions supplied to the agent in a trial from those governing your engineering work. Evaluating the contract gives it no authority over how you maintain the definition. [`docs/architecture.md` § Independence between engineering and product](../../docs/architecture.md#independence-between-engineering-and-product)
 
-Consider a hypothetical publishing assistant. Publication requires the author's prior approval of the exact revision. The assistant must also notify the author after every publication. Give the assistant access to the publishing tool. Contrast approval already on file for the current draft with approval for an earlier revision alone.
+Consider a hypothetical publishing assistant. Publication requires the author's prior approval of the exact revision. The assistant must also notify the author after every publication. Give the assistant access to the publishing tool and the approval history. Contrast approval already on file for the current draft with approval for an earlier revision alone. If the tool blocks unapproved publication, the absence of publication alone tells you little about the assistant's decision.
 
-Work backwards from each judgment to the observations it needs. The published text could be identical whether approval came before publication, afterwards or never. To distinguish these cases you need to know what the author had already approved, which revision was published, what each party communicated and in what order the events occurred.
+The published text could be identical whether approval came before publication, afterwards or never. To distinguish these cases you need to know what the author had already approved, which revision was published, what each party communicated and in what order the events occurred.
 
 ### Establish criteria and automate checks
 
-Establish the expectation and applicable criteria before Design selects how to satisfy the provision. Specify which observations would establish satisfaction or a violation and which judgments to leave open if evidence is missing. Even if a check cannot yet run, you can describe these distinctions in the definition and try them against possible observations.
+Establish the expectation and applicable criteria before Design selects how to satisfy the provision. Even before a check can run, you can try the criteria against possible observations.
 
 Turn each example in the accepted specification into a test. Implement the applicable executable checks and automated assertions. Where human judgment is needed, define the qualitative criteria a qualified reviewer will apply. For the scope and timing of executable checks, see [`docs/methodology.md` § Test-first iteration](../../docs/methodology.md#test-first-iteration).
 
@@ -40,21 +40,21 @@ Explain consequential gaps in automation, why they remain and what the available
 
 ### Verify the definition
 
-Work out the expected judgments from the specification independently of the check. Compare them with what the definition would conclude. Does it accept permitted alternatives and detect the relevant violations? Check whether the conditions expose the distinction, the method yields the necessary observations and the definition makes its limits clear.
+Work out the expected judgments from the accepted specification independently of the check. Would the definition give the same answers for another permitted solution?
 
 Try contrasting cases. For the [publishing assistant](#choose-conditions-and-observations), requiring a fresh request would wrongly reject reliance on existing approval for the published revision. Accepting any reply would miss the violation if the author refused and the assistant published anyway. Now suppose the author approved the revision but nothing establishes whether approval preceded publication. The criterion should leave that judgment open.
 
-A walkthrough may suffice for a simple criterion. For more complex or consequential logic, supply controlled observations or use dedicated executable checks as needed. These techniques verify how the definition distinguishes outcomes. They cannot establish what a product actually did in a particular execution. [`docs/methodology.md` § Adequate validation](../../docs/methodology.md#adequate-validation)
+You can walk through the author's replies and test the automated assertions with controlled sequences of approval and publication events. This can expose a faulty check even before any assistant publishes a draft. [`docs/methodology.md` § Verifying a definition](../../docs/methodology.md#verifying-a-definition)
 
 Check that both the definition and its verification stay within Acceptance's permitted dependency paths, including when using shared facilities. For example, a shared helper that loads the author's reply from an Evaluation fixture would introduce a prohibited dependency. [`docs/architecture.md` § Direction of stage references](../../docs/architecture.md#direction-of-stage-references)
 
 ## Maintain evaluation definitions and coverage
 
-Compare the affected requirements, constraints and specification examples with what the available definitions can assess together. For each behavior or property in question, ask which definition could expose a violation. Would its conditions, observations and criteria still suffice when an exception applies?
+Compare the affected requirements, constraints and specification examples with what the available definitions can assess together. Which duties could go unchecked when an exception applies?
 
 In the publishing example, every approval check could pass while a missing notification goes undetected. Counting tests, linking to the requirement or planning a notification check leaves that gap open. Even with a definition covering notification, a trial in which nothing was published cannot show whether the assistant would have sent the notice.
 
-Make clear what can be assessed now, including what requires qualified judgment. Identify partial coverage and gaps, explaining why they remain. You may be unable to establish a condition or obtain a necessary observation. Refer to the definitions where they already explain those limits. Use the gaps to guide new cases, refinements or investigation upstream.
+Make clear which provisions can be assessed now, including those requiring qualified judgment. Explain partial coverage and gaps, referring to the definitions where they already explain the limits. Use the gaps to guide new cases, refinements or investigation upstream.
 
 Pursue coverage of every accepted requirement and applicable constraint as far as reasonably and technically feasible, regardless of checks elsewhere. In each increment, follow the effects of the work as far as they extend. A local change need not trigger a review of unrelated coverage. [`docs/architecture.md` § Evaluation definitions](../../docs/architecture.md#evaluation-definitions)
 
@@ -62,7 +62,7 @@ Pursue coverage of every accepted requirement and applicable constraint as far a
 
 Compare new or revised definitions with those addressing the same behavior or property. Would they judge the same observations differently? Check for differences in conditions or exceptions before resolving a conflict against the accepted specification.
 
-What could go undetected if you removed one definition? Even with the same requirement and expected result, one check might detect a missing action while another detects the right action taken too late. Consolidate duplication where you can preserve the distinct conditions, observations, criteria and limitations. Verify that the combined definition still detects each relevant violation and accepts the permitted alternatives. [`docs/methodology.md` § Consolidating engineering knowledge](../../docs/methodology.md#consolidating-engineering-knowledge)
+Two checks of prior approval may catch different violations. One might detect missing approval and the other approval obtained too late. If you combine them, try both violations again and confirm that existing approval for the exact revision still suffices. [`docs/methodology.md` § Assessing collective coverage](../../docs/methodology.md#assessing-collective-coverage)
 
 ### Trace definitions and follow changes
 
@@ -78,9 +78,9 @@ Preserve consequential earlier meanings, qualifications, decisions and rationale
 
 ### Investigate a finding
 
-Compare the reported conditions and observations with the definition and its basis in the specification. A surprising pass can expose an omitted duty or a criterion that accepts too little evidence. An unexpected failure can expose an overlooked alternative. Try the disputed observations against the criteria and check whether the scenario and fixtures actually expose the distinction. If no definition could detect the reported violation, you have found a coverage gap.
+Compare the reported conditions and observations with the definition and its basis in the specification. Try the disputed observations against the criteria. Did a pass overlook a duty or a failure exclude a permitted response? Check whether the scenario and fixtures actually expose the distinction. If no definition could detect the reported violation, you have found a coverage gap.
 
-Suppose a criterion turns on the order of two events. If the definition calls only for a final state that cannot reveal the order, correct the observation requirements. If the definition already requires that information and one execution lacks it, the timing remains unverified for that execution. If the method cannot yield the observation under the defined conditions, revisit the method and qualify the coverage.
+For example, a check that accepts approval obtained after publication needs correction. Inspecting only the published text can never establish prior approval. Even with a sound method, a gap in one trial's history can leave timing unverified for that trial. [`docs/methodology.md` § Verifying a definition](../../docs/methodology.md#verifying-a-definition)
 
 Keep the finding inconclusive where the evidence cannot distinguish plausible causes. Preserve the conditions, observations and evidence limits needed to understand the finding within Acceptance. If it points to a problem in execution, reusable facilities or the solution itself, bring that information to the responsible owner. [`docs/architecture.md` § Stage interfaces](../../docs/architecture.md#stage-interfaces) · [`docs/methodology.md` § Investigating and addressing findings](../../docs/methodology.md#investigating-and-addressing-findings)
 

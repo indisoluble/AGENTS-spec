@@ -12,9 +12,9 @@ An inherited prescription remains binding within its established scope even wher
 
 Consider a **hypothetical reporting requirement**. Every reported result must identify the revision checked. Either a full identifier or an unambiguous abbreviation suffices. A second requirement, realized directly, makes reporting successes optional and requires reporting every failure even if a retry succeeds.
 
-Suppose Design requires the agent to capture the full revision identifier when a check starts, keep it with the result until reporting and use the full identifier in the report. Grouping results under revision headings is one illustration. A table can realize the same choice. Recovering the identifier from history only at reporting time could satisfy the requirement while missing the prescribed capture step.
+Suppose Design requires the agent to capture the full revision identifier when each check starts. For each result it reports, the agent must keep the identifier with the result until reporting and use the full identifier in the report. Grouping results under revision headings is one illustration. A table can realize the same choice. Recovering the identifier from history only at reporting time could satisfy the requirement while missing the prescribed capture step.
 
-Examine how mechanisms work together and with directly realized provisions. Suppose a summary groups runs by check name. A check fails, the agent edits the work and the retry passes. Checking that the failure appears addresses the directly realized duty. Does grouping the runs preserve the full identifier captured at the start of the failed run? That question concerns the interaction.
+Examine how mechanisms work together and with directly realized provisions. Suppose a check fails. The agent edits the work, retries successfully and only then reports the failure in a summary grouped by check name. Checking that the failure appears addresses the directly realized duty. Does grouping the runs preserve the full identifier captured at the start of the failed run? That question concerns the interaction.
 
 Refer missing or ambiguous solution choices to Design and questions about the specification to Formulation. Show how alternative readings would change a verdict. Record unsettled questions of product intent in Discovery for a requester decision. Leave dependent judgments open and continue independent work. [`01-discovery/deliverables/open-questions.md`](../../01-discovery/deliverables/open-questions.md)
 
@@ -29,7 +29,7 @@ When combining judgments, check that their conditions are compatible. If the pro
 - **Partial coverage.** Identify the exact condition or distinction still unverified and develop complementary verification for it.
 - **Missing or uncertain coverage.** Give no credit for an unsupported capability. Develop the applicable complementary checks and explain any remaining gaps and limitations.
 
-In the [reporting example](#identify-what-design-adds), refer any gap in checking the duty to report failures to Acceptance. Now suppose the agent reports both the failure and the successful retry. Reporting the success is optional. Once reported, it too must identify the revision checked.
+In the [reporting example](#identify-what-design-adds), refer any gap in checking the duty to report failures to Acceptance. Now suppose the summary includes both the failure and the successful retry. Reporting the success is optional. Once reported, it too must identify the revision checked.
 
 Suppose one Acceptance criterion checks the failed result and another checks the retry. Each separately establishes whether the identifier is a full match, an unambiguous abbreviation or wrong. Either of the first two satisfies the requirement. Only the full match satisfies Design.
 
@@ -43,7 +43,9 @@ Make the extent and limits of coverage clear with the definitions and justificat
 
 Before Candidate realizes the affected part, identify the additional properties and establish expectations and applicable criteria wherever Acceptance coverage is insufficient. Derive them from Design and the applicable specification independently of Candidate wording. Implement the executable checks and automated assertions, drawing on shared engine facilities where needed. Follow [`docs/methodology.md` § Test-first iteration](../../docs/methodology.md#test-first-iteration) for automation scope and the timing of implementation and execution.
 
-For the [reporting mechanism](#identify-what-design-adds), an inspection criterion could ask whether the instructions require capture at the start and preservation through retries. A qualified reviewer can examine whether a summary instruction would allow a later success to displace the earlier association. Allow any wording that preserves those duties.
+When inspecting the [reporting mechanism](#identify-what-design-adds), ask whether the instructions require capture at the start of each check. Must the agent keep each result it reports linked to its revision until reporting? Allow any wording that preserves those duties.
+
+Here the failure still awaits reporting, so its association must survive the retry. A qualified reviewer can examine whether grouping by check name could cause the summary to attribute the failure to the retry's revision. If the agent had already reported the failure, the retry would impose no further retention duty.
 
 If a tool supplies the identifier, an integration check can establish which revision it supplies at the start. To assess agent conduct, use a scenario with the two runs across an edit. Choose distinct revisions and keep the check name the same. An automated assertion can compare recorded capture events with the start of each run. Follow the association through to the report. A correct final identifier alone cannot establish timely capture.
 

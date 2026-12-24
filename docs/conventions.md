@@ -126,16 +126,23 @@ Significant decisions must be discoverable with their scope, rationale, material
 
 System-wide decisions belong in shared documentation, currently [`docs/decisions.md`](decisions.md). Local decisions belong with their responsible scope, including the shared engine. Each scope can organize its records and choose filenames to suit its work. [`docs/methodology.md` § Recording and respecting decisions](methodology.md#recording-and-respecting-decisions)
 
-Use the following conventional statuses.
+Apply these AGENTS-spec statuses to the provisions each engineering decision covers.
 
 - **Proposed** — a concrete choice awaiting decision.
 - **Accepted** — a choice authorized within its recorded scope.
 - **Rejected** — an explicitly declined proposal.
-- **Superseded** — an earlier accepted choice replaced wholly or partially.
+- **Superseded** — a previously accepted choice replaced in whole or in part by one or more identified successors.
+- **Withdrawn** — a previously accepted choice the requester explicitly discontinued without replacement in the affected scope.
 
-Keep decision status independent of implementation status. An accepted decision may remain unimplemented, and implementation alone cannot establish acceptance. Record partial acceptance, agreement in principle, implementation progress and other material qualifications. These statuses require neither a formal lifecycle nor a general backlog.
+Preserve what the requester originally accepted and its scope. Identify each successor and the provisions it replaced. Explain which provisions the requester withdrew, which remain accepted and which still apply. Ordinary prose in one record can make these distinctions without a combined status.
 
-Retain consequential rejected and superseded decisions, their rationale, material alternatives and successor relationships. Identify the provisions replaced and those still applicable. Correct editorial inaccuracies without attributing later thinking to earlier decisions. Preserve lasting knowledge at its current owner before retiring obsolete development narratives.
+If the surviving record establishes replacement but leaves a successor unidentified, make that gap in the supersession history explicit. A missing reference alone cannot establish withdrawal.
+
+Status reflects what the requester decided. An undecided proposal is neither rejected nor withdrawn. Implementation alone cannot establish acceptance. An accepted choice can remain unimplemented, fail in practice or prove temporarily infeasible. As circumstances change, it may cease to apply. Evidence of effectiveness may be inconclusive or unavailable. None of these circumstances changes the decision by itself.
+
+Record partial acceptance, agreement in principle, implementation progress and other material qualifications. These statuses require neither a formal lifecycle nor a general backlog.
+
+Retain consequential rejected, superseded and withdrawn decisions, their rationale, material alternatives and any successor relationships. Correct editorial inaccuracies without attributing later thinking to earlier decisions. Preserve lasting knowledge at its current owner before retiring obsolete development narratives. [`docs/methodology.md` § Preserving historical relationships](methodology.md#preserving-historical-relationships)
 
 Organize records so contributors can find and consult those relevant to the work without processing the whole collection. Consult the applicable records, keeping current specifications understandable without reconstructing past decisions. Collections can be reorganized to ease retrieval while retaining consequential history. No particular archive or index is required. See [Decision representation](#decision-representation) for the recommended format and alternatives.
 
@@ -152,7 +159,7 @@ Prefer architecture decision records (ADRs) for significant engineering decision
 - **Title** — Name the choice in a short, descriptive phrase.
 - **Context** — Describe the situation neutrally, including competing needs, constraints and the evidence that shaped the choice.
 - **Decision** — State the proposal or the requester's decision, its scope and the reasons for it. Explain how material alternatives influenced the choice.
-- **Status** — Use the [project's decision statuses](#decision-records) to show where the choice stands, independently of implementation. Identify any successor and what it replaces.
+- **Status** — Use the [project's decision statuses](#decision-records) to show where the choice stands, including any differences between provisions.
 - **Consequences** — Explain what follows from the choice, including benefits, costs, risks and neutral effects.
 
 Adapt the presentation and level of detail to the decision. Related choices can share a record without a separate file or prescribed template. The decision to adopt this format illustrates how a heading and short paragraphs can serve as an ADR. [`docs/decisions.md` § Nygard's ADR format for AGENTS-spec](decisions.md#nygards-adr-format-for-agents-spec)

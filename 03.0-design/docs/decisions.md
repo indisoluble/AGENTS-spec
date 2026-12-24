@@ -6,7 +6,7 @@ Decisions about **what solution to realize** appear in the [index of accepted ch
 
 Decisions about **how to do Design work** belong here in supporting documentation. See [one practice for developing the solution](#one-practice-for-developing-the-solution), [Quick Design Session](#quick-design-session-for-solution-choices) and [documentation ownership](#ownership-of-contract-design-documentation).
 
-Both kinds of decision use the shared statuses of Proposed, Accepted, Rejected and Superseded. [`docs/conventions.md` § Decision records](../../docs/conventions.md#decision-records)
+For both kinds of decision, use the shared engineering decision statuses. [`docs/conventions.md` § Decision records](../../docs/conventions.md#decision-records)
 
 ### One practice for developing the solution
 

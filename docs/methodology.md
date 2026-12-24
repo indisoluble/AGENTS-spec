@@ -151,11 +151,11 @@ Preserve open questions and their consequences. Continue independent work where 
 
 The *canonical owner* of a piece of knowledge is the scope responsible for maintaining it. Identify that scope by responsibility, whether the knowledge appears in documentation, code, tests, fixtures, configuration or another artifact. No artifact type has universal precedence. Neither location nor ownership confers decision authority. Formulation, for example, maintains the specification the requester accepts. [`docs/architecture.md` § Stage interfaces](architecture.md#stage-interfaces)
 
-Make clear what is established, within what scope and under which conditions and qualifications. Distinguish it from proposals, open questions, provisional conclusions and superseded knowledge. You can ordinarily rely on what the canonical owner maintains as established without a separate record attesting to each item. Investigate consequential uncertainty about status or authority before relying on it.
+Make clear what is established, within what scope and under which conditions and qualifications. Distinguish it from proposals, open questions, provisional conclusions, withdrawn decisions and superseded knowledge. You can ordinarily rely on what the canonical owner maintains as established without a separate record attesting to each item. Investigate consequential uncertainty about status or authority before relying on it.
 
 A requirement, an evaluation expectation, a mechanism specification and an implementation can serve distinct purposes even when closely related. Prefer reuse, references or derivation to independently maintained copies that could diverge. Keep canonical ownership and maintenance relationships clear for necessary copies. Do not introduce abstractions solely because artifacts resemble one another or create Markdown merely to duplicate knowledge already maintained adequately elsewhere.
 
-Traceability lets contributors follow knowledge back to its origins and rationale and forward to what a change may affect. Each owner maintains the actual relationships of its knowledge to applicable upstream knowledge, preserving the source scope, conditions and qualifications. Keep missing relationships explicit. A gap in traceability does not invalidate an established decision.
+Traceability lets contributors follow knowledge back to its origins and rationale and forward to what a change may affect. Each owner maintains the actual relationships of its knowledge to applicable upstream knowledge, preserving the source scope, conditions and qualifications. This includes [consequential historical relationships](#preserving-historical-relationships). Keep missing relationships explicit. A gap in traceability does not invalidate an established decision.
 
 For example, several requirements can inform one mechanism and one requirement can inform several mechanisms. Design maintains those relationships to requirements. Readers can follow them in either direction without reciprocal links or a dependency from Formulation on Design. To find what depends on a piece of knowledge, search the repository for its identifier, heading or link target. Check each reference in context to see which conditions and qualifications carry through, and look for implicit assumptions that no reference reveals. Where existing references and search suffice, no traceability matrix or additional record is needed. [`docs/conventions.md` § Internal references](conventions.md#internal-references)
 
@@ -180,6 +180,22 @@ An increment can legitimately conclude without changing established knowledge. M
 - **Confirmation that existing work remains adequate.** Where the confirmation matters to later work, note with the knowledge concerned what was examined and under which conditions.
 
 Keep these outcomes distinct from one another and from established knowledge. An open question is not a negative answer, inconclusive evidence is not confirmation and a rejected proposal leaves established knowledge unchanged.
+
+#### Preserving historical relationships
+
+A result can outlive both an executable check and the rule it tested. To interpret that result, a reader may still need to know which provisions the check covered and what it could miss.
+
+Each owner keeps consequential relationships recoverable through revision, replacement and consolidation, even if neither item survives in its original form. This applies equally to rejected proposals, withdrawn decisions and retired artifacts. A relationship matters here if losing it would materially hinder understanding, maintenance, assessment, interpretation of evidence, necessary reproduction or informed reconsideration.
+
+Preserve enough context to understand what the earlier knowledge established and within what scope, what it relied on and what it was meant to achieve. Explain the decisions and circumstances behind its adoption, rejection, revision or retirement, including the reasons, evidence and limitations that mattered. Show what ceased to apply, what remained applicable and what replaced it, if anything.
+
+A revision can retain the item's identity. A distinct replacement needs its own. When splitting or merging items, preserve consequential relationships to each predecessor. Use existing references and means of identification where they suffice. [`docs/conventions.md` § Identification of engineering knowledge](conventions.md#identification-of-engineering-knowledge)
+
+Retiring an item need not involve a separate decision record and does not itself withdraw a decision. Preserve history as the work proceeds, without having to reconstruct the past or keep every version, intermediate representation or unsuccessful attempt.
+
+Help contributors rediscover an abandoned approach through ordinary reading, navigation and search. Describe the circumstances that led to the choice and, where useful, what change might warrant reconsideration. Suppose a mechanism exceeded a tool's instruction-loading limit. Naming the tool and the limit helps someone find the decision if capacity increases. That change can justify a fresh comparison without establishing that the mechanism is preferable or restoring its earlier authority.
+
+Some opportunities to revisit alternatives may go unnoticed. You still need to [investigate findings](#investigating-and-addressing-findings) and [follow changes](#changing-established-engineering-knowledge) when a foundation of current work fails, a regression is possible or the validity or availability of evidence changes materially. The same applies when a requirement may no longer be met, including one left unaddressed by a withdrawal.
 
 ### Appropriate documentation
 
@@ -213,9 +229,9 @@ Identify the knowledge being changed and its [canonical owner](#canonical-knowle
 
 Check that explicit direction or existing authorization covers the work and any change to an [established decision](#recording-and-respecting-decisions). An editorial change that preserves accepted meaning needs no new product decision. When moving or renaming a heading, update the affected links, labels and fragments. Changing what counts as correct behavior in a requirement, constraint or example requires the requester's acceptance. That decision alone grants no implementation or release permission.
 
-Trace the change back to its origins and rationale and forward to the knowledge and deliverables that depend on it. Include known direct dependents with implicit or unlinked assumptions. [Canonical knowledge ownership](#canonical-knowledge-ownership) explains how to find them. Assess whether each remains valid under the relevant conditions, exceptions and evidence qualifications. A change to a requirement, for example, can affect expectations, the selected solution and its realization without necessarily requiring edits to all three.
+Trace the change back to its origins and rationale and forward to the knowledge and deliverables that depend on it. Include known direct dependents with implicit or unlinked assumptions. [Canonical knowledge ownership](#canonical-knowledge-ownership) explains how to find them. Assess whether each remains valid under the relevant conditions, exceptions and evidence qualifications. Other foundations may still justify it after a withdrawal, supersession or retirement. A change to a requirement, for example, can affect expectations, the selected solution and its realization without necessarily requiring edits to all three.
 
-Follow the consequences as far as they extend. Within authorization, update affected knowledge, deliverables, relationships and documentation with their owners. Preserve significant decisions and rationale, and protect behavior, meaning, interfaces and guarantees outside the intended change. Identify necessary work beyond the increment or authorization and any inconsistencies left open.
+Follow the consequences as far as they extend. Within authorization, update affected knowledge, deliverables, relationships and documentation with their owners. Preserve significant decisions, rationale and [consequential historical relationships](#preserving-historical-relationships), and protect behavior, meaning, interfaces and guarantees outside the intended change. Identify necessary work beyond the increment or authorization and any inconsistencies left open.
 
 Apply [Test-first iteration](#test-first-iteration) and [Adequate validation](#adequate-validation) as you work. Verify the intended outcome, unaffected guarantees and relevant consistency. Report verification gaps and distinguish new problems from pre-existing ones. Record any properties that remain unverified.
 

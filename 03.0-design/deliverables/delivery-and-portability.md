@@ -60,4 +60,10 @@ Compact instructions reduce standing text but can require inferred relationships
 | Intermediate communication | Minimizing routine reports and keeping updates concise/useful are recommendations, not a ban or effort-audit duty. Consolidation, framing, inquiry notification, and advance disclosures retain distinct triggers/strengths. |
 | References without per-rule numeric locators | Preserve exact assignments ([`03.0-design/deliverables/methods-and-references.md` § Principles and reference boundaries](methods-and-references.md#principles-and-reference-boundaries)) and narrow consultation limits so links do not become open-ended research. |
 
-These are interpretation risks rather than added operating rules or measured outcomes. Acceptance covers only the identified wording compromises. Any new trade-off, including reduced explicitness without intended rule change, is a design decision for requester review: record what becomes less explicit, where operative meaning remains, and likely interpretation/effort consequences. Prior acceptance and matching counts establish neither losslessness nor behavioral equivalence for further reductions.
+These are interpretation risks rather than added operating rules or measured outcomes. The original acceptance covers only the nine identified wording compromises. Prior acceptance and matching counts establish neither losslessness nor behavioral equivalence for further reductions.
+
+#### Wording discretion in Candidate
+
+A new wording compromise, including reduced explicitness, is a realization choice when it adequately preserves the selected solution, required behavior, readability, usability and applicable constraints. Within established implementation authorization, contributors may rephrase, reorganize or simplify instructions on that basis without separate requester review.
+
+This discretion does not extend to changing requirements or constraints, replacing or weakening a binding mechanism or changing a consequential assumption of the solution. The requester retains sole engineering decision authority. [`docs/methodology.md` § Recording and respecting decisions](../../docs/methodology.md#recording-and-respecting-decisions)

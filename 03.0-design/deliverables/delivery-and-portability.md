@@ -61,9 +61,3 @@ Compact instructions reduce standing text but can require inferred relationships
 | References without per-rule numeric locators | Preserve exact assignments ([`03.0-design/deliverables/methods-and-references.md` § Principles and reference boundaries](methods-and-references.md#principles-and-reference-boundaries)) and narrow consultation limits so links do not become open-ended research. |
 
 These are interpretation risks rather than added operating rules or measured outcomes. The original acceptance covers only the nine identified wording compromises. Prior acceptance and matching counts establish neither losslessness nor behavioral equivalence for further reductions.
-
-#### Wording discretion in Candidate
-
-A new wording compromise, including reduced explicitness, is a realization choice when it adequately preserves the selected solution, required behavior, readability, usability and applicable constraints. Within established implementation authorization, contributors may rephrase, reorganize or simplify instructions on that basis without separate requester review.
-
-This discretion does not extend to changing requirements or constraints, replacing or weakening a binding mechanism or changing a consequential assumption of the solution. The requester retains sole engineering decision authority. [`docs/methodology.md` § Recording and respecting decisions](../../docs/methodology.md#recording-and-respecting-decisions)

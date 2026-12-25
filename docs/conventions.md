@@ -110,7 +110,9 @@ A neighboring document could link to the hypothetical objective above in either 
 
 A link can express an upstream relationship or simply help readers navigate. Readers can trace maintained relationships in either direction without reciprocal links. Stage dependency rules still apply. [`docs/methodology.md` § Canonical knowledge ownership](methodology.md#canonical-knowledge-ownership) · [`docs/architecture.md` § Direction of stage references](architecture.md#direction-of-stage-references)
 
-Keep the existing treatment of other same-document references and of external and [historical references](#historical-references). Consumer documentation displays paths relative to the intended adopting repository and installed locations, and its references remain usable without the engineering tree.
+Keep the existing treatment of other same-document references and of external and [historical references](#historical-references).
+
+In consumer documentation, use the context of the reader's task for references and displayed paths. Display project paths relative to the adopting repository and resolve installed references from their intended locations. A link can display an installation path while locating the file to copy within the package. A reference to another guide identifies that guide in the package without assuming its installation. Keep consumer references usable without the engineering tree. [`docs/architecture.md` § Candidate stage and consumer package](architecture.md#candidate-stage-and-consumer-package)
 
 ### Historical references
 
@@ -195,7 +197,9 @@ In `docs/README.md`, describe the tasks readers come to perform and link directl
 
 ### Verifying documentation
 
-Check whether intended readers can locate, understand and apply the knowledge correctly, including its conditions, qualifications and limitations. For packaged documentation, check references from both staged and intended installed locations where appropriate.
+Check whether intended readers can locate, understand and apply the knowledge correctly, including its conditions, qualifications and limitations.
+
+For packaged documentation, check affected references and displayed paths where they are meant to work, whether in staging, in the intended distribution layout once established or in an adopting project. Check that the destination is the intended file and section and supports the reader's task. A path can resolve to an unrelated document with the same name. If a layout or content change affects a claim, reassess what the earlier checks establish for the changed artifact.
 
 Whichever technique you use, verify meaning, consistency, reference integrity and architectural dependency constraints, including indirect dependencies through shared pages. Apply the same considerations to documentation changes as to other engineering work. [`docs/methodology.md` § Changing established engineering knowledge](methodology.md#changing-established-engineering-knowledge) · [`docs/methodology.md` § Adequate validation](methodology.md#adequate-validation) · [`docs/architecture.md` § Direction of stage references](architecture.md#direction-of-stage-references)
 

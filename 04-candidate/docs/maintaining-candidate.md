@@ -33,7 +33,7 @@ The consumer guides have no numeric length target or limit. Detail and useful re
 
 ### Explanatory ownership and evidence
 
-Use the mechanism documents to check rationale and keep the practical guide focused on the requester's experience. Check whether the reader can use summaries of procedures, reference assignments and lifecycles with the product's installed files. Use [`docs/methodology.md` § Canonical knowledge ownership](../../docs/methodology.md#canonical-knowledge-ownership) to review the ownership of any necessary repetition.
+Use the mechanism documents to check rationale and keep the practical guide focused on the requester's experience. Check whether readers can use summaries of procedures, reference assignments and lifecycles with the contract and applicable bridges installed, even when they consult the guides separately. Use [`docs/methodology.md` § Canonical knowledge ownership](../../docs/methodology.md#canonical-knowledge-ownership) to review the ownership of any necessary repetition.
 
 The practical CSV walkthrough ([`04-candidate/deliverables/pre_README-powerusers.md` § From a request to a result](../deliverables/pre_README-powerusers.md#from-a-request-to-a-result)) shows the requester experience. The technical walkthrough ([`03.0-design/deliverables/mechanisms/work-cycle.md` § How the design works in a task](../../03.0-design/deliverables/mechanisms/work-cycle.md#how-the-design-works-in-a-task)) states the scenario assumptions and explains design choices. Check their shared assumptions when either walkthrough changes. Alternative paths state their assumptions. Illustrative choices and editorial checks cannot become policy.
 
@@ -47,7 +47,7 @@ Check that the guides describe instruction precedence, permissions, approvals an
 
 Review the complete reader task, including headings and walkthroughs. Use the situations in [`03.0-design/docs/design-illustrations.md`](../../03.0-design/docs/design-illustrations.md) to check how the guides explain the contract's conditions and exceptions.
 
-Apply [`03.0-design/docs/design-review.md` § Meaning and evidence checks](../../03.0-design/docs/design-review.md#meaning-and-evidence-checks) to explanations and examples. Verify the guides' links in the installed layout ([`04-candidate/docs/delivery.md` § Check staged and installed references](delivery.md#check-staged-and-installed-references)). Check that each guide supports its reader task without depending on engineering navigation.
+Apply [`03.0-design/docs/design-review.md` § Meaning and evidence checks](../../03.0-design/docs/design-review.md#meaning-and-evidence-checks) to explanations and examples. Follow the reader from the guide to the file to copy and its destination. Can someone preserve existing project knowledge and install only the applicable instructions without replacing the project's README? Check each guide's links and displayed paths in their intended contexts and confirm that the reader can complete the task without engineering navigation. [`04-candidate/docs/delivery.md` § Verify delivery by context](delivery.md#verify-delivery-by-context)
 
 ### Reader comprehension questions
 

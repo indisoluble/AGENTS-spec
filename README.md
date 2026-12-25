@@ -1,6 +1,6 @@
 # AGENTS-spec
 
-AGENTS-spec develops a reusable operating contract (`AGENTS.md`) that governs how coding agents work with the people requesting changes.
+`AGENTS.md` is a reusable operating contract that governs how coding agents work with the people requesting changes. AGENTS-spec is the engineering repository for developing, evaluating and maintaining that contract and its supporting files.
 
 The project uses behavior-driven development (BDD) to establish the desired behavior, develop instructions that promote it, and evaluate whether those instructions are effective.
 
@@ -24,7 +24,7 @@ The requester alone decides what to accept in the product specification. Formula
 
 A requirement can stay the same even when the solution changes. Acceptance uses the specification to establish how to check whether a requirement is met, independently of the solution. Design determines how to meet the requirement, either directly as stated or through a mechanism such as a procedure the agent follows.
 
-For example, a procedure might specify which step comes first when the requirement leaves the order open. Conformance defines checks for such additional properties wherever Acceptance coverage is insufficient. Candidate realizes the selected design in the files delivered to consumers. Evaluation runs both sets of checks and assesses the evidence, using a shared engine for execution and evidence capture. The engine is independent of all seven stages.
+For example, a procedure might specify which step comes first when the requirement leaves the order open. Conformance defines checks for such additional properties wherever Acceptance coverage is insufficient. Candidate realizes the selected design in five staged consumer files. Evaluation runs both sets of checks and assesses the evidence, using a shared engine for execution and evidence capture. The engine is independent of all seven stages.
 
 Each arrow points from the source of an input to the stage that uses it. To see which numbered stages your work can rely on, follow the arrows upstream. These paths alone determine the permitted dependencies between stages. Numbering shows conceptual progression. Work can overlap, repeat and reopen earlier questions without waiting for whole stages to finish. Shared Architecture explains how to use the graph and shared foundations. [`docs/architecture.md` § Direction of stage references](docs/architecture.md#direction-of-stage-references)
 
@@ -73,9 +73,11 @@ flowchart TB
 
 The shared engineering documentation builds on this introductory model. It explains the methodology, architecture and engineering practices used to develop and maintain AGENTS-spec, including the exact responsibilities of each stage. [`docs/README.md`](docs/README.md)
 
-### Using AGENTS-spec
+### Adopting AGENTS.md
 
-The consumer documentation explains how to adopt and use AGENTS-spec in your own repository. [`04-candidate/deliverables/pre_README.md`](04-candidate/deliverables/pre_README.md)
+Once the product is stable, valid and complete, the plan is to make all five files available from a separate distribution repository. That repository has yet to be chosen.
+
+You can examine the staged guides here. They explain how to install the root `AGENTS.md` and any applicable tool bridges, then use the contract in your project. Adoption requires neither installing the guides nor replacing your project's `README.md`. [`04-candidate/deliverables/pre_README.md`](04-candidate/deliverables/pre_README.md) · [`04-candidate/deliverables/pre_README-powerusers.md`](04-candidate/deliverables/pre_README-powerusers.md)
 
 ### Engineering reference
 
@@ -86,7 +88,7 @@ For contributors already familiar with the project, the following table provides
 | Find the need, the accepted rule or the design choice | [`01-discovery/README.md`](01-discovery/README.md) · [`02.0-formulation/README.md`](02.0-formulation/README.md) · [`03.0-design/README.md`](03.0-design/README.md) |
 | See what the checks cover and how results are assessed | [`02.1-acceptance/deliverables/coverage.md`](02.1-acceptance/deliverables/coverage.md) · [`03.1-conformance/deliverables/coverage.md`](03.1-conformance/deliverables/coverage.md) · [`05-evaluation/README.md`](05-evaluation/README.md) |
 | Trace an instruction to a decision | [`04-candidate/deliverables/pre_AGENTS.md`](04-candidate/deliverables/pre_AGENTS.md) · [`docs/contract-traces.md` § Contract clause index](docs/contract-traces.md#contract-clause-index) |
-| Look up where staged files are installed | [`04-candidate/docs/delivery.md` § Staged and installed files](04-candidate/docs/delivery.md#staged-and-installed-files) |
+| Locate the five staged files and check which ones adopters install | [`04-candidate/docs/delivery.md` § Staged files and their roles in adoption](04-candidate/docs/delivery.md#staged-files-and-their-roles-in-adoption) |
 | Maintain the Candidate artifacts | [`04-candidate/README.md`](04-candidate/README.md) |
 | Look up stage interfaces or how checks guide iteration | [`docs/architecture.md` § Stage interfaces](docs/architecture.md#stage-interfaces) · [`docs/methodology.md` § Test-first iteration](docs/methodology.md#test-first-iteration) |
 | Change established knowledge or investigate a finding | [`docs/methodology.md` § Changing established engineering knowledge](docs/methodology.md#changing-established-engineering-knowledge) · [`docs/methodology.md` § Investigating and addressing findings](docs/methodology.md#investigating-and-addressing-findings) |

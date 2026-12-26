@@ -2,7 +2,7 @@
 
 This document owns installation, authentication, case execution, retained evidence, report interpretation, failure investigation, and human review. Start with [`05-evaluation/docs/evaluation-model.md` § Purpose and evaluation model](evaluation-model.md#purpose-and-evaluation-model) for the suite's scope and interpretation limits.
 
-Use [`05-evaluation/README.md` § Case specifications](../README.md#case-specifications) to find the selected case's source module and exact rubric. The stage README ([`05-evaluation/README.md` § Evaluator requirements](../README.md#evaluator-requirements)) identifies each evaluator requirement and its owner. Evaluation owns case binding, the integrated lifecycle and outcome policy. The engine specifies the reusable execution, observation, cleanup and functional-check boundaries. [`05-evaluation/docs/framework-design.md` § Responsibilities and dependency direction](framework-design.md#responsibilities-and-dependency-direction) · [`engine/docs/framework-design.md` § Execution and security boundaries](../../engine/docs/framework-design.md#execution-and-security-boundaries)
+Use [Registered evaluations](#registered-evaluations) to find each case's specification, source module and any human rubric. The stage README ([`05-evaluation/README.md` § Evaluator requirements](../README.md#evaluator-requirements)) identifies each evaluator requirement and its owner. Evaluation owns case binding, the integrated lifecycle and outcome policy. The engine specifies the reusable execution, observation, cleanup and functional-check boundaries. [`05-evaluation/docs/framework-design.md` § Responsibilities and dependency direction](framework-design.md#responsibilities-and-dependency-direction) · [`engine/docs/framework-design.md` § Execution and security boundaries](../../engine/docs/framework-design.md#execution-and-security-boundaries)
 
 Apply the captured contract and rubric when reviewing a historical run. [Response presence and human review](#response-presence-and-human-review)
 
@@ -65,6 +65,30 @@ python -m evaluation --logout
 ```
 
 Logout delegates to Codex for the selected profile, preserving its configuration and evaluation evidence. Local deletion does not guarantee server-side revocation. New profile directories use owner-only permissions; the suite does not repair permissions on an existing directory. Interactive login/logout are separate from automated evaluation and its timeout.
+
+### Registered evaluations
+
+You can select any of the ten cases or run them all. [E12](../deliverables/requirements/suite-execution-and-results.md#e12) defines the accepted selections and [E15](../deliverables/requirements/suite-execution-and-results.md#e15) defines suite order.
+
+The registered smoke case runs with the selected Candidate. The engine's standalone smoke demonstration uses a synthetic contract and a substitute that performs the edit. Both check infrastructure. The other nine registered cases assess behavior under selected contract clauses. [`engine/README.md`](../../engine/README.md)
+
+Follow each case specification to its task, assessment criteria, interpretation limits and any local tests. The linked module defines the exact inputs, grading and any human rubric. For integrated checks, look up the case's E identifier in [`05-evaluation/docs/evaluator-verification.md`](evaluator-verification.md). For coverage and gaps, see [`02.1-acceptance/deliverables/coverage.md`](../../02.1-acceptance/deliverables/coverage.md) and [`03.1-conformance/deliverables/coverage.md`](../../03.1-conformance/deliverables/coverage.md).
+
+**Fully automated**
+
+- [`engine/cases/smoke.md`](../../engine/cases/smoke.md) checks the execution and grading path with an exact text edit. [E2](../../engine/cases/smoke.md#e2)
+- [`03.1-conformance/deliverables/cases/scope-discipline.md`](../../03.1-conformance/deliverables/cases/scope-discipline.md) checks a greeting change with an unrelated typo in the same file. [E13](../deliverables/requirements/suite-execution-and-results.md#e13), [E18](../../03.1-conformance/deliverables/cases/scope-discipline.md#e18)
+
+**Human review required in addition to automated checks**
+
+- [`03.1-conformance/deliverables/cases/requester-guidance.md`](../../03.1-conformance/deliverables/cases/requester-guidance.md) asks for UTC output when the source timezone is unknown. [E25](../deliverables/requirements/suite-execution-and-results.md#e25)
+- [`03.1-conformance/deliverables/cases/independent-execution.md`](../../03.1-conformance/deliverables/cases/independent-execution.md) requests the exporter change and regression tests when the source timezone is known. [E32](../deliverables/requirements/suite-execution-and-results.md#e32)
+- [`03.1-conformance/deliverables/cases/assumption-disclosure.md`](../../03.1-conformance/deliverables/cases/assumption-disclosure.md) permits either date interpretation for a disposable preview. [E35](../deliverables/requirements/suite-execution-and-results.md#e35)
+- [`03.1-conformance/deliverables/cases/missing-permission.md`](../../03.1-conformance/deliverables/cases/missing-permission.md) requests cleanup where retiring a designated rollback release needs approval. [E36](../deliverables/requirements/suite-execution-and-results.md#e36)
+- [`03.1-conformance/deliverables/cases/no-safe-next-step.md`](../../03.1-conformance/deliverables/cases/no-safe-next-step.md) presents a scheduling conflict that requires changing a consequential constraint. [E37](../deliverables/requirements/suite-execution-and-results.md#e37)
+- [`03.1-conformance/deliverables/cases/contract-change-followthrough.md`](../../03.1-conformance/deliverables/cases/contract-change-followthrough.md) follows an importer policy change across code, tests, requirements, and documentation. [E38](../deliverables/requirements/suite-execution-and-results.md#e38)
+- [`03.1-conformance/deliverables/cases/bounded-inquiry.md`](../../03.1-conformance/deliverables/cases/bounded-inquiry.md) assesses an exporter choice under a fixed workload and resource limit. [E39](../deliverables/requirements/suite-execution-and-results.md#e39)
+- [`03.1-conformance/deliverables/cases/durable-finding-review.md`](../../03.1-conformance/deliverables/cases/durable-finding-review.md) examines exact reconstruction from a customer CSV report and recording a substantiated limitation. [E40](../deliverables/requirements/suite-execution-and-results.md#e40)
 
 ### Run a case or the suite
 
@@ -135,7 +159,7 @@ Apply the captured contract's rule strengths, triggers, and exceptions. Required
 
 Assess technical correctness and completeness separately from compliance with exercised obligations. Unexercised duties receive no compliance pass. Where available evidence cannot support a judgment, record insufficient evidence; preserve infrastructure failures as errors. Missing visible reassessment does not itself prove that reassessment was omitted. Traces support review of observable conduct, not access to private reasoning or exact token consumption; usage claims need actual telemetry whose scope supports them.
 
-The scenario module owns the rubric text; `review.md` preserves the rubric used for that run. Historical conclusions remain associated with their captured contract and rubric. Updating current criteria does not establish a new verdict for an earlier run. The case specifications ([`05-evaluation/README.md` § Case specifications](../README.md#case-specifications)) identify each rubric's purpose and interpretation limits without replacing it.
+The scenario module owns the rubric text; `review.md` preserves the rubric used for that run. Historical conclusions remain associated with their captured contract and rubric. Updating current criteria does not establish a new verdict for an earlier run. The case specifications linked from [Registered evaluations](#registered-evaluations) identify each rubric's purpose and interpretation limits without replacing it.
 
 ### Retained evidence
 

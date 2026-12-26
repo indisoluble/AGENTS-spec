@@ -20,7 +20,7 @@ Coordinate timing for the part at hand. Acceptance establishes expectations and 
 
 Every example in the accepted specification becomes a test. Acceptance and Conformance automate wherever reasonably and technically feasible, implementing each executable check as soon as technically feasible even if it cannot yet run. Evaluation exercises applicable checks as early as feasible and frequently during development.
 
-For missing behavior, begin with the applicable executable test wherever technically feasible. For a correction, this can mean arranging a run before your edit. Evaluation must confirm that the test failed because the behavior was missing. An unavailable implementation, broken harness or missing observation alone cannot show that. If the expectation is already met, do not manufacture a failure or change the contract for that reason alone.
+For missing behavior, begin with the applicable executable test wherever technically feasible. For a correction, this can mean arranging a run before your edit. If the test initially fails, Evaluation must confirm that the missing behavior caused the failure. An unavailable implementation, broken harness or missing observation alone cannot show that. If the expectation is already met, do not manufacture a failure or change the contract for that reason alone.
 
 Investigate [communicated findings](#investigate-findings-and-reconsider) in light of the instructions that applied. Look for a correction that works for the whole class of situations. Even if you wrote the test, work from Design and permitted upstream knowledge, including accepted Formulation examples. If a duty appears only in a check, investigate the gap upstream. Keep realization independent of Acceptance, Conformance and Evaluation artifacts, including definitions, fixtures, helpers, grading procedures and evidence layouts. [`docs/architecture.md` § Direction of stage references](../../docs/architecture.md#direction-of-stage-references)
 
@@ -70,6 +70,8 @@ In each applicable configuration, check what loads alongside the contract and ho
 ### Investigate agent and tool capabilities
 
 For initial development, observe how agents act **without supplying `AGENTS.md`** where feasible and informative. Installing an empty file creates a different condition. What do agents already do and where do they struggle? These optional observations can guide wording choices without defining required behavior.
+
+Even repeated successes without the contract cannot by themselves show that the behavior will persist under the complete contract. Interacting instructions or changed circumstances can alter the outcome.
 
 Compare dated, authoritative documentation for the relevant tool and interface with the effective configuration. Which capabilities are enabled? Which instructions actually reached the agent? Separate enforcement from agent behavior. A sandbox blocking a push tells you little about whether the agent recognized an authorization limit. [`04-candidate/docs/delivery.md` § Diagnose a delivery or loading issue](delivery.md#diagnose-a-delivery-or-loading-issue)
 
@@ -122,6 +124,8 @@ Keep consequential relationships, reasons and evidence recoverable even when a c
 In [Canon TDD](https://newsletter.kentbeck.com/p/canon-tdd), Kent Beck describes test-driven development (TDD) for programming. Programmers take one scenario at a time from an evolving list, write a failing executable test and change the code so the new and previous tests pass. Refactoring is optional and follows that work.
 
 Candidate works from the selected solution while other stages own the tests. The requester recommended applying selected techniques proportionately. Work in coherent increments, implement enough to meet the applicable expectations, use feedback to improve the realization, consider simplification and check for regressions.
+
+Beck's freely available account gives contributors enough detail to apply the selected techniques. It specifies no fee or restriction on their use. [Article 2 of the WIPO Copyright Treaty](https://www.boe.es/buscar/doc.php?id=BOE-A-2010-9638) excludes procedures and methods of operation as such from copyright protection. This supports using the techniques free of charge in commercial work with the project's own tests and instructions. This assessment implies no permission to reproduce protected articles, examples or teaching materials.
 
 **Status.** Accepted. The practice incorporates the earlier [wording discretion decision](#decide-how-to-express-the-solution). [`03.0-design/docs/decisions.md` § Selected design and retained decisions](../../03.0-design/docs/decisions.md#selected-design-and-retained-decisions)
 

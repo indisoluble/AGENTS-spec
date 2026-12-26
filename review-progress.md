@@ -16,6 +16,7 @@ Temporary coordination record for reviews of `indisoluble/AGENTS-spec` on `clari
 - **Accepted administrative consolidation** — `050691396d8d30c7aa399de36ced858636f53ef6`. The requester accepted the [consolidation of this record](#increment-2--distribution-adoption-and-repository-attribution) after independent verification. This is the baseline for [Increment 3](#increment-3--practical-realization-guidance).
 - **Accepted Candidate Increment 3** — `5b35aefb3d7fd46811afb5219b1885e20bcead87`. The requester accepted the [corrected cumulative practical guidance](#increment-3--practical-realization-guidance) after independent verification. This is the baseline for [Increment 4](#increment-4--conceptual-integration-and-verification).
 - **Accepted Candidate Increment 4A** — `8c80fe75bc9941bd992fe24d1b618c4e48e4b047`. The requester accepted the [conceptual and practical revisions](#increment-4a--conceptual-clarity-and-practical-guidance) after independent verification. This is the baseline for [Increment 4B](#increment-4b--specialized-guidance-and-navigation).
+- **Accepted Candidate Increment 4B** — `4b9cb00bd93d8285cf9c9810e96bede9008a7447`. The requester accepted the [specialized guidance and navigation](#increment-4b--specialized-guidance-and-navigation) after independent review.
 
 The three blocking corrections in the earlier Shared Documentation consolidation restored the dependency rule relative to the consuming stage, the requirement to record qualifying proposals before a decision and the need to organize and apply practices for both individual and collaborative work. The other corrections tied validation to the effects of a change, distinguished intended from actual coverage, clarified when mechanism-specific expectations apply, linked findings directly to validation guidance and distinguished implementing checks from exercising them. The initial assessment left human comprehension, agent reliability, task completion time and token consumption unmeasured.
 
@@ -30,7 +31,9 @@ Apply progressive refinement, proportionality and established shared conventions
 
 The requester has accepted the first-pass engineering documentation for Shared Documentation, Discovery (01), Formulation (02.0), [Acceptance](#acceptance-first-pass-review) (02.1), [Design](#design-first-pass-review) (03.0) and [Conformance](#conformance-first-pass-review) (03.1). This includes the subsequent consolidation in Shared Methodology and Acceptance. No first-pass corrections remain in these areas.
 
-**[Candidate (04) is under first-pass review](#candidate-first-pass-review).** The requester accepted [Increment 1](#increment-1--wording-discretion), the engineering revision and administrative consolidation in [Increment 2](#increment-2--distribution-adoption-and-repository-attribution) and corrected [Increment 3](#increment-3--practical-realization-guidance). Following independent assessment of [Increment 4](#increment-4--conceptual-integration-and-verification), the requester accepted [Increment 4A](#increment-4a--conceptual-clarity-and-practical-guidance) after independent verification. [Increment 4B](#increment-4b--specialized-guidance-and-navigation) is implemented. Independent verification, cumulative assessment and requester acceptance [remain outstanding](#remaining-candidate-work). Evaluation (05) remains pending. Both stages have undergone limited reconciliation for specification-level acceptance. The shared engine review is pending, with scope and timing still open.
+**[Candidate (04) is under first-pass review](#candidate-first-pass-review).** The requester accepted [Increment 1](#increment-1--wording-discretion), the engineering revision and administrative consolidation in [Increment 2](#increment-2--distribution-adoption-and-repository-attribution) and corrected [Increment 3](#increment-3--practical-realization-guidance). Following the independent assessment of [Increment 4](#increment-4--conceptual-integration-and-verification), the requester accepted [Increment 4A](#increment-4a--conceptual-clarity-and-practical-guidance) and [Increment 4B](#increment-4b--specialized-guidance-and-navigation) after their respective independent reviews. The [independent cumulative assessment](#remaining-candidate-work) is next.
+
+Evaluation (05) remains pending. Candidate and Evaluation have undergone limited reconciliation for specification-level acceptance. The shared engine review is pending, with scope and timing still open. The [cross-stage editorial refinement](#pending-cross-stage-editorial-refinement) is separate from Candidate first-pass closure.
 
 Actual deliverables await the [second pass](#second-pass-references). Accepting the documentation does not establish their completeness, correctness, independent derivation or acceptance. Closing this review grants no authority to implement proposals or to resolve, remove, migrate or reassign outstanding knowledge.
 
@@ -288,13 +291,18 @@ The following labels belong to the subsequent Candidate assessment.
 
 **Evidence.** All five staged files matched byte for byte at `592f050`, `4ab9309`, `7ab8951` and `8c80fe7`. Reproduction in memory confirmed the [recorded counts and separate license escape](#candidate-deliverables). These commits were unreachable from `master` at review time. The SHA-256 checksums calculated during 4B can identify matching copies while available. No distribution layout or remedy was selected.
 
+**Independent review.** The review found no blocking engineering deficiency within the authorized corrections. It confirmed that the changes stayed in scope, separated reusable consumer-guide guidance from provisional product knowledge and left future distribution arrangements undecided. It verified the historical artifact checksums and the [recorded guide-link occurrences and separate license reference](#candidate-deliverables). It did not reproduce every reported historical comparison or reference check. The requester accepted 4B at `4b9cb00`.
+
 #### Remaining Candidate work
 
-1. Independently verify Increment 4B against `8c80fe7`, including F3–F4, practical navigation, historical reproduction and the open defects.
-2. Verify cumulative Increment 4 against accepted Increment 3, including cross-stage consistency, practical sufficiency, references and preservation of the earlier corrections.
-3. Complete the independent integrated assessment of Candidate's cumulative first-pass engineering documentation. Reassess the findings above and address any outstanding deficiencies within authorization. Requester acceptance remains outstanding for 4B, cumulative Increment 4 and Candidate's first pass.
+Next, independently assess Candidate's first-pass engineering documentation as a whole. To avoid repeating checks, you can cover both objectives in one assessment.
+
+- Verify cumulative [Increment 4](#increment-4--conceptual-integration-and-verification) against accepted [Increment 3](#increment-3--practical-realization-guidance) (`5b35aef`). Include the effects of 4A and 4B through `4b9cb00`. Reassess the findings above and check that earlier corrections, references and qualifications on historical evidence and open defects remain intact.
+- Check that the stage introduction and supporting guidance fulfill their respective responsibilities and agree with accepted shared and upstream knowledge. Can readers find and apply the guidance they need to realize and maintain the solution? Verify that this work imposes no direct or indirect dependency on Acceptance, Conformance or Evaluation artifacts.
 
 In assessing the organization, consider reader needs, Diátaxis, arc42, decision representation and verification. Retaining separately accessible guides leaves the [deliverables review](#candidate-deliverables) and [Design migration](#design-deliverables-and-migration) open. Condition-first sentences and task-based or paraphrase comprehension tests remain optional ideas. [`docs/conventions.md` § Recommended conventions](docs/conventions.md#recommended-conventions)
+
+Candidate's first pass remains open until the independent assessment is complete, consequential findings are resolved within authorization and the requester accepts the cumulative result.
 
 ### Evaluation and shared engine
 
@@ -317,6 +325,14 @@ In assessing the organization, consider reader needs, Diátaxis, arc42, decision
 The requester raised the long-term cost of growth in Shared Documentation, particularly [`docs/decisions.md`](docs/decisions.md). Investigate whether the current organization remains adequate as accepted, rejected, superseded and withdrawn decisions accumulate. Compare alternatives for selective consultation, historical retrieval, maintenance, reference integrity and cognitive burden for people working with or without AI assistance. Preserve scope, rationale, qualifications and supersession relationships. Consider whether any findings warrant general guidance on managing documentation growth.
 
 The accepted recommendation of Nygard's ADR format stands independently of how the records are organized into files. No alternative organization, size threshold or review timing has been selected. [`docs/decisions.md` § Nygard's ADR format for AGENTS-spec](docs/decisions.md#nygards-adr-format-for-agents-spec)
+
+### Pending cross-stage editorial refinement
+
+**Requester direction.** Write primarily for the person developing and maintaining AGENTS-spec, ordinarily someone working individually in this repository or their own fork. Support collaboration and work with or without AI assistance. To keep technical documentation natural and accessible, ordinarily address the reader directly in explanations, instructions and recommendations. Avoid “the requester”, “the contributor” and similar expressions when they merely mean “you”. Name roles when they distinguish people, responsibilities, decision authority or historical attribution.
+
+The same direct approach applies to the delivered adoption and practical guides. In engineering documentation, prefer “the user” for someone adopting or using the product when that is sufficiently precise. The operating contract addresses coding agents directly, generally in the imperative. Consider its wording during the appropriate deliverable review. Keep the methodology for developing AGENTS-spec distinct from the practices the contract prescribes. This editorial direction leaves engineering decision authority, product responsibilities and governance unchanged. [`docs/architecture.md` § Independence between engineering and product](docs/architecture.md#independence-between-engineering-and-product)
+
+**Outstanding investigation.** Examine whether [`docs/conventions.md` § Reader-oriented documentation](docs/conventions.md#reader-oriented-documentation) needs clarification and how to apply the refinement consistently across the repository. Timing and implementation scope remain open. This record authorizes no repository-wide terminology replacement, documentation revision, deliverable modification or implementation sequence.
 
 ## Second-pass references
 

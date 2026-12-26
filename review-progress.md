@@ -17,6 +17,7 @@ Temporary coordination record for reviews of `indisoluble/AGENTS-spec` on `clari
 - **Accepted Candidate Increment 3** — `5b35aefb3d7fd46811afb5219b1885e20bcead87`. The requester accepted the [corrected cumulative practical guidance](#increment-3--practical-realization-guidance) after independent verification. This is the baseline for [Increment 4](#increment-4--conceptual-integration-and-verification).
 - **Accepted Candidate Increment 4A** — `8c80fe75bc9941bd992fe24d1b618c4e48e4b047`. The requester accepted the [conceptual and practical revisions](#increment-4a--conceptual-clarity-and-practical-guidance) after independent verification. This is the baseline for [Increment 4B](#increment-4b--specialized-guidance-and-navigation).
 - **Accepted Candidate Increment 4B** — `4b9cb00bd93d8285cf9c9810e96bede9008a7447`. The requester accepted the [specialized guidance and navigation](#increment-4b--specialized-guidance-and-navigation) after independent review.
+- **Candidate first-pass baseline** — `199996aafce07ba1d46798edbb9a0b2886ee953d`. The requester accepted the [cumulative engineering documentation](#cumulative-assessment-and-first-pass-acceptance) after independent verification of the final bounded corrections.
 
 The three blocking corrections in the earlier Shared Documentation consolidation restored the dependency rule relative to the consuming stage, the requirement to record qualifying proposals before a decision and the need to organize and apply practices for both individual and collaborative work. The other corrections tied validation to the effects of a change, distinguished intended from actual coverage, clarified when mechanism-specific expectations apply, linked findings directly to validation guidance and distinguished implementing checks from exercising them. The initial assessment left human comprehension, agent reliability, task completion time and token consumption unmeasured.
 
@@ -29,13 +30,11 @@ Apply progressive refinement, proportionality and established shared conventions
 
 ## Review position
 
-The requester has accepted the first-pass engineering documentation for Shared Documentation, Discovery (01), Formulation (02.0), [Acceptance](#acceptance-first-pass-review) (02.1), [Design](#design-first-pass-review) (03.0) and [Conformance](#conformance-first-pass-review) (03.1). This includes the subsequent consolidation in Shared Methodology and Acceptance. No first-pass corrections remain in these areas.
+The requester has accepted the first-pass engineering documentation for Shared Documentation, Discovery (01), Formulation (02.0), [Acceptance](#acceptance-first-pass-review) (02.1), [Design](#design-first-pass-review) (03.0), [Conformance](#conformance-first-pass-review) (03.1) and [Candidate](#candidate-first-pass-review) (04). This includes the subsequent consolidation in Shared Methodology and Acceptance. No first-pass corrections remain in these areas.
 
-**[Candidate (04) is under first-pass review](#candidate-first-pass-review).** The requester accepted [Increment 1](#increment-1--wording-discretion), the engineering revision and administrative consolidation in [Increment 2](#increment-2--distribution-adoption-and-repository-attribution) and corrected [Increment 3](#increment-3--practical-realization-guidance). Following the independent assessment of [Increment 4](#increment-4--conceptual-integration-and-verification), the requester accepted [Increment 4A](#increment-4a--conceptual-clarity-and-practical-guidance) and [Increment 4B](#increment-4b--specialized-guidance-and-navigation) after their respective independent reviews. The [independent cumulative assessment](#remaining-candidate-work) led to three corrections awaiting independent verification.
+**[Evaluation (05)](#evaluation-and-shared-engine) is the next substantive stage for review.** Its first pass remains pending. Candidate and Evaluation have undergone limited reconciliation for specification-level acceptance. The shared engine review is pending, with scope and timing still open. The [cross-stage editorial refinement](#pending-cross-stage-editorial-refinement) remains separate.
 
-Evaluation (05) remains pending. Candidate and Evaluation have undergone limited reconciliation for specification-level acceptance. The shared engine review is pending, with scope and timing still open. The [cross-stage editorial refinement](#pending-cross-stage-editorial-refinement) is separate from Candidate first-pass closure.
-
-Actual deliverables await the [second pass](#second-pass-references). Accepting the documentation does not establish their completeness, correctness, independent derivation or acceptance. Closing this review grants no authority to implement proposals or to resolve, remove, migrate or reassign outstanding knowledge.
+Actual deliverables await the [second pass](#second-pass-references). First-pass acceptance establishes the adequacy of the engineering documentation. It does not establish the completeness, correctness, independent derivation, effectiveness, product acceptance or release readiness of the deliverables. Closing a first-pass review grants no authority to implement proposals or to resolve, remove, migrate or reassign outstanding knowledge.
 
 The requester accepted the earlier independent integrated review of Shared Documentation, Discovery and Formulation. It found no blockers in responsibilities, interfaces, canonical ownership or independence. The established engineering practices and decisions for Discovery and Formulation stand.
 
@@ -161,7 +160,7 @@ These reviews also draw on the later investigations of recurring engineering pra
 
 ### Candidate first-pass review
 
-**Initial assessment.** Two independent examinations at `4ab9309` identified the engineering issues below and [outstanding product and delivery matters](#candidate-deliverables). Both supported all three blockers. The CA labels serve only this review and follow-up. The findings describe the initial state. The [cumulative implementation](#increment-4--conceptual-integration-and-verification) addresses CA-B1–B3 and CA-N1–N5 in the documentation. [First-pass acceptance](#remaining-candidate-work) remains open. [`04-candidate/README.md`](04-candidate/README.md) · [`04-candidate/docs/README.md`](04-candidate/docs/README.md)
+**Initial assessment.** Two independent examinations at `4ab9309` identified the engineering issues below and [outstanding product and delivery matters](#candidate-deliverables). Both supported all three blockers. The CA labels serve only this review and follow-up. The findings describe the initial state. The [cumulative implementation](#increment-4--conceptual-integration-and-verification) addressed CA-B1–B3 and CA-N1–N5 before [first-pass acceptance](#cumulative-assessment-and-first-pass-acceptance). [`04-candidate/README.md`](04-candidate/README.md) · [`04-candidate/docs/README.md`](04-candidate/docs/README.md)
 
 #### Confirmed blockers
 
@@ -187,7 +186,7 @@ Two distinct assessments used `ec53c1dcf7675733aa63bbe149d9f209078e444b` as thei
 
 During the conceptual investigation, the requester settled CA-J1 and CA-J2 before both the consolidated challenge and the implementation of Increment 1. [Increment 2](#increment-2--distribution-adoption-and-repository-attribution) implemented those directions later.
 
-**Consolidated challenge.** A separate independent assessment found the consolidated proposal architecturally and methodologically adequate, subject to implementation and integration corrections. Its IC identifiers are local to that assessment. The findings guide follow-up and confer no acceptance of the first pass.
+**Consolidated challenge.** A separate independent assessment found the consolidated proposal architecturally and methodologically adequate, subject to implementation and integration corrections. Its IC identifiers are local to that assessment. The findings guided follow-up and did not constitute first-pass acceptance.
 
 | Findings | What to preserve or verify |
 | --- | --- |
@@ -200,7 +199,7 @@ During the conceptual investigation, the requester settled CA-J1 and CA-J2 befor
 
 #### Agreed direction for Candidate
 
-The requester settled the following engineering direction. [Increment 3](#increment-3--practical-realization-guidance) implements the practical guidance. The [cumulative assessment](#remaining-candidate-work) examined the result.
+The requester settled the following engineering direction. [Increment 3](#increment-3--practical-realization-guidance) implements the practical guidance. The [cumulative assessment](#cumulative-assessment-and-first-pass-acceptance) examined the result.
 
 **Realize the selected solution** is Candidate's single principal practice. It covers initial development, modification, verification, simplification, reconsideration and maintenance of the complete consumer package. Human contributors exercise judgment within authorization, individually or collaboratively, with or without AI assistance. Design supplies the selected solution. Candidate determines its practical realization within the applicable decisions and constraints. [`docs/architecture.md` § Design and realization](docs/architecture.md#design-and-realization)
 
@@ -293,7 +292,7 @@ The following labels belong to the subsequent Candidate assessment.
 
 **Independent review.** The review found no blocking engineering deficiency within the authorized corrections. It confirmed that the changes stayed in scope, separated reusable consumer-guide guidance from provisional product knowledge and left future distribution arrangements undecided. It verified the historical artifact checksums and the [recorded guide-link occurrences and separate license reference](#candidate-deliverables). It did not reproduce every reported historical comparison or reference check. The requester accepted 4B at `4b9cb00`.
 
-#### Remaining Candidate work
+#### Cumulative assessment and first-pass acceptance
 
 **Independent cumulative assessment.** At `ef72346f5ca417a9583dabf7d40c3470c01aaf31`, the assessment compared cumulative [Increment 4](#increment-4--conceptual-integration-and-verification), including 4A and 4B, with accepted [Increment 3](#increment-3--practical-realization-guidance) (`5b35aef`) and examined Candidate's first-pass engineering documentation as a whole. It found no blocking deficiency, consequential regression or prohibited architectural dependency. The evidence showed no need for additional practices, frameworks, mandatory checklists or structural reorganization.
 
@@ -305,13 +304,15 @@ The assessment found [CA-N1](#other-engineering-findings) adequately addressed i
 - **C04-O01.** The guidance now explicitly requires Evaluation to confirm the cause if the test initially fails. [`04-candidate/docs/maintaining-candidate.md` § Work with test-first evaluation](04-candidate/docs/maintaining-candidate.md#work-with-test-first-evaluation)
 - **C04-O02.** The guidance explains why repeated success without the contract cannot by itself establish that behavior will persist under interacting instructions. [`04-candidate/docs/maintaining-candidate.md` § Investigate agent and tool capabilities](04-candidate/docs/maintaining-candidate.md#investigate-agent-and-tool-capabilities)
 
-**C04-R01 — Assessment evidence limitation resolved.** The cumulative assessment could not identify CA-O1 from the repository. The requester confirmed from the original assessment in the review conversation that **CA-O1 — Optional complementary techniques** covered condition-first sentences and comprehension testing through paraphrase and practical tasks. Earlier consolidation omitted the identifier but retained both ideas. Neither technique was formally adopted or made mandatory.
+**C04-R01 — Assessment evidence limitation resolved.** The cumulative assessment could not identify CA-O1 from the repository. The independent reviewer identified **CA-O1 — Optional complementary techniques** from the original assessment supplied by the requester in the review conversation. It covered condition-first sentences and comprehension testing through paraphrase and practical tasks. Earlier consolidation omitted the identifier but retained both ideas. Neither technique was formally adopted or made mandatory.
 
 Retaining separate guides leaves their [deliverables review](#candidate-deliverables) and the [Design migration](#design-deliverables-and-migration) open. The shared recommendations on reader needs, Diátaxis, arc42, decision representation and verification still apply. [`docs/conventions.md` § Recommended conventions](docs/conventions.md#recommended-conventions)
 
 **Implementation verification.** Source checks, review of the complete diff and reference checks confirmed the scope of the corrections. Five documentary walkthroughs covered an initial failure, a check that cannot yet run meaningfully, an already satisfied expectation, interacting instructions and commercial use of the techniques. No deliverables changed.
 
-Candidate's first pass remains open pending independent verification of the corrections and requester acceptance of the cumulative result.
+**Independent verification.** The reviewer confirmed that `199996a` changed only [`04-candidate/docs/maintaining-candidate.md`](04-candidate/docs/maintaining-candidate.md) and this record, as authorized. The corrections resolved C04-N01, C04-O01 and C04-O02, reconciled C04-R01 with CA-O1 and clarified the disposition of CA-N1. The reviewer confirmed that the rationale for commercial application was appropriately qualified and that the revision preserved the deliverables and existing engineering decisions. All 29 internal reference occurrences in the added lines resolved. The reviewer did not repeat the repository-wide reference scan and identified no need for further first-pass corrections or substantive assessment.
+
+**Candidate's first-pass review is complete.** The requester accepted the final bounded corrections and Candidate's cumulative first-pass engineering documentation at `199996aafce07ba1d46798edbb9a0b2886ee953d`. The [Candidate deliverables](#candidate-deliverables) remain for the second pass.
 
 ### Evaluation and shared engine
 

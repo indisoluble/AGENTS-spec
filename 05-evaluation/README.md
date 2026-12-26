@@ -25,6 +25,8 @@ The evaluator applies automated assertions and reports individual and aggregate 
 
 For example, an assertion might confirm that the agent sent a message. Did it clearly warn you before acting? You need the message and the sequence of events to judge that. If the situation requiring a warning never arose, even a completed review leaves that behavior unverified.
 
+Suppose the accepted specification requires advance warning but the contract leaves the timing open. If you derive the expectation from the contract alone, the check could accept a late warning and miss the omission in the contract.
+
 Record assessments against the predefined criteria. Limit your engineering conclusions to what the checks cover, the conditions exercised and the evidence available. Report what remains unverified. Repeated success alone establishes neither general reliability nor that the contract caused the behavior.
 
 Keep assessments and evidence tied to the Candidate, evaluator and criteria used in each run. The evaluator must capture and retain evidence as specified, even though raw evidence and individual assessments are ordinarily temporary. Preserve the observations, circumstances, rationale and limitations needed to reconsider conclusions, including original evidence where indispensable.
@@ -35,10 +37,9 @@ Investigate findings. A missing observation might call for a change to a definit
 
 You can run one registered case or the whole suite. The evaluator supplies the staged contract directly, leaving bridge loading and behavior without `AGENTS.md` untested. [`04-candidate/deliverables/pre_AGENTS.md`](../04-candidate/deliverables/pre_AGENTS.md) · [`05-evaluation/docs/framework-design.md` § Contract injection and fixture inputs](docs/framework-design.md#contract-injection-and-fixture-inputs)
 
-Acceptance has no definitions yet. Conformance provisionally maintains nine behavioral cases derived substantially from Candidate clauses. Their original criteria, provenance and evidence limits still apply. Checking selected clauses against expectations drawn from those same clauses can miss shortcomings in the contract itself. [`02.1-acceptance/deliverables/coverage.md`](../02.1-acceptance/deliverables/coverage.md) · [`03.1-conformance/deliverables/coverage.md`](../03.1-conformance/deliverables/coverage.md)
-
 - Run, review or maintain evaluations. [`05-evaluation/docs/README.md`](docs/README.md)
 - Find cases, specifications and required reviews. [`05-evaluation/docs/running-and-reviewing.md` § Registered evaluations](docs/running-and-reviewing.md#registered-evaluations)
+- Check coverage, gaps and limitations. [`02.1-acceptance/deliverables/coverage.md`](../02.1-acceptance/deliverables/coverage.md) · [`03.1-conformance/deliverables/coverage.md`](../03.1-conformance/deliverables/coverage.md)
 - Inspect the integrated evaluator and its tests. [`05-evaluation/deliverables/evaluation/`](deliverables/evaluation/)
 
 ## Evaluator requirements

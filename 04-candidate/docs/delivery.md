@@ -2,9 +2,9 @@
 
 ## Staged files and their roles in adoption
 
-Candidate maintains these five files in [`04-candidate/deliverables/`](../deliverables/). All five belong to the intended distribution package. The installation paths below are relative to the adopting project. The future distribution repository's layout and filenames remain undecided. [`docs/architecture.md` § Candidate stage and consumer package](../../docs/architecture.md#candidate-stage-and-consumer-package)
+Candidate stages exactly five consumer files in [`04-candidate/deliverables/`](../deliverables/). Engineering documentation stays outside this directory. Once the product is stable, valid and complete, the requester intends to distribute all five files from a separate repository. Distribution remains unimplemented. [`docs/architecture.md` § Candidate stage and consumer package](../../docs/architecture.md#candidate-stage-and-consumer-package)
 
-| Staged source | Use in adoption |
+| Staged source | Use in adoption (paths relative to the project root) |
 | --- | --- |
 | [`04-candidate/deliverables/pre_AGENTS.md`](../deliverables/pre_AGENTS.md) | Install the operating contract as root `AGENTS.md`. No other instruction file is needed from the package when no bridge applies. |
 | [`04-candidate/deliverables/pre_CLAUDE.md`](../deliverables/pre_CLAUDE.md) | For Claude Code, add root `CLAUDE.md`. |
@@ -18,40 +18,35 @@ Check the replacement precautions for the contract and each applicable bridge. B
 
 ## Verify delivery by context
 
-Choose checks for the change and the claims at issue. Identify the files and versions involved and follow the affected references where readers or tools use them. For a failure, record the layout, referring file, literal target, intended destination and what happened. Distinguish a missing file or heading, a path outside the package and a reference that reaches the wrong content. [`docs/conventions.md` § Verifying documentation](../../docs/conventions.md#verifying-documentation)
+Choose checks for the change and the claims at issue. Identify the files, versions and layouts involved. What should a reader find or a tool load? Resolve each affected reference from its intended location and check the displayed path against the reader's task. Inspect the content even when the file and heading exist. A link meant to explain adoption could reach a project's own *Get started* section about building the project. [`docs/conventions.md` § Verifying documentation](../../docs/conventions.md#verifying-documentation)
+
+For a failure, record the layout, referring file, literal target, intended destination and what happened. Distinguish a missing file or heading, a path outside the package and a reference that reaches the wrong content.
 
 ### Engineering staging
 
-Compare the directory with the [five staged files](#staged-files-and-their-roles-in-adoption). Check each file's contents against its role. Follow guide links from the staged guides to the intended files and headings. For instance, the link labelled `.github/copilot-instructions.md` should open the staged Copilot bridge. Its label tells the reader where to install it. Resolve the bridges' own targets from their installed locations. Failure to resolve those paths from staging alone is expected.
+Compare the directory and its contents with the [five files and their roles](#staged-files-and-their-roles-in-adoption). Follow links from each staged guide. For example, the link labelled `.github/copilot-instructions.md` should open the staged Copilot bridge. Its label tells readers where to install it. The bridges' own targets resolve from their installed locations. They need not resolve from staging.
 
-Check that the date and upstream URL in the Copilot header match the contract's. These identify the stated release and origin. Different revisions can share both values. Claude's import needs no corresponding header. Check that readers can adopt and use the package without following the origin URL. Even an optional link to an engineering explanation would cross the consumer boundary.
+Check that the Copilot header matches the contract's release date and upstream URL. Different versions can share both values. Claude's import needs no corresponding header.
+
+The URL identifies the source for attribution, provenance and publicity. It supplies no operating knowledge. Check that readers can adopt and use the package without following it. Even optional navigation into engineering documentation is excluded. [`docs/decisions.md` § Distribution, adoption and repository attribution](../../docs/decisions.md#distribution-adoption-and-repository-attribution)
 
 For [PR1](../../02.0-formulation/deliverables/baseline.md#established-product-requirement), read the delivered contract on its own. Under the current [R5](../../02.0-formulation/deliverables/baseline.md#r5) explanation, check that every generic operating duty is recoverable without a guide, bridge policy or the engineering tree. This inspection alone cannot establish loading or behavior.
 
-### Future distribution
-
-Once the intended layout is established, check the actual package as consumers will obtain it. Compare all five files with their staged sources. Follow the links between guides and use the adoption instructions to identify the files to copy and their destinations. Verify the license destination separately. A link that works between staged files may fail if either file moves.
-
-For any authorized adaptation, recheck affected references, instructions and provenance in proportion to the change and the claim. For example, if a transformation changes an instruction, evidence of behavior with the staged wording alone cannot establish equivalent behavior with the new wording. Identify what remains supported and what needs fresh evidence.
-
 ### Adopting project
 
-Check the actual contract and applicable bridges at the [project paths](#staged-files-and-their-roles-in-adoption) against the intended files. Check [bridge targets and loading](#diagnose-a-delivery-or-loading-issue) where applicable. Distinguish a link to the adoption guide from a reference to the project's own documentation. For example, a link intended for the guide's *Get started* section could open the project's `README.md`. Even a matching heading would be insufficient if it explained how to build the project.
+Check that adoption works with the project's own README in place and both guides outside the project. Compare the [installed files and paths](#staged-files-and-their-roles-in-adoption) with the intended contract and applicable bridges, accounting for any authorized local adaptations. Verify the [bridge targets and loading](#diagnose-a-delivery-or-loading-issue) in that environment.
 
-## Known delivery defects
+### Future distribution
 
-**Historical reproduction.** Start with an empty temporary directory or its in-memory equivalent. Map the five staged files from the version under assessment into it without editing their contents. Use all three [instruction paths](#staged-files-and-their-roles-in-adoption), including the `.github/` directory. Place the adoption guide at root `README.md` and the practical guide at root `README-powerusers.md`. This reproduces the earlier installation mapping. It prescribes neither current guide installation nor future distribution.
+The repository, layout, filenames, any transformations and publication arrangements remain undecided. The plan authorizes neither adaptation nor release.
 
-Resolve the same literal Markdown destinations from each staged guide and from its mapped location. Check requested headings in both layouts and the two bridge targets from their mapped locations. Count guide link occurrences outside code blocks, including repeated links.
+Once an arrangement exists, compare what consumers obtain with all five staged sources. Can readers navigate between the guides, find the instructions to copy and identify where to install them? Verify the license destination separately. Even byte-for-byte copies can lose working links when files move.
 
-- **Guide links — open.** All 46 relative cross-file links to `pre_*` names reached their targets in staging. Under the mapping those names were absent, affecting 15 occurrences in the adoption guide and 31 in the practical guide.
-- **License reference — open.** Separately, the adoption guide's `../../LICENSE` reached the engineering repository's [`LICENSE`](../../LICENSE) in staging but escaped the mapped package. This is outside the count of 46.
-
-These observations establish no failure count for a future distribution. No remedy has been selected. Keep both defects open pending verification of the affected guide links and license destination in their applicable contexts or another disposition accepted by the requester. Check that any eventual correction preserves staging where required. A filename substitution alone can move a failure there.
+For an authorized transformation, verify affected instructions, references and provenance in the resulting package. Determine what earlier evidence still supports and where fresh evidence is needed. For instance, a wording edit can leave a bridge path intact. Observations of agent behavior with the staged wording alone cannot establish equivalent behavior after an instruction changes. [`04-candidate/docs/maintaining-candidate.md` § Verify and judge the evidence](maintaining-candidate.md#verify-and-judge-the-evidence)
 
 ## Diagnose a delivery or loading issue
 
-Compare the installed file with its source. Trace differences back to staging, accounting for any intervening distribution changes where applicable. Record discrepancies between Candidate and the selected Design and track their remediation status. Compare the applicable bridge with [`03.0-design/deliverables/delivery-and-portability.md` § Why the bridges differ](../../03.0-design/deliverables/delivery-and-portability.md#why-the-bridges-differ).
+**Which files are present?** Compare the installed files with their sources. Trace differences back to staging, accounting for any intervening adaptations. Resolve each applicable bridge target and compare the bridge's contents with the selected integration. Record discrepancies between Candidate and Design and track their remediation. [`03.0-design/deliverables/delivery-and-portability.md` § Why the bridges differ](../../03.0-design/deliverables/delivery-and-portability.md#why-the-bridges-differ)
 
 - From root `CLAUDE.md`, Claude Code's native `@AGENTS.md` import targets the local root contract.
 - From `.github/copilot-instructions.md`, Copilot's `../AGENTS.md` link identifies that same contract. The bridge explicitly directs reading and following it within the tool's hierarchy and permissions. The link alone does not establish automatic inclusion.
@@ -60,8 +55,35 @@ Neither bridge adds operating policy or a common response to loading failure. An
 
 When revising a bridge, check the [staged content and provenance](#engineering-staging) as well as the [installed target](#adopting-project). If the change affects setup or diagnostics, check the corresponding explanation in both guides. [`04-candidate/docs/consumer-guides.md` § Meaning and evidence checks](consumer-guides.md#meaning-and-evidence-checks)
 
-Provider documentation describes supported capabilities. Check its date and applicability to the target interface and configuration. Use diagnostics and observations in that environment to distinguish discovery of a file from inclusion of its instructions. Which instructions actually loaded, which applied to the task and which took precedence? Seeing a file listed alone cannot settle those questions. [`03.0-design/deliverables/delivery-and-portability.md` § Installed paths and provider discovery](../../03.0-design/deliverables/delivery-and-portability.md#installed-paths-and-provider-discovery)
+**Which instructions reached the agent?** Compare dated provider guidance with the interface, settings and diagnostics in use. A bridge can appear in a list of discovered files while inclusion of the contract remains unconfirmed. Check which instructions actually loaded. For partial loading, investigate the effective limit and what shares it. If considering shorter wording, check the available headroom and the scope of the accepted trade-offs. [`03.0-design/deliverables/delivery-and-portability.md` § Installed paths and provider discovery](../../03.0-design/deliverables/delivery-and-portability.md#installed-paths-and-provider-discovery) · [`04-candidate/docs/maintaining-candidate.md` § Keep the contract self-contained and portable](maintaining-candidate.md#keep-the-contract-self-contained-and-portable)
 
-Observe a relevant task to assess whether the agent followed the instructions. If a tool blocked an action, that result alone cannot show the agent chose to comply. Where enforcement matters, check permissions, approvals and other environmental controls separately. Limit conclusions to the conditions observed. [`04-candidate/deliverables/pre_README-powerusers.md` § Check adoption](../deliverables/pre_README-powerusers.md#check-adoption)
+**What governed the action?** Check which loaded instructions applied to the task and which took precedence. Observe a relevant task to assess whether the agent followed them. Check permissions, approvals and other environmental controls separately. A blocked action alone cannot show the agent chose to comply. Limit conclusions to the conditions observed. [`04-candidate/deliverables/pre_README-powerusers.md` § Check adoption](../deliverables/pre_README-powerusers.md#check-adoption)
 
-If only part of the contract appears to load, investigate the effective limit and what other instructions share it. For a proposed contract wording change, check the portability target, actual headroom and scope of accepted wording trade-offs. [`04-candidate/docs/maintaining-candidate.md` § Keep the contract self-contained and portable](maintaining-candidate.md#keep-the-contract-self-contained-and-portable) · [`04-candidate/docs/maintaining-candidate.md` § Decide how to express the solution](maintaining-candidate.md#decide-how-to-express-the-solution)
+## Known delivery defects
+
+Checking all five files under the former installation mapping exposed two defects. The guide destinations in that mapping no longer govern adoption. The results establish no failure count for a future distribution. [`docs/decisions.md` § Conventional Candidate stage with a five-file staging boundary](../../docs/decisions.md#conventional-candidate-stage-with-a-five-file-staging-boundary)
+
+- **Guide links — open.** Both guides linked to `pre_*` filenames. All 46 occurrences resolved in staging. The mapped package lacked those names, so 15 occurrences in the adoption guide and 31 in the practical guide failed.
+- **License reference — open.** Separately, the adoption guide's `../../LICENSE` reached the engineering repository's [`LICENSE`](../../LICENSE) in staging and escaped the mapped package. It is outside the count of 46.
+
+No remedy has been selected. Reproduction alone authorizes no correction. Keep each defect open until the affected references are verified to work in all applicable contexts or the requester accepts another disposition. Include staging when checking a correction. A filename substitution can move a failure from one layout to another.
+
+### Reproduce the historical observations
+
+The following SHA-256 checksums identify the five files in [`04-candidate/deliverables/`](../deliverables/) at the versions assessed in December 2026. They were calculated from the raw bytes when reproducing the findings.
+
+```text
+3d7b6c240e0f4b02713d166662d7d95ec74985b9939b23838863acd596407e81  pre_AGENTS.md
+918b1c90559355ef78f33fdf3562f2b021ef8bdfd8a5c8415e5decd44934de55  pre_CLAUDE.md
+66123261ca6f1effc1cff6e696db866816af485a2ffeb6c85f8566464a3eb277  pre_README-powerusers.md
+6d660d41862c6b74d211eff2baffda78bc0aab9e9936e0260cd8a44e2dd93988  pre_README.md
+b4969a81a9379671f7cbbd5d78a6df9c1414a8d26545fc0c584736e4c15a0888  pre_copilot-instructions.md
+```
+
+To identify matching copies, run `shasum -a 256 pre_*.md` in the staging directory. If the files have changed, look for earlier copies in the available history. For example, from the repository root use `git log -- 04-candidate/deliverables/` and compare `git show <revision>:<path> | shasum -a 256` for each file. Checksums can identify a copy but cannot restore missing contents.
+
+Map the matching files unchanged into an otherwise empty directory or its in-memory equivalent. Use root `AGENTS.md`, root `CLAUDE.md` and `.github/copilot-instructions.md`. Place the adoption guide at root `README.md` and the practical guide at root `README-powerusers.md`. Leave the repository license outside this package.
+
+Resolve the same literal Markdown destinations from each staged guide and its mapped copy. Check requested headings in both layouts and the two bridge targets from their mapped locations. Count each relative cross-file link to a `pre_*` name outside code blocks, including repeated links. Check the license reference separately against the repository root in staging and the package boundary in the mapped layout.
+
+For a later version, [verify delivery in its own contexts](#verify-delivery-by-context). Applying the old mapping to different contents gives a new comparison and leaves the historical results unchanged.

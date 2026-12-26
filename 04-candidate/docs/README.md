@@ -1,26 +1,28 @@
 # Working in Candidate
 
-For an introduction to the work and the five staged files, see [`04-candidate/README.md`](../README.md). Find the selected solution through [`03.0-design/README.md` § Documentation](../../03.0-design/README.md#documentation) and the accepted requirements and constraints in [`02.0-formulation/deliverables/baseline.md`](../../02.0-formulation/deliverables/baseline.md).
+For an introduction and links to the five staged files, see [`04-candidate/README.md`](../README.md). Find the selected solution through [`03.0-design/README.md` § Documentation](../../03.0-design/README.md#documentation) and the accepted requirements and constraints in [`02.0-formulation/deliverables/baseline.md`](../../02.0-formulation/deliverables/baseline.md).
 
 ## Realize the selected solution
 
-| Contributor question | Where to start |
-| --- | --- |
-| Where do I start without a contract? How do I recognize a gap in Design? | [`04-candidate/docs/maintaining-candidate.md` § Establish what to realize](maintaining-candidate.md#establish-what-to-realize) |
-| How do I work test-first and use feedback without tailoring instructions to a test? | [`04-candidate/docs/maintaining-candidate.md` § Work with test-first evaluation](maintaining-candidate.md#work-with-test-first-evaluation) |
-| Can I simplify or move an instruction within my authorization? | [`04-candidate/docs/maintaining-candidate.md` § Decide how to express the solution](maintaining-candidate.md#decide-how-to-express-the-solution) |
-| Does the whole package preserve the solution, including interactions? | [`04-candidate/docs/maintaining-candidate.md` § Trace the realization in both directions](maintaining-candidate.md#trace-the-realization-in-both-directions) |
-| Can I rely on what an agent or tool already does? | [`04-candidate/docs/maintaining-candidate.md` § Investigate agent and tool capabilities](maintaining-candidate.md#investigate-agent-and-tool-capabilities) |
-| What does earlier evidence still support after a change? | [`04-candidate/docs/maintaining-candidate.md` § Verify and judge the evidence](maintaining-candidate.md#verify-and-judge-the-evidence) |
-| How do I investigate a failure, inconclusive result or implementation limit? | [`04-candidate/docs/maintaining-candidate.md` § Investigate findings and reconsider](maintaining-candidate.md#investigate-findings-and-reconsider) |
-| What else needs checking or updating to complete the increment? | [`04-candidate/docs/maintaining-candidate.md` § Follow changes through the package](maintaining-candidate.md#follow-changes-through-the-package) |
+- Identify binding choices and gaps in Design when starting or revising the contract. [`04-candidate/docs/maintaining-candidate.md` § Establish what to realize](maintaining-candidate.md#establish-what-to-realize)
+- Coordinate test-first work and use feedback independently of the evaluation definitions. [`04-candidate/docs/maintaining-candidate.md` § Work with test-first evaluation](maintaining-candidate.md#work-with-test-first-evaluation)
+- Decide which wording changes your authorization covers. [`04-candidate/docs/maintaining-candidate.md` § Decide how to express the solution](maintaining-candidate.md#decide-how-to-express-the-solution)
+- Check the whole package for omissions, additions and unintended interactions. [`04-candidate/docs/maintaining-candidate.md` § Trace the realization in both directions](maintaining-candidate.md#trace-the-realization-in-both-directions)
+- Check self-containment, contract size and loading headroom. [`04-candidate/docs/maintaining-candidate.md` § Keep the contract self-contained and portable](maintaining-candidate.md#keep-the-contract-self-contained-and-portable)
+- Investigate agent and tool capabilities and reassess earlier evidence after a change. [`04-candidate/docs/maintaining-candidate.md` § Investigate agent and tool capabilities](maintaining-candidate.md#investigate-agent-and-tool-capabilities) · [`04-candidate/docs/maintaining-candidate.md` § Verify and judge the evidence](maintaining-candidate.md#verify-and-judge-the-evidence)
+- Investigate a finding or implementation limit and follow the effects of a change. [`04-candidate/docs/maintaining-candidate.md` § Investigate findings and reconsider](maintaining-candidate.md#investigate-findings-and-reconsider) · [`04-candidate/docs/maintaining-candidate.md` § Follow changes through the package](maintaining-candidate.md#follow-changes-through-the-package)
 
-## Work on the files
+## Consumer guides and delivery
 
-- **Contract.** Check self-containment, measure size and assess loading headroom. [`04-candidate/docs/maintaining-candidate.md` § Keep the contract self-contained and portable](maintaining-candidate.md#keep-the-contract-self-contained-and-portable)
-- **Consumer guides.** Revise an adoption explanation or practical walkthrough and check what readers can understand and do. [`04-candidate/docs/consumer-guides.md`](consumer-guides.md)
-- **Bridges.** Check the import or instruction to follow the contract and investigate what actually loaded. [`04-candidate/docs/delivery.md` § Diagnose a delivery or loading issue](delivery.md#diagnose-a-delivery-or-loading-issue)
-- **Delivery.** Find the file mapping and verify references in staging, future distribution or an adopting project. [`04-candidate/docs/delivery.md`](delivery.md) · [`04-candidate/docs/delivery.md` § Known delivery defects](delivery.md#known-delivery-defects)
+- Write or revise an adoption guide or practical walkthrough for readers new to the methods. [`04-candidate/docs/consumer-guides.md`](consumer-guides.md)
+- Check an explanation, its supporting evidence and what readers can do with it. [`04-candidate/docs/consumer-guides.md` § Meaning and evidence checks](consumer-guides.md#meaning-and-evidence-checks)
+- Identify what adopters install and check files and references where they are used. [`04-candidate/docs/delivery.md` § Staged files and their roles in adoption](delivery.md#staged-files-and-their-roles-in-adoption) · [`04-candidate/docs/delivery.md` § Verify delivery by context](delivery.md#verify-delivery-by-context)
+- Check a bridge and investigate which instructions reached the agent and applied to the task. [`04-candidate/docs/delivery.md` § Diagnose a delivery or loading issue](delivery.md#diagnose-a-delivery-or-loading-issue)
+
+## Current review material
+
+- Find the provisional comparisons and comprehension questions for the existing guides. [`04-candidate/docs/consumer-guides.md` § Reviewing the current guides](consumer-guides.md#reviewing-the-current-guides)
+- Identify the open guide and license link defects and reproduce the historical findings. [`04-candidate/docs/delivery.md` § Known delivery defects](delivery.md#known-delivery-defects)
 
 ## Find a decision
 

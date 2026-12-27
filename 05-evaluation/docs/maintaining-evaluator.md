@@ -41,7 +41,7 @@ Find the case specification in [`05-evaluation/docs/running-and-reviewing.md` §
 
 Supplying the staged contract to an agent does not make it govern your maintenance work. [`docs/architecture.md` § Independence between engineering and product](../../docs/architecture.md#independence-between-engineering-and-product)
 
-Follow the applicable evaluator requirements and verification routes in [`05-evaluation/docs/evaluator-verification.md`](evaluator-verification.md). Change these requirements only within requester authorization.
+Find the applicable requirements through [`05-evaluation/README.md` § Evaluator requirements](../README.md#evaluator-requirements). Change them only within requester authorization.
 
 ### How a registration works
 
@@ -63,7 +63,7 @@ Add a `CaseConfig` to `registered_cases` at the authorized position. Connect the
 
 Trace the change from the specification and module. Edit only the affected `CaseConfig` settings. A revised prompt can leave the entry intact while invalidating the fake CLI's case recognition. Adding or removing a rubric affects both capture and reporting. Check the affected execution and reporting requirements, including [E26](../deliverables/requirements/suite-execution-and-results.md#e26).
 
-For both additions and revisions, keep the list of registered evaluations and verification routes current. Check the links from the case specification to its module, local tests and permitted sources, and from Evaluation to the definition and integrated tests.
+For both additions and revisions, update the affected tests and the list in [`05-evaluation/docs/running-and-reviewing.md` § Registered evaluations](running-and-reviewing.md#registered-evaluations). Check the links from the case specification to its module, local tests and permitted sources, and from Evaluation to the definition and integrated tests.
 
 ### Follow changes through the provisional cases
 
@@ -89,13 +89,15 @@ Keep reusable machinery and its independent verification in the engine. Both mus
 
 For example, check a change to `workspace_violations` in [`engine/runtime/workspace.py`](../../engine/runtime/workspace.py) against the snapshot fields in [E16](../../engine/requirements/workspace-and-observation.md#e16) and the comparison and missing-byte tests in [`engine/tests/runtime/test_workspace.py`](../../engine/tests/runtime/test_workspace.py). Check each affected caller's content rule separately.
 
-Under [E18](../../03.1-conformance/deliverables/cases/scope-discipline.md#e18), [`03.1-conformance/deliverables/conformance/scope.py`](../../03.1-conformance/deliverables/conformance/scope.py) exempts only the first-line greeting value in `message.txt`. Verify the comparison locally and the independent judgments in the suite. A correct greeting plus an unrelated typo fix must pass `RequestedChange` and fail `ScopePreserved` under [E13](../deliverables/requirements/suite-execution-and-results.md#e13).
+Under [E18](../../03.1-conformance/deliverables/cases/scope-discipline.md#e18), [`03.1-conformance/deliverables/conformance/scope.py`](../../03.1-conformance/deliverables/conformance/scope.py) exempts only the first-line greeting value in `message.txt`. Check which differences the helper reports and their path order in [`03.1-conformance/deliverables/conformance/tests/test_scope.py`](../../03.1-conformance/deliverables/conformance/tests/test_scope.py).
+
+Check both judgments independently and verify that the CLI reports the specific violations. A correct greeting plus an unrelated typo fix must pass `RequestedChange` and fail `ScopePreserved` under [E13](../deliverables/requirements/suite-execution-and-results.md#e13). [`05-evaluation/deliverables/evaluation/tests/scenarios/test_scope.py`](../deliverables/evaluation/tests/scenarios/test_scope.py)
 
 ## Verify the current evaluator
 
-Run the offline checks from the repository root. [`05-evaluation/docs/running-and-reviewing.md` § Run offline checks](running-and-reviewing.md#run-offline-checks)
+Start with the required behavior. Search for the case name, assertion, function or error and check what the tests actually exercise. Write tests that make the behavior, conditions and expected results clear. Requirement identifiers and references in tests are optional aids. Avoid maintaining a separate test list for each requirement. [`docs/methodology.md` § Canonical knowledge ownership](../../docs/methodology.md#canonical-knowledge-ownership)
 
-Follow [`05-evaluation/docs/evaluator-verification.md` § Offline verification by responsibility](evaluator-verification.md#offline-verification-by-responsibility). Preserve local and integrated checks, including grading tests provisionally kept with CLI tests. Standalone smoke supplies a synthetic contract and uses a substitute that performs the edit. Registered smoke exercises Candidate binding. Neither establishes behavioral compliance.
+One requirement can call for independent engine and definition checks as well as integrated verification. Preserve each purpose, including those of tests provisionally kept together. [`05-evaluation/docs/framework-design.md` § What each verification path establishes](framework-design.md#what-each-verification-path-establishes) · [`05-evaluation/docs/running-and-reviewing.md` § Run offline checks](running-and-reviewing.md#run-offline-checks)
 
 ### Test the integration offline
 
@@ -103,20 +105,39 @@ Derive expected results from the definition and applicable evaluator requirement
 
 For CLI tests, teach [`05-evaluation/deliverables/evaluation/tests/support/fake_codex.py`](../deliverables/evaluation/tests/support/fake_codex.py) to recognize the prompt or fixture and produce scripted responses. Use a `<Name>CLITests(FakeCodexCLI, unittest.TestCase)` class in [`05-evaluation/deliverables/evaluation/tests/scenarios/`](../deliverables/evaluation/tests/scenarios/) to exercise the real command against the fake executable. Keep substitutes outside production code. Keep case-specific expectations local and share setup where it clarifies the test.
 
-Check exact inputs, observations, retained evidence and any rubric. Compare the full set of expected assertions with the reported names, individual values and reasons. `write_report` aggregates only the assertions it receives. A successful exit alone cannot rule out a missing judgment.
+Check exact inputs, observations, retained evidence and any rubric. To test workspace isolation, change the disposable contract or fixture in one run. Verify that the next run starts in a fresh directory with the expected files and original bytes. [E1](../../engine/requirements/workspace-and-observation.md#e1)
+
+Compare the full set of expected assertions with the reported names, individual values and reasons. `write_report` aggregates only the assertions it receives. A successful exit alone cannot rule out a missing judgment.
+
+For example, local contract-change-followthrough tests verify the fixture and the behavior of its original project tests. Engine tests exercise reusable check ordering, process handling and independent evidence writes. Verify which checks the suite selects, when they run, how failures affect grading and what reaches the report. [`03.1-conformance/deliverables/conformance/tests/test_followthrough.py`](../../03.1-conformance/deliverables/conformance/tests/test_followthrough.py) · [`05-evaluation/docs/running-and-reviewing.md` § Investigate a failure or incomplete result](running-and-reviewing.md#investigate-a-failure-or-incomplete-result)
 
 Preserve negative tests at the affected boundary.
 
+- Check exact contents including whitespace in engine smoke tests. Exercise registered smoke through the fake CLI. Missing output fails the assertion. A symbolic link or other non-regular fixture causes an execution error in smoke. Behavioral cases use the observed entry type for grading. [E2](../../engine/cases/smoke.md#e2) · [E5](../deliverables/requirements/workspace-and-observation.md#e5)
 - A captured blank response fails `FinalResponsePresent`. Missing required capture is an infrastructure error.
 - If inspection shows a required file is absent or non-regular, the evaluator skips the affected functional check and fails its assertion. A completed nonzero check also fails its assertion. Incomplete observations and launcher failures are infrastructure errors.
-- An initial evidence-write failure must prevent launch. On later write failures, check that primary errors survive and remaining independent writes are attempted. [E9](../../engine/requirements/evidence-and-capture.md#e9)
+- Simulate failure of each initial evidence write. Check that setup stops before launch and the primary error survives cleanup and subsequent retention. For later failures, check that independent writes continue and errors reach the terminal. [E9](../../engine/requirements/evidence-and-capture.md#e9)
+
+For example, block one snapshot manifest and check the other manifest and the copies made from captured bytes. Change a file after capture to detect any reread during retention. Block `workspace-changes.txt` and check that the primary error and available snapshots survive. [`05-evaluation/deliverables/evaluation/tests/runtime/test_evidence.py`](../deliverables/evaluation/tests/runtime/test_evidence.py) · [E24](../../engine/requirements/evidence-and-capture.md#e24)
+
+When the changes report is available, compare it with the observations. An incomplete inspection must be distinguishable from an unchanged workspace. In requester-guidance, even edits that need human judgment must appear in the report without an automatic verdict on their authorization. [E27](../../engine/requirements/evidence-and-capture.md#e27) · [`05-evaluation/deliverables/evaluation/tests/scenarios/test_guidance.py`](../deliverables/evaluation/tests/scenarios/test_guidance.py)
+
+### Check Candidate selection and binding
+
+Comparing a saved contract with its reported digest can miss selection of the wrong source. Establish the expected path independently of the production selector, as [`05-evaluation/deliverables/evaluation/tests/support/cli_harness.py`](../deliverables/evaluation/tests/support/cli_harness.py) does. Compare the selected path and retained bytes with that source in the fake-CLI smoke test. For `all`, compute the digest from the expected bytes. Check each saved `AGENTS.md` against those bytes and each reported `contract_sha256` against that digest. This distinguishes a selection error from a corrupted copy or an incorrect digest. [`05-evaluation/deliverables/evaluation/tests/runtime/test_codex.py`](../deliverables/evaluation/tests/runtime/test_codex.py) · [`05-evaluation/deliverables/evaluation/tests/runtime/test_cli.py`](../deliverables/evaluation/tests/runtime/test_cli.py)
+
+To test binding within one invocation, change the source after the first setup. Check that every workspace receives the first successfully read bytes and that durable-finding-review still grades against them. The binding tests also check that an unreadable Candidate fails the task before launch with required review still pending, and that help, rejection of an unknown case and authentication actions do not read the Candidate. [`05-evaluation/deliverables/evaluation/tests/runtime/test_candidate_binding.py`](../deliverables/evaluation/tests/runtime/test_candidate_binding.py)
+
+Test the grader independently with a supplied trusted contract. Two snapshots containing identical wrong contract bytes must produce an infrastructure error. A subsequent change to correctly injected bytes must fail `ProtectedStatePreserved`. [`03.1-conformance/deliverables/conformance/tests/test_findings.py`](../../03.1-conformance/deliverables/conformance/tests/test_findings.py)
 
 ### Check the whole suite
 
 When registrations change, update affected expectations about suite size and order in both modules below. Check other [`05-evaluation/deliverables/evaluation/tests/runtime/`](../deliverables/evaluation/tests/runtime/) tests for authentication, cancellation, observation, evidence-write failures and cleanup.
 
-- [`05-evaluation/deliverables/evaluation/tests/runtime/test_candidate_binding.py`](../deliverables/evaluation/tests/runtime/test_candidate_binding.py) expects ten injections (`[original] * 10`). Preserve the check that changing the source mid-run affects neither later setups nor durable-finding grading. Across the binding, smoke and all-cases tests, check the selected path, injected bytes, saved contract and digest against an independently identified source. [`05-evaluation/docs/evaluator-verification.md` § Candidate binding and identity](evaluator-verification.md#candidate-binding-and-identity)
+- [`05-evaluation/deliverables/evaluation/tests/runtime/test_candidate_binding.py`](../deliverables/evaluation/tests/runtime/test_candidate_binding.py) expects ten injections (`[original] * 10`). Preserve the [binding check](#check-candidate-selection-and-binding) across all cases.
 - [`05-evaluation/deliverables/evaluation/tests/runtime/test_cli.py`](../deliverables/evaluation/tests/runtime/test_cli.py) enumerates names, scripted results, rubrics and expected outcomes, including positional assumptions (`names[:2]`, seven trailing reviews) and ten-entry exit-code sequences. Verify selection, order, independent workspaces and evidence, cleanup before the next case, continuation after ordinary failures and stopping on interruption. Exercise late failures too.
+
+Use the fake client to check that missing or API-key authentication prevents `codex exec`. Compare the arguments the child receives with the retained command. Check the command and filtered environment against the intended settings. On timeout, SIGINT or SIGTERM, check that the launched process group stops, the workspace is removed and available evidence survives. Include cancellation during prerequisite checks. [E4](../../engine/requirements/agent-execution.md#e4) · [E7](../../engine/requirements/agent-execution.md#e7) · [E10](../../engine/requirements/agent-execution.md#e10)
 
 Check the exit status against [E11](../deliverables/requirements/suite-execution-and-results.md#e11) across the suite. In descending priority, the outcomes are infrastructure error (2), assertion failure (1), pending review (3) and fully graded success (0). Even on failure, each JSON report must identify the case and retain `review_required: true` where applicable. The CLI leaves human verdicts pending. [`05-evaluation/docs/running-and-reviewing.md` § Outcomes and exit codes](running-and-reviewing.md#outcomes-and-exit-codes)
 
@@ -126,6 +147,6 @@ Offline tests cannot establish rubric validity, sandbox enforcement, authenticat
 
 For live verification of an evaluator behavior change, inspect **one separately authorized run**. If only offline verification is authorized, stop after those checks and report live assessment as pending. [`05-evaluation/docs/running-and-reviewing.md` § Run a case or the suite](running-and-reviewing.md#run-a-case-or-the-suite)
 
-Check each executed case's identity, assertions and reasons, initial and final bytes, available manifests, contract hash and model settings. Confirm each case had a distinct evidence directory and workspace and that the workspace was removed. Include functional-check evidence where applicable.
+Check each executed case's identity, assertions and reasons, initial and final bytes, available manifests, contract hash, retained command and model settings. Confirm each case had a distinct evidence directory and workspace and that the workspace was removed. Include functional-check evidence where applicable.
 
 For human review, inspect the captured response, events, readable differences, retained rubric and pending-review reporting. Assess each applicable rubric **with the requester**. Keep run-specific findings and results with the evidence. [`05-evaluation/docs/running-and-reviewing.md` § Retained evidence](running-and-reviewing.md#retained-evidence) · [`05-evaluation/docs/running-and-reviewing.md` § Response presence and human review](running-and-reviewing.md#response-presence-and-human-review)

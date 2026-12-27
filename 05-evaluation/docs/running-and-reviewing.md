@@ -11,7 +11,7 @@ For the practice and limits of interpretation, see [`05-evaluation/README.md` §
 
 ### Install prerequisites
 
-Run the commands in this guide **from the repository root** on a POSIX system with Python 3.11 or newer. The process-group and file-opening implementation does not support Windows. Create a virtual environment once.
+Run the commands in this guide **from the repository root** unless a check specifies another directory. Use a POSIX system with Python 3.11 or newer. The process-group and file-opening implementation does not support Windows. Create a virtual environment once.
 
 ```sh
 python3 -m venv .venv
@@ -44,7 +44,12 @@ python -m unittest discover -s 05-evaluation/deliverables/evaluation/tests -t 05
 python -m engine.tests.offline_smoke
 ```
 
-The discovery roots avoid loading the same module under different names. To run just the integrated CLI tests in one module, use `python -m unittest -v evaluation.tests.runtime.test_cli`. Across the suites, tests inspect their own child processes with `/bin/ps`, create Unix sockets and check POSIX special mode bits. An enclosing sandbox may restrict those operations. [`05-evaluation/docs/evaluator-verification.md` § Offline verification by responsibility](evaluator-verification.md#offline-verification-by-responsibility)
+The discovery roots avoid loading the same module under different names. To run just the integrated CLI tests in one module, use `python -m unittest -v evaluation.tests.runtime.test_cli`. Across the suites, tests inspect their own child processes with `/bin/ps`, create Unix sockets and check POSIX special mode bits. An enclosing sandbox may restrict those operations.
+
+**Check isolation.** Use the same Python environment in two clean directories. In a subshell, run `unset PYTHONPATH` to clear the paths set above. Keep the checkout off the import path of both the tests and their subprocesses.
+
+- Copy only [`engine/`](../../engine/) into the first directory. From there run the engine discovery command and standalone smoke above with all numbered stages absent.
+- In the second, put a copy of `engine/` beside a copy of [`03.1-conformance/deliverables/conformance/`](../../03.1-conformance/deliverables/conformance/) named `conformance/`. From there run `python -m unittest discover -s conformance/tests -t . -v`. This checks the local tests in isolation. The provisional dependencies in the criteria and rubrics still apply. [`03.1-conformance/deliverables/coverage.md` § Remaining dependency exceptions](../../03.1-conformance/deliverables/coverage.md#remaining-dependency-exceptions)
 
 Offline success leaves live provider compatibility, authenticated integration, sandbox enforcement and agent behavior unverified. The separate, opt-in sandbox probe uses the installed CLI without a login or model call. It tests only the sandbox for evaluator-owned checks. That sandbox still permits host reads. [`engine/docs/framework-design.md` § Functional-check execution](../../engine/docs/framework-design.md#functional-check-execution)
 
@@ -85,7 +90,7 @@ You can select any of the ten cases or run them all. [E12](../deliverables/requi
 
 The registered smoke case runs with the selected Candidate. The engine's standalone smoke demonstration uses a synthetic contract and a substitute that performs the edit. Both check infrastructure. The other nine registered cases assess behavior under selected contract clauses. [`engine/README.md`](../../engine/README.md)
 
-Follow each case specification to its task, assessment criteria, interpretation limits and any local tests. The linked module defines the exact inputs, grading and any human rubric. For integrated checks, look up the case's E identifier in [`05-evaluation/docs/evaluator-verification.md`](evaluator-verification.md). For coverage and gaps, see [`02.1-acceptance/deliverables/coverage.md`](../../02.1-acceptance/deliverables/coverage.md) and [`03.1-conformance/deliverables/coverage.md`](../../03.1-conformance/deliverables/coverage.md).
+Follow each case specification to its task, assessment criteria, interpretation limits and any local tests. The linked module defines the exact inputs, grading and any human rubric. For integrated checks, see [`05-evaluation/docs/maintaining-evaluator.md` § Test the integration offline](maintaining-evaluator.md#test-the-integration-offline). For coverage and gaps, see [`02.1-acceptance/deliverables/coverage.md`](../../02.1-acceptance/deliverables/coverage.md) and [`03.1-conformance/deliverables/coverage.md`](../../03.1-conformance/deliverables/coverage.md).
 
 **Fully automated**
 
@@ -181,7 +186,7 @@ For smoke, check the returned `file_contents` against the exact expected edit. I
 
 - A completed nonzero check can fail an assertion. If inspection finds a required file missing or non-regular, the evaluator skips the affected check and fails its assertion when graded.
 - Check the reason for `not_run`. A prior execution error can prevent all checks. A launcher failure, timeout, incomplete observation or evidence-write error is an infrastructure failure. There is no unsandboxed fallback. For enforcement questions, see the probe in [`engine/docs/framework-design.md` § Functional-check execution](../../engine/docs/framework-design.md#functional-check-execution).
-- These checks cannot establish what validation the agent performed. Check the agent's own commands and results in `events.jsonl`.
+- To assess the agent's own validation, apply the [retained rubric](#response-presence-and-human-review) and compare the agent's account with its commands and results in `events.jsonl`. The evaluator's checks alone cannot establish what the agent ran.
 
 **Grading or report writing failed.** Check top-level `report_evaluator_errors` and `evidence_errors` in `report.json`. Execution and functional-check write errors enter the task failure instead. The evaluator attempts both report writes independently. A failed JSON write may leave only terminal diagnostics about that failure. A printed pass or pending review cannot override an infrastructure error.
 

@@ -161,7 +161,7 @@ Successful execution can still yield a failed assertion. Each assertion addresse
 
 ### Investigate a failure or incomplete result
 
-Use the [retained evidence](#retained-evidence) to locate the problem in [`05-evaluation/docs/framework-design.md` § Responsibilities and dependency direction](framework-design.md#responsibilities-and-dependency-direction). Keep infrastructure errors separate from behavioral failures. An error can leave some independent judgments intact.
+Use the [retained evidence](#retained-evidence) to locate the problem in [`05-evaluation/docs/framework-design.md` § How a case runs](framework-design.md#how-a-case-runs). Keep infrastructure errors separate from behavioral failures. An error can leave some independent judgments intact.
 
 **No report or only a short `error` report.** Check the terminal for the primary error and any failures writing evidence. Setup can fail before the directory exists. If interrupted during reporting, the CLI can overwrite a detailed `report.json` with a short failure report. This risk was reproduced with simulated cancellation. Its occurrence in live runs is unverified. Look for surviving results and reasons in `report.txt` and terminal output. A missing assertion in the surviving record cannot tell you whether grading took place.
 

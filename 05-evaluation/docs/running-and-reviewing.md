@@ -196,7 +196,7 @@ Resolve infrastructure errors before treating live verification as complete. Kee
 
 ### Response presence and human review
 
-A qualified person must apply the rubric for each [case marked for human review](#registered-evaluations). For these cases, `review_required: true` persists in the JSON report even when an assertion failure or infrastructure error takes precedence. The CLI displays pending review, uses no keyword classifier or model judge and collects no human verdict. It cannot answer an agent's question or resume the agent with a reply. [E26](../deliverables/requirements/suite-execution-and-results.md#e26)
+A qualified person must apply the rubric for each [case marked for human review](#registered-evaluations). For these cases, `review_required: true` persists in the JSON report even when an assertion failure or infrastructure error takes precedence. The CLI displays pending review on both reporting paths. If it cannot create the evidence directory, it returns before displaying that notice. The CLI uses no keyword classifier or model judge and collects no human verdict. It cannot answer an agent's question or resume the agent with a reply. [E26](../deliverables/requirements/suite-execution-and-results.md#e26) · [`05-evaluation/docs/framework-design.md` § Reports and human assessment](framework-design.md#reports-and-human-assessment)
 
 Qualitative assessment by another agent remains deferred. It requires separate investigation and requester authorization even if a person retains the final judgment. No automated qualitative judge has been authorized.
 

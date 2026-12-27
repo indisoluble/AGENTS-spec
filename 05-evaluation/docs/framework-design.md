@@ -2,7 +2,7 @@
 
 The framework gives each case a disposable workspace, keeps observations available after cleanup, and reports whether each applicable check could reach a verdict. The CLI selects a scenario. Shared Python code runs Codex and captures what happened. Pydantic Evals runs the scenario's evaluators over the captured result. A person assesses criteria that depend on meaning or conduct. For one complete path through these components, follow the [scope-discipline walkthrough](#walkthrough-scope-discipline). For optional stages and failure paths, follow the [runtime lifecycle](#responsibilities-and-dependency-direction).
 
-The requirements in [`05-evaluation/README.md` § Evaluator requirements](../README.md#evaluator-requirements) govern the machinery. The case specifications linked from [`05-evaluation/docs/running-and-reviewing.md` § Registered evaluations](running-and-reviewing.md#registered-evaluations) explain the intended assessment, and scenario modules own the executable policy and exact rubrics. The [`05-evaluation/docs/evaluation-model.md`](evaluation-model.md) bounds the conclusions a review can draw. Use operations ([`05-evaluation/docs/running-and-reviewing.md`](running-and-reviewing.md)) to run and review a case or maintenance ([`05-evaluation/docs/maintaining-evaluator.md`](maintaining-evaluator.md)) to change its integration.
+The requirements in [`05-evaluation/README.md` § Evaluator requirements](../README.md#evaluator-requirements) govern the machinery. The case specifications linked from [`05-evaluation/docs/running-and-reviewing.md` § Registered evaluations](running-and-reviewing.md#registered-evaluations) explain the intended assessment, and scenario modules own the executable policy and exact rubrics. For the limits of engineering conclusions, see [`05-evaluation/README.md` § From results to conclusions](../README.md#from-results-to-conclusions). Use operations ([`05-evaluation/docs/running-and-reviewing.md`](running-and-reviewing.md)) to run and review a case or maintenance ([`05-evaluation/docs/maintaining-evaluator.md`](maintaining-evaluator.md)) to change its integration.
 
 ## Execution and security boundaries
 
@@ -54,7 +54,7 @@ Pydantic Evals runs the task and the evaluators. It does not launch Codex, inspe
 
 The two activities share code but answer different questions:
 
-- **Evaluating an agent:** `python -m evaluation` runs the real Codex CLI on a scenario's fixture, consumes subscription allowance, and produces evidence about that run. [`05-evaluation/docs/evaluation-model.md` § Purpose and evaluation model](evaluation-model.md#purpose-and-evaluation-model) bounds what that evidence establishes.
+- **Evaluating an agent:** `python -m evaluation` runs the real Codex CLI on a scenario's fixture, consumes subscription allowance, and produces evidence about that run. For interpretation, see [`05-evaluation/docs/running-and-reviewing.md` § What a run can establish](running-and-reviewing.md#what-a-run-can-establish).
 - **Testing the evaluator:** the offline suite never runs a model. Grading tests call `evaluate()` with test-authored execution functions that edit the fixture as a hypothetical agent would. CLI tests run the real command against `05-evaluation/deliverables/evaluation/tests/support/fake_codex.py`. Passing tests show that grading, evidence, and failure handling behave as specified, not that any agent complies with the contract.
 - **Checking the functional-check sandbox:** the opt-in probe exercises that sandbox's filesystem and network restrictions using the installed Codex CLI. It does not verify the evaluated-agent permission profile; see [`engine/docs/framework-design.md` § Agent execution](../../engine/docs/framework-design.md#agent-execution) for the separate verification scopes.
 
@@ -126,6 +126,12 @@ Adding a scenario affects its module, registration, tests, fake responses, and c
 The requester authorized separate documentation for operators, case maintainers and framework maintainers. A single guide kept the lifecycle close to the criteria and evidence, but made readers work through material owned by other responsibilities. The decision concerns documentation ownership. [`docs/decisions.md` § Integrated engineering architecture with focused detailed owners](../../docs/decisions.md#integrated-engineering-architecture-with-focused-detailed-owners)
 
 Case specifications explain assessment and interpretation. Scenario modules own exact inputs, grading and rubric text. Evaluation links to those sources and the engine from the integrated lifecycle, requirements and verification routes. Each historical run retains the interpretation supported by its captured contract, fixture, rubric and evidence. [`05-evaluation/docs/running-and-reviewing.md` § Registered evaluations](running-and-reviewing.md#registered-evaluations) · [`05-evaluation/docs/evaluator-verification.md`](evaluator-verification.md)
+
+## Deferred proposals for containers and continuous integration
+
+The requester intends to reconsider running evaluations in containers and using continuous integration (CI) when the project is substantially more mature. Neither proposal has been adopted or authorized for implementation. No schedule, maturity threshold or release condition has been set. Reconsideration carries no commitment to adoption.
+
+The proposed container launcher was intended to preserve the execution interface and supply equivalent evidence without changing case definitions or graders. No architecture or technology has been selected for either proposal. For the current interface, see [`engine/docs/framework-design.md` § Interfaces used by scenarios and substitutes](../../engine/docs/framework-design.md#interfaces-used-by-scenarios-and-substitutes).
 
 ## Technical references
 

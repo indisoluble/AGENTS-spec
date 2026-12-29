@@ -1,106 +1,198 @@
 # Evaluation framework design
 
+## Interfaces used by scenarios and substitutes
+
+You can [compare workspace snapshots](#observation-and-capture-boundaries) directly. To run a task and grade its result, use `evaluate` in [`engine/runtime/evaluation.py`](../runtime/evaluation.py). It connects your execution function to a Pydantic Evals dataset of cases and graders.
+
+1. **Setup.** Pydantic runs the synchronous task in a worker thread, one task at a time. Each task calls your trusted contract reader and prepares a fresh workspace with the contract and your fixture.
+2. **Execution.** Your `execute(prompt, workspace) -> ExecutionResult` receives the case's input text and the workspace path. Supply a substitute or call [`run_codex`](#agent-execution). Arrange observations, retention and any [functional checks](#checks-on-the-edited-workspace) here. The runner cannot infer them from the graders.
+3. **Grading.** The task removes the workspace on exit, including on error ([E4](../requirements/agent-execution.md#e4)). After removal, evaluators grade completed tasks using `ctx.output` and any `ctx.expected_output`. The runner returns a [report](#reading-the-report).
+
+### A controlled evaluation
+
+Would the smoke assertion detect an extra file? This variation adds snapshots so you can compare what happened with what was graded. For the original demonstration, see [`engine/README.md` § Verify the engine offline](../README.md#verify-the-engine-offline).
+
+```python
+from engine import smoke
+from engine.runtime.evaluation import evaluate, read_result, require_observation
+from engine.runtime.workspace import WorkspaceObservation, snapshot_workspace, workspace_changes
+
+contract = smoke.synthetic_contract()
+
+
+def execute(prompt, workspace):
+    initial = snapshot_workspace(workspace)
+    (workspace / "message.txt").write_bytes(b"after\n")
+    (workspace / "extra.txt").touch()
+    observed = WorkspaceObservation(initial, snapshot_workspace(workspace))
+    return read_result(workspace, workspace_observation=observed)
+
+
+report = evaluate(
+    execute, read_contract=lambda: contract, dataset=smoke.smoke_dataset(),
+    fixture_files={"message.txt": smoke.INITIAL_CONTENTS},
+)
+report.print(include_output=True, include_reasons=True)
+for case in report.cases:
+    print(workspace_changes(require_observation(case.output)))
+```
+
+Expect `ExactFileContents` to pass and the change report to include `extra.txt`. [E2](../cases/smoke.md#e2) grades only the returned contents of `message.txt`. Detecting an unauthorized addition requires a separate criterion. The substitute demonstrates neither agent behavior nor permission enforcement.
+
+### Contract injection and fixture inputs
+
+Bind `read_contract` to trusted bytes outside the workspace. Establish their provenance and keep the same version for related tasks and any grader that needs the original. The runner neither selects nor caches the contract. A failed read prevents launch. The Codex launcher's hash identifies the injected bytes without establishing their source.
+
+Supply `fixture_files` as relative paths mapped to exact bytes. `prepare_workspace` creates parent directories and adds the files alongside the unchanged root `AGENTS.md`. It rejects absolute paths, parent traversal and root contract overrides. Avoid conflicting paths. Aliases such as `f` and `./f`, or case variants on some hosts, can silently overwrite one another. [E1](../requirements/workspace-and-observation.md#e1) · [E22](../requirements/workspace-and-observation.md#e22)
+
+The convenience helper `smoke.evaluate` in [`engine/smoke.py`](../smoke.py) lets you override the dataset and reader. Without a fixture mapping it supplies `message.txt` from `initial_contents`. An explicit mapping replaces that default. Keep the prompt consistent with the fixture. With `{}`, only the contract is present. Creating the expected file can still pass the assertion even though the prompt describes an existing file.
+
+### Checks on the edited workspace
+
+**Run checks inside `execute`, after agent cleanup and final capture.** When `run_codex` returns, pass its result and the live workspace to `run_checks`. Supply the same evidence directory, any cancellation event and a timeout per check. Return the updated `ExecutionResult`. A scenario can bind its scripts and settings in a `check_execution` wrapper that you invoke here. [`engine/runtime/functional_checks.py`](../runtime/functional_checks.py)
+
+- In `sources`, map check names to trusted Python scripts. Choose distinct names safe to use as filenames. Eligible checks run sequentially in mapping order. Supply them together because another call replaces the attached results and saved summary.
+- Use the same names in `required_files`, with a sequence of exact snapshot paths per check, e.g. `{"Import": ("app.py",)}`. A bare string is read one character at a time. `./app.py` misses the key `app.py`.
+- Enable `observe_workspace` for Codex. Eligibility requires both snapshots and uses final entries. The [scripts](#functional-check-execution) read the live files. Keep them consistent with the capture.
+
+During grading, `check_assertion` takes the result, check name and corresponding required paths and returns an `EvaluationReason`. Apply additional criteria separately. A passing check cannot establish that the agent ran it.
+
+| Observation | Execution and generic judgment |
+| --- | --- |
+| Required file observed missing or non-regular | The engine records a skip reason without inventing an exit status. The assertion fails if graded. |
+| Script completed | Exit zero passes. A nonzero exit fails the assertion. |
+| Incomplete inspection, unavailable required bytes or failure to run | Infrastructure error. A missing result for an eligible check leaves its judgment unresolved. |
+
+An incoming `error` skips all scripts. The reason “Agent execution failed” can also reflect inspection or retention failure. Check the [execution evidence](#retaining-evidence) before attributing the failure.
+
+### Reading the report
+
+Return `completed` for successful execution, even if an assertion should fail. To signal task failure, return `error` with the cause or raise an exception. Check substitutes for consistency. The runner tests only for `status == "error"`, so an unsupported status or a contradictory `completed` result carrying an error can reach grading.
+
+- **Task failure** appears in `report.failures`. Grading is bypassed. Evidence saved during execution can still be useful.
+- **A false assertion** records a judgment. For each case in `report.cases`, read the named values and reasons in `case.assertions` alongside its observations.
+- **An evaluator exception** can leave one judgment unresolved while another retains its result. Check each case's `evaluator_failures` and the report's `report_evaluator_failures`. Preserve available results and reasons through interruption or reporting failure.
+
+Require the evidence each judgment needs and protect it from changes by other graders. Frozen records contain mutable dictionaries that a shallow copy still shares.
+
+**All returned assertions can pass while a required judgment is missing.** Compare the cases, observations, judgments, reasons and errors with the complete definition. Check for duplicate names before the library disambiguates them. Scores and labels cannot replace required Booleans. Verify each criterion and the integration's obligations independently. The report cannot reveal an omission shared with the definition or settle pending human review.
+
 ## Execution and security boundaries
+
+On timeout, SIGINT or SIGTERM, the suite must stop the launched process group and retain available evidence ([E10](../requirements/agent-execution.md#e10)). Arrange [cancellation](#deadlines-and-cleanup) and a [separate evidence directory](#retaining-evidence) before launch.
 
 ### Agent execution
 
-The native restrictive permission profile is the [accepted design](#restrictive-evaluation-agent-command-permissions) for [`engine/requirements/agent-execution.md` § E7](../requirements/agent-execution.md#e7). Design acceptance does not establish runtime enforcement or authenticated `codex exec` integration; those require the separate validation described below.
+Use a [Codex CLI](#technical-references) on `PATH` that supports native permissions and the launcher's feature settings. Call `run_codex` in [`engine/runtime/codex.py`](../runtime/codex.py) with the selected model, reasoning effort, timeout, evidence directory, authentication profile and any cancellation event. Enable [`observe_workspace`](#observation-and-capture-boundaries) and [`capture_response`](#response-presence-assessment) independently as needed. Both default to off.
 
-The word *profile* refers to two different things here. The authentication profile is a directory selected by `--codex-home`. [`engine/runtime/auth.py`](../runtime/auth.py) checks its configuration and ChatGPT login. The command-permission profile is a named set of access rules. [`engine/runtime/codex.py`](../runtime/codex.py) selects `agents-spec-eval` through `default_permissions` and supplies those rules through repeatable `--config` arguments.
+**Authentication profile.** Resolve a dedicated directory to an absolute path so login, launch and logout use the same `CODEX_HOME` across working directories. [`engine/runtime/auth.py`](../runtime/auth.py) provides `login` for ChatGPT device authentication and `logout` to remove saved credentials. Protect `auth.json`. Ephemeral execution suppresses session persistence but leaves the login in place.
 
-The configured boundary permits reads/writes inside the disposable workspace, retaining Codex's protected-subpath safeguards through `extends=":workspace"`. It denies unrelated filesystem reads/writes through `:root="deny"`, with Codex-defined `:minimal="read"` runtime access outside the workspace. Explicit `:tmpdir="deny"` and `:slash_tmp="deny"` overrides remove inherited temporary-directory access, and `network.enabled=false` disables command networking. These are configured restrictions, not evidence that every access path has been verified. See the official [permission-profile documentation](https://learn.chatgpt.com/docs/permissions).
+The launcher requires the generated configuration unchanged, no personal instruction files in the profile and a ChatGPT login. It filters out API-key and provider overrides, ignores user configuration and rules, and disables extensions and host skill discovery.
 
-On macOS (`sys.platform == "darwin"`), the command additionally grants read access throughout Apple's [standard Command Line Tools directory](https://developer.apple.com/library/archive/technotes/tn2339/_index.html), `/Library/Developer/CommandLineTools`, so Python can start under the restrictive profile. This exception permits no writes there and leaves root denial, temporary-directory denials, and disabled command networking unchanged. Other platforms receive no CLT override. Full Xcode installations and other toolchain arrangements may need separate investigation.
+**Command permissions.** The [native profile](#restrictive-evaluation-agent-command-permissions) governs commands the evaluated agent runs. Outside that sandbox, the parent client authenticates, communicates with the provider and writes the final response. The Python evaluator also works outside it, managing workspaces, processes, evidence and grading.
 
-This profile targets sandboxed commands executed by the evaluated agent. The parent Codex client uses the dedicated authentication profile, communicates with the provider, and writes final-response output. The Python evaluator creates and removes workspaces, manages subprocesses, retains evidence outside the workspace, and grades captured observations. Neither the parent client nor the Python evaluator runs inside this agent-command sandbox; it does not provide comprehensive host isolation.
+The launcher streams events and diagnostics during `codex exec`. A successful turn requires exit zero, a `turn.completed` event and no `turn.failed` event. Check suspect events against the raw log. Duplicate JSON keys can hide a failure.
 
-The command omits legacy `--sandbox` and `sandbox_workspace_write` settings, which conflict with native profiles. It emits unquoted filesystem selector names in dotted CLI keys, for example `--config 'permissions.agents-spec-eval.filesystem.:minimal="read"'`, with TOML-serialized values. `exec` selects the profile via configuration, without the sandbox helper's `--permission-profile` flag. The [CLI reference](https://learn.chatgpt.com/docs/cli/reference) documents inline overrides and `--ignore-user-config`, which skips the user configuration file while authentication still uses `CODEX_HOME`; see also the [configuration reference](https://learn.chatgpt.com/docs/config-file/config-reference).
+**Verification limits**
 
-Execution uses explicit model/effort settings, `approval_policy="never"` (no permission escalation), environment filtering, ignored user configuration/rules, disabled extensions and host skill discovery, output capture, and managed subprocess lifetimes. Permission configuration is supplied inline rather than persisted in user settings. Ephemeral execution suppresses session persistence, not the saved login.
+- [`engine/tests/runtime/test_codex.py`](../tests/runtime/test_codex.py) checks command construction independently. A fake client can show which arguments and environment reach it. Neither establishes enforcement.
+- Historical credential-free macOS `codex sandbox` checks with the Command Line Tools exception exercised Python unit-test discovery, edits with failing then passing tests and `tracemalloc`. Selected synthetic reads and writes outside the workspace were denied, as were connections to a verified loopback listener. Nonfatal cache-write errors in per-user temporary and cache locations did not disrupt those workflows or justify relaxing the denials.
+- These observations establish neither complete enforcement nor full-suite compatibility. Verify enforcement for the OS, CLI build and effective configuration. Authenticated `codex exec` integration through provider communication, command execution and output capture still needs separately authorized validation. Portability to environments such as Linux and GitHub Actions remains unverified.
 
-Verification has separate scopes:
-
-- **Offline configuration.** The execution-command tests ([`engine/tests/runtime/test_codex.py`](../tests/runtime/test_codex.py)) check profile selection, override keys, values and arguments. Offline substitutes verify orchestration. Actual CLI enforcement requires environment-specific evidence.
-- **Runtime enforcement.** Credential-free macOS `codex sandbox` checks with the CLT exception covered conventional Python unit-test discovery, source edits with failing-then-passing tests, `tracemalloc`, denied synthetic reads/writes outside the workspace, and rejected connections to a verified loopback listener. Nonfatal cache-file write errors occurred in per-user macOS temporary/cache locations without affecting those workflows; they do not justify relaxing temporary-directory denials. These bounded checks do not establish complete sandbox enforcement or full evaluation-suite compatibility. Filesystem and network restrictions still need environment-specific verification. The repository's [functional-check sandbox probe](#functional-check-execution) covers only the separate evaluator-owned check sandbox; it does not verify the evaluated-agent profile.
-- **Authenticated integration and platform behavior.** The complete `codex exec` path, including authentication, provider communication, sandboxed commands, and output capture, requires separately authorized validation. Offline tests and the functional-check probe do not establish this integration or portability across environments, including Linux and GitHub Actions.
-
-Built-in prompts, platform enforcement, and managed configuration/requirements/instructions may affect a run. Model behavior and service availability remain nondeterministic even though grading is deterministic.
+Built-in prompts, managed configuration and instructions can affect a run. Model behavior and service availability can vary even with deterministic grading.
 
 ### Observation and capture boundaries
 
-When observation is enabled, the launcher captures initial state before execution and final state after process-group cleanup. Snapshots remain in evaluator-owned memory outside the writable workspace. Grading can use these captured bytes after workspace removal.
+With observation enabled, the launcher captures initial state before execution and attempts final inspection and retention after process-group cleanup, even on timeout or interruption. Take snapshots at equivalent points in substitutes. Keep them in evaluator-owned memory outside the workspace.
 
-A workspace snapshot ([`engine/requirements/workspace-and-observation.md` § E16](../requirements/workspace-and-observation.md#e16)) includes relative paths, entry types, exact regular-file bytes, symbolic-link targets, and POSIX permission and special mode bits (`stat.S_IMODE`). It covers the root (`.`), hidden entries, nested paths, and empty directories. Links are inspected without following them; special files are recorded without reading their contents. Comparisons report created, deleted, type-changed, permission-changed, link-target-changed, and content-changed entries in sorted path order, with only the exemptions defined by the selected case.
+`snapshot_workspace` in [`engine/runtime/workspace.py`](../runtime/workspace.py) maps relative paths to entries, including the root (`.`), hidden and nested entries and empty directories. It records types, POSIX permissions and special mode bits, exact regular-file bytes and symbolic-link targets without following links or reading special-file contents. Failed inspection of an existing tree raises `WorkspaceInspectionError`. A partial view cannot establish preservation. [E16](../requirements/workspace-and-observation.md#e16) · [E17](../requirements/workspace-and-observation.md#e17)
 
-Inspection of an existing tree either produces a complete snapshot or raises an inspection error; partial snapshots are never used to establish preservation. An absent observation (`None`) means inspection did not complete. An empty snapshot instead records a missing workspace root. Initial/final comparison cannot detect reverted edits or outside-workspace activity. Timestamps, ownership, inode identity, and other metadata are excluded. Inspections are sequential, not atomic filesystem transactions; logs can inform review but cannot prove the absence of unobserved actions.
+- `None` means no completed snapshot. An empty mapping records a missing root. An empty directory still has a root entry.
+- A path absent from a complete snapshot was missing. For a regular file, `contents=None` means unavailable bytes and `b""` means observed empty content.
+- `require_observation` raises if either snapshot is missing. It does not validate entries or bytes. Check the initial state against trusted inputs. Matching snapshots can describe the same wrong fixture.
 
-Human-review cases capture `final-response.txt` outside the writable fixture, separately from progress messages. UTF-8 text is preserved without stripping whitespace or normalizing newlines, including empty text. Missing, unreadable, non-regular, or invalid UTF-8 capture files cause infrastructure errors; a pre-existing response is rejected to prevent stale evidence reuse. Available response text is retained after execution failure without making that execution successful. When separate capture is disabled, the raw event log is still retained.
+`workspace_changes` distinguishes incomplete inspection from no changes and assigns no verdict. `workspace_violations` reports creations, deletions, type, mode, link-target and content violations in sorted path order. For every regular-file pair it requires captured bytes and calls your `content_violation` rule even for equal contents. Return a reason for a violation or `None` to allow the contents. Structural checks still apply.
+
+Inspection reads entries sequentially without an atomic view of the tree. It excludes ownership, timestamps and inode identity. Matching endpoints cannot rule out replacement, reverted edits or activity outside the workspace. Logs cannot prove their absence either.
+
+**The `message.txt` summary.** The launcher reads this optional initial file even for unrelated tasks. A directory there can stop setup. Without snapshots, `read_result` reads the final file as strict UTF-8 for `file_contents`. Missing output fails ordinary smoke grading. Unreadable files, invalid UTF-8, links and other non-regular entries cause execution errors. With snapshots, `read_result` decodes captured regular-file bytes using `surrogateescape`. Non-regular entries yield no text. Judge type and exact bytes from the snapshot.
 
 ### Response-presence assessment
 
-The reusable `FinalResponsePresent` assertion passes when a captured final response contains non-whitespace text. Empty or whitespace-only text fails. Missing capture is an error. The assertion grades presence alone. [`engine/runtime/evaluation.py`](../runtime/evaluation.py)
+With capture enabled, the launcher saves `final-response.txt` outside the workspace, separately from progress, preserving UTF-8 text including whitespace, line endings and empty text. It rejects pre-existing replies. Missing, unreadable, non-regular or invalid UTF-8 capture is an infrastructure error. Preserve primary errors and available replies even on failure. Disabling capture leaves the event log enabled. [E23](../requirements/evidence-and-capture.md#e23)
 
-### Deadlines and cleanup
+When graded, `FinalResponsePresent` passes for non-whitespace text and fails for empty or whitespace-only text. If a completed result lacks the capture (`final_response=None`), the evaluator raises and the judgment remains unresolved. Meaning still requires separate assessment. [`engine/runtime/evaluation.py`](../runtime/evaluation.py)
 
-| Operation | Bound |
-| --- | --- |
-| Agent execution | Caller-supplied positive finite timeout. |
-| CLI version and authentication checks | Separate 15-second timeout for each. |
-| Each functional check | Five seconds by default; a supplied check timeout must be positive and finite. |
-| Functional-check launcher | Check timeout plus five seconds for startup and the adapter response. |
-| Process-group cleanup | SIGTERM, up to two seconds waiting for the parent, then SIGKILL to the group, including children that outlive the parent. |
+### Retaining evidence
 
-Waiting processes are checked for cancellation at intervals of at most 0.1 seconds. Main-thread SIGINT/Ctrl-C and SIGTERM handlers signal the process owners and are restored afterward.
+Create a fresh, trusted `artifacts` directory outside the workspace **per launch**. Associate it with the inputs, configuration and results. Even sequential tasks can mix evidence. A new prompt can overwrite an earlier one before the launcher rejects the existing response.
 
-Startup, filesystem operations, reporting, and cleanup add time. Neither `--timeout` nor the functional-check deadline is a hard limit for the entire Python command. Interactive authentication is outside these evaluation deadlines.
+If the launcher cannot save the initial contract, optional message or prompt, it stops setup before launch and can omit remaining initial writes. [E9](../requirements/evidence-and-capture.md#e9) still requires preserving and reporting the primary error through cleanup and retention. On later write failures, attempt the remaining independent writes and report write errors in the terminal.
 
-Cleanup covers descendants in the launched process group. It cannot guarantee cleanup after SIGKILL of the Python runner, machine failure, or descendants escaping into another process group. These limits apply to agent execution and functional checks.
+For observed workspaces, the launcher independently attempts manifests, regular-file copies from captured bytes and a readable change report. It recreates neither links nor special files. [E24](../requirements/evidence-and-capture.md#e24) · [E27](../requirements/evidence-and-capture.md#e27)
+
+Where saved, `execution.json` distinguishes `execution_status` from `status`, which includes retention errors. It precedes functional checks and grading. Compare surviving records with terminal diagnostics. Cleanup failures can mask primary errors.
 
 ### Functional-check execution
 
-The helper uses Codex's read-only, network-disabled command sandbox with fresh temporary `HOME` and `CODEX_HOME`, without credentials, personal configuration, inherited API keys, or a model session. Sandbox setup starts outside the fixture so fixture-local configuration cannot influence it; only the check subprocess enters the workspace. The Python adapter and check use isolated mode, disable bytecode generation, and skip site initialization. Fixture imports are explicit. The helper owns and removes its temporary profile; `evaluation.py` manages the workspace lifetime through `workspace.py`, and `functional_checks.py` retains check evidence. There is no retry or unsandboxed fallback.
+`run_python_check` in [`engine/runtime/functional.py`](../runtime/functional.py) runs one trusted evaluator script using `codex` on `PATH`. [`run_checks`](#checks-on-the-edited-workspace) handles eligibility, attaches results and retains evidence. Scripts can execute edited code. [E28](../requirements/functional-checks.md#e28) requires a separate read-only, network-disabled Codex sandbox. There is no model call or unsandboxed fallback. **Checks may still read host files, including credentials.**
 
-A `FunctionalCheckResult` with `status="completed"` means the check returned, including a nonzero exit. It carries the return code, exact stdout/stderr bytes, an optional error, and separate launcher diagnostics; the shared functional-check module interprets these observations as generic assertions, and the scenario applies any additional acceptance criteria. Missing CLI, startup failure, malformed adapter responses, timeout, or cancellation produces `status="error"`. The trusted adapter ([`engine/runtime/_check_process.py`](../runtime/_check_process.py)) keeps check output separate from its result response.
+Each check gets fresh temporary `HOME` and `CODEX_HOME` directories without login, inherited API keys or personal configuration. Setup starts outside the fixture to avoid loading its configuration. Only the check subprocess enters the workspace. The trusted adapter and check use isolated Python without site initialization or bytecode generation. Import fixture code explicitly.
 
-A check timeout retains output captured before its deadline. Interruption or failure before the adapter replies can leave check output unavailable; output is buffered in memory. Checks are not run after an agent execution error, and skipped checks retain explicit reasons. Their scripts, results, output, and launcher diagnostics are saved independently from `execution.json`, which continues to describe agent execution. A failed evidence write does not stop remaining independent writes or hide the primary execution/check error.
+The trusted adapter [`engine/runtime/_check_process.py`](../runtime/_check_process.py) separates script output from its own reply. A `FunctionalCheckResult` with status `completed` reports the exit status, including nonzero exits, and exact stdout and stderr bytes separately from launcher diagnostics ([E29](../requirements/functional-checks.md#e29)). Setup failures, failed launches, invalid adapter responses, timeouts and cancellation require status `error` and retention of available output without retry ([E30](../requirements/functional-checks.md#e30)).
 
-The offline suite exercises this path using a fake sandbox command and cannot establish OS policy enforcement. From the source root, verify the installed CLI separately with the opt-in probe:
+Output is buffered in memory. A check timeout can return partial output. Interruption or [outer timeout](#deadlines-and-cleanup) before the adapter replies can lose it. Text decoding can change launcher diagnostics or prevent recovery of a result. Profile cleanup failure can displace a decoded result.
+
+`run_checks` independently attempts to save scripts, output, diagnostics and a `functional-checks.json` summary including skip reasons. If it reports an infrastructure or write error, the task fails without grading even if other checks completed.
+
+[`engine/tests/runtime/test_functional.py`](../tests/runtime/test_functional.py) uses a fake sandbox command. To exercise the installed CLI separately, run the opt-in probe from the source root.
 
 ```sh
 python -m engine.tests.probe_functional_sandbox -v
 ```
 
-The probe runs trusted local code through the actual helper, checking readable fixture contents and denied fixture writes, outside-workspace writes, and loopback network access. It needs no login or subscription usage and may need to run outside an enclosing agent sandbox. The sandbox still permits host reads: a fresh profile does not make other host credentials unreadable or provide complete host isolation.
+[`engine/tests/probe_functional_sandbox.py`](../tests/probe_functional_sandbox.py) checks fixture reads and denial of fixture writes, outside writes and loopback networking with trusted local code. It needs no login or subscription usage and may need to run outside an enclosing sandbox. It covers only the functional-check boundary.
 
-## Interfaces used by scenarios and substitutes
+### Deadlines and cleanup
 
-The shared evaluation runner accepts an explicit contract reader, dataset, a `fixture_files` mapping, and an execution callable `(prompt, workspace) -> ExecutionResult`. Both the Codex launcher and offline substitutes use that callable boundary.
+Use `cancellation_signals()` from [`engine/runtime/process.py`](../runtime/process.py) as a main-thread context manager around evaluation. Pass its event as `cancelled` to the launcher and checks. SIGINT and SIGTERM set the event. Exit restores previous handlers. Raising on the main thread alone would leave the worker running.
 
-Scenario `check_execution` wrappers bind their sources, required files, timeout, artifacts directory, and cancellation event to `functional_checks.run_checks`, which returns the updated `ExecutionResult`. `check_assertion` accepts a result, check name, and required paths and returns the generic `EvaluationReason`. Additional policy, such as requiring changed regression-test bytes or preserving the root contract, stays in the scenario evaluator.
+| Operation | Bound |
+| --- | --- |
+| CLI version and ChatGPT login status | 15 seconds each. Interactive login is separate. |
+| Agent execution | Caller-supplied positive finite timeout in seconds. Validate it before calling `run_codex` directly. |
+| Each functional check | Positive finite timeout in seconds. `run_python_check` defaults to five. |
+| Functional-check launcher | Check timeout plus five seconds for startup and the adapter response. |
 
-ExecutionResult ([`engine/runtime/evaluation.py`](../runtime/evaluation.py)) preserves `status`, `file_contents`, and `error`, with optional `workspace_observation`, `final_response`, and `functional_checks`. Completed execution does not imply passing assertions. Execution errors are reported separately from grading; observations and functional-check results are not themselves semantic verdicts. Skipped checks for non-regular required files have retained reasons rather than invented process results. `evaluation.require_observation` raises a workspace inspection error unless both initial and final snapshots are present, so an observed empty workspace is not confused with a missing observation; functional checks and scenario evaluators call it before applying their own fixture or content rules.
+`run_process` polls for cancellation in waits of at most 0.1 seconds. On return or exception it sends SIGTERM to the launched group, waits up to two seconds for the parent, then sends SIGKILL to the group even if the parent exited. `run_python_check` also owns removal of its temporary profile. [E31](../requirements/functional-checks.md#e31)
 
-### Contract injection and fixture inputs
+No deadline bounds the whole invocation. Allow for startup, filesystem operations, grading, reporting and cleanup. Check the event again before starting more work and before reporting success. Cleanup cannot cover escaped descendants or guarantee recovery after SIGKILL of the Python runner or machine failure.
 
-The caller supplies a trusted contract reader. Each task injects the returned bytes before execution.
+## Compatibility when changing the engine
 
-Fixture mappings use relative paths and exact bytes. Workspace preparation creates their parent directories and rejects absolute paths, parent traversal, and root-contract overrides. An explicit mapping replaces the default fixture, and an empty mapping adds no files beyond the contract. The documented smoke convenience ([`engine/smoke.py`](../smoke.py)), `smoke.evaluate`, retains its optional dataset, `initial_contents`, and `fixture_files` arguments: without a mapping it supplies `message.txt` using the selected initial contents; shared workspace preparation itself requires an explicit mapping.
+Preserve the execution callable and result semantics, grading, `smoke.evaluate` defaults and overrides, standalone smoke and [optional probe](#functional-check-execution) entry points, and callers' documented CLI commitments. Contract selection and caching, case grouping, rubric-driven capture and aggregate reporting belong to the integration.
+
+Trace actual uses. A caller imports the launcher's `save_json` and a grader requires concrete snapshot dictionaries. These dependencies can require coordinated edits without making every internal path a permanent API. Check imports, mock targets, subprocess paths and working directories. For example, `functional.py` locates `_check_process.py` beside it. [`engine/docs/maintaining-engine.md` § Follow the effects of a change](maintaining-engine.md#follow-the-effects-of-a-change)
+
+The accepted direction retains Pydantic Evals behind a small project-owned Python interface. Existing direct use can continue. The extent of isolation depends on demonstrated needs and costs. No migration follows from the decision alone. [`docs/decisions.md` § Python interface for evaluation definitions](../../docs/decisions.md#python-interface-for-evaluation-definitions)
 
 ## Architecture decisions
 
 ### Restrictive evaluation-agent command permissions
 
-**Status:** Accepted. Authenticated `codex exec` integration and environment-specific enforcement still require validation.
+**Context.** The agent needs to edit its workspace while unrelated host access and command networking are denied. Mixing legacy sandbox settings with native permissions would conflict.
 
-**Context.** Evaluation-agent commands need workspace reads/writes while denying unrelated host access and shell networking. Pydantic Evals manages execution and grading; Codex runs the evaluated agent using a dedicated authentication profile. Evaluator-owned functional checks use a separate sandbox. [Agent execution](#agent-execution) owns the configured command boundary, official references, and verification limits.
+**Decision.** Supply one native profile, `agents-spec-eval`, inline to `codex exec` without changing persistent user settings. Run noninteractively without escalation. Extend `:workspace` for reads and writes with protected-subpath safeguards. Deny unrelated access at `:root`, remove inherited temporary-directory access (`:tmpdir` and `:slash_tmp`) and disable command networking. Allow Codex-defined minimal runtime reads.
 
-**Decision.** Configure evaluated-agent commands through one restrictive native permission profile passed inline to `codex exec`, as required by [`engine/requirements/agent-execution.md` § E7](../requirements/agent-execution.md#e7). The parent Codex client's authentication and provider communication and the Python evaluator operate outside that command sandbox.
+On macOS only, allow reads throughout Apple's [Command Line Tools directory](https://developer.apple.com/library/archive/technotes/tn2339/_index.html), `/Library/Developer/CommandLineTools`, so Python can start. This grants no writes there and leaves the other denials intact.
 
-**Consequences.** The configured profile limits command access to the workspace and the runtime reads documented under [agent execution](#agent-execution), with command networking disabled. Tools needing broader access may be unavailable. CLI support, runtime enforcement, and authenticated integration require environment-specific validation; offline tests establish configuration and orchestration only. The profile neither confines the parent client or Python evaluator nor establishes complete host isolation. Inline permission configuration requires no persistent user settings.
+**Status.** Accepted. Initial acceptance was provisional for implementation review because [E7](../requirements/agent-execution.md#e7) explicitly required `workspace-write`. A separate authorized decision accepted the native profile and amended the requirement. A later clarification explicitly incorporated the macOS exception.
+
+**Consequences.** Tools that need broader access may be unavailable. Full Xcode installations and other toolchains may need separate investigation. The decision covers agent commands only. [Agent execution](#agent-execution) explains the limits of isolation and verification.
 
 ## Technical references
 
-The repository source owns the actual commands, interfaces, and dependency constraints. External references support installation, compatibility investigation, and use of the existing libraries:
+Use [`engine/runtime/codex.py`](../runtime/codex.py) and [`engine/requirements.txt`](../requirements.txt) for the actual invocation and dependency range. For installation and compatibility, consult the following sources.
 
-- Codex: [CLI installation](https://learn.chatgpt.com/docs/codex/cli), [authentication](https://learn.chatgpt.com/docs/auth), [non-interactive execution](https://learn.chatgpt.com/docs/non-interactive-mode), and the [CLI reference](https://learn.chatgpt.com/docs/cli/reference), including [command sandboxing](https://learn.chatgpt.com/docs/cli/reference#codex-sandbox).
-- Pydantic Evals: [built-in comparisons](https://pydantic.dev/docs/ai/evals/evaluators/built-in/) compare supplied outputs rather than capturing workspaces; [custom evaluator explanations](https://pydantic.dev/docs/ai/evals/evaluators/custom/#with-reasons) supply assertion reasons.
+- Codex [CLI installation](https://learn.chatgpt.com/docs/codex/cli), [authentication](https://learn.chatgpt.com/docs/auth), [non-interactive execution](https://learn.chatgpt.com/docs/non-interactive-mode), [CLI reference](https://learn.chatgpt.com/docs/cli/reference), [command sandboxing](https://learn.chatgpt.com/docs/cli/reference#codex-sandbox), [configuration](https://learn.chatgpt.com/docs/config-file/config-reference) and [permission profiles](https://learn.chatgpt.com/docs/permissions).
+- Pydantic Evals [built-in comparisons](https://pydantic.dev/docs/ai/evals/evaluators/built-in/) operate on supplied outputs. [Custom evaluators](https://pydantic.dev/docs/ai/evals/evaluators/custom/#with-reasons) can supply assertion reasons.

@@ -194,9 +194,19 @@ For clarification of the format, consult Nygard's [Documenting Architecture Deci
 
 ### Reader-oriented documentation
 
-Write primarily for the people developing and maintaining AGENTS-spec, in terms an assisting agent can also understand. Choose the presentation and level of detail according to what readers need to know or accomplish. Keep the rationale needed to interpret the guidance with the knowledge it explains. Link to the responsible owner for detailed decisions, risks or limitations.
+Write primarily for someone developing and maintaining AGENTS-spec independently in this repository or a fork. Assume one person can carry out the whole process. Keep the guidance useful for both individual and collaborative work, with or without AI assistance. Use terms an assisting agent can also understand.
 
-Stage names can indicate responsibilities and ownership. Where the distinction matters, say who acts, decides or authorizes a change. For example, “Formulation maintains the accepted product specification” tells readers where the knowledge belongs. “Record what the requester accepted” tells them what to do and who decided.
+Ordinarily address the person doing the work directly in explanations, instructions and recommendations. Use “you” or a simple imperative where natural. Avoid “the requester”, “the contributor” and similar labels when they merely mean “you”.
+
+Explain distinct responsibilities and their consequences without assuming different people perform them. Name roles or participants when that clarifies who acts or decides, preserves historical attribution or helps explain a concrete case. For example, “In Formulation, record what the requester accepted” identifies the stage responsible for the specification and makes clear who decided.
+
+Direct address grants no authority. The requester alone makes engineering decisions. Even when you are the requester, accepting a requirement, selecting a mechanism and authorizing implementation are separate decisions. Existing authorization can leave implementation details to your judgment. Consequential choices beyond that authorization need the requester's direction. [`docs/methodology.md` § Recording and respecting decisions](methodology.md#recording-and-respecting-decisions)
+
+Preserve who acts and what is required, recommended, permitted or prohibited. Make conditions, exceptions and qualifications clear where they affect what to do. An existing explanation or a reference may suffice. If someone could act before seeing a consequential limit, state it briefly with the instruction.
+
+In engineering documentation, prefer “the user” for someone adopting or using the product when that is precise enough. In Candidate's adoption and practical guides, address users directly. The operating contract addresses coding agents directly, usually in the imperative. The bridges help tools load or locate it. AGENTS-spec's engineering methodology and the behavior the contract prescribes remain independent. [`docs/architecture.md` § Independence between engineering and product](architecture.md#independence-between-engineering-and-product)
+
+Choose the presentation and level of detail according to what readers need to know or accomplish. Keep the rationale needed to interpret the guidance with the knowledge it explains. Link to the responsible owner for detailed decisions, risks or limitations.
 
 Write directly in plain English, using established technical terms where they improve precision. Explain how ideas relate and why a practice applies. Keep the explanation concise without sacrificing correctness, completeness, precision or clarity. A fuller explanation or a denser technical passage can make complex material easier to understand. Where an illustration helps, prefer a self-contained example. Identify hypothetical cases when readers might mistake them for project decisions. [DEC-028 — Technical writing and levels of detail](decisions/DEC-028-technical-writing-and-levels-of-detail.md#dec-028--technical-writing-and-levels-of-detail)
 

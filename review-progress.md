@@ -50,7 +50,7 @@ Retain suitable evaluation infrastructure. Work on definitions can begin before 
 
 **Shared decision collection.** The [growth investigation and resulting implementation](#decision-record-growth-and-migration) are complete. Following independent verification, the requester accepted Increment 2, the migration of all 46 shared decisions, at `16dd01fc5b4a87e4f42b99aa52878a0befbfbfd5`.
 
-**Editorial conventions.** The [cross-stage editorial investigation](#cross-stage-editorial-investigation) is complete. The [shared recommendation](docs/conventions.md#reader-oriented-documentation) now reflects the direction agreed with the requester. Requester acceptance of this implementation is pending.
+**Editorial conventions.** The [cross-stage editorial investigation](#cross-stage-editorial-investigation) is complete. The [shared recommendation](docs/conventions.md#reader-oriented-documentation) now reflects the direction agreed with the requester. Following independent verification, the requester accepted this implementation at `f6d045a937fe5bdc676a1cafe255fc0095afcfc0`.
 
 **The second pass has not begun.** Discovery is the intended starting point. Timing, organization and the first increment remain open. Neither investigation was a prerequisite, and no general editorial rewrite is needed before Discovery. The direction accepted following [EV-04](#evaluation-definitions-and-pydantic-evals) stands. [DEC-045 — Python interface for evaluation definitions](docs/decisions/DEC-045-python-interface-for-evaluation-definitions.md#dec-045--python-interface-for-evaluation-definitions)
 

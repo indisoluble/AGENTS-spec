@@ -36,10 +36,10 @@ Discovery is iterative. Feedback from subsequent engineering work may reveal new
 
 The supporting documentation explains how to explore behavior, consolidate what was learned and maintain objectives, proposed rules and their related knowledge. [`01-discovery/docs/README.md`](docs/README.md)
 
-The intended organization groups knowledge by objective and by proposed rule. Until the deliverables review, use the following records to find the existing knowledge.
+The objectives now have individual definitions. Until proposed rules are developed, use the separate question record and subject catalog to find related exploratory work.
 
 | Deliverable | Content |
 | --- | --- |
-| [`01-discovery/deliverables/objectives-and-rationale.md`](deliverables/objectives-and-rationale.md) | Product objectives, priorities and rationale. |
-| [`01-discovery/deliverables/open-questions.md`](deliverables/open-questions.md) | Unresolved product questions and recorded requester conclusions. |
+| [`01-discovery/deliverables/objectives-and-rationale.md`](deliverables/objectives-and-rationale.md) | Four product objectives, their priorities, relationships and rationale. |
+| [`01-discovery/deliverables/open-questions.md`](deliverables/open-questions.md) | Product questions and recorded requester conclusions awaiting reconciliation. |
 | [`01-discovery/deliverables/example-coverage.md`](deliverables/example-coverage.md) | Catalog of proposed behavioral examples by subject and stable identifier. |

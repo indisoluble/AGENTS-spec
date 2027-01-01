@@ -28,7 +28,7 @@ The contract governs agent conduct in adopting projects. Delivery and portabilit
 
 ### Design goals and boundaries
 
-The ordered objectives ([`01-discovery/deliverables/objectives-and-rationale.md` § Established objectives](../../01-discovery/deliverables/objectives-and-rationale.md#established-objectives)) are token control first, then requester awareness and consequential control. Small increments are the principal mechanism for bounding work and speculative token use.
+This design addresses the original priorities ([`01-discovery/deliverables/objectives-and-rationale.md` § Original priorities](../../01-discovery/deliverables/objectives-and-rationale.md#original-priorities)) of token control first, then requester awareness and consequential control. Small increments are the principal mechanism for bounding work and speculative token use.
 
 A broad objective can permit extensive work, especially in a new or poorly documented project with few established requirements, interfaces, or decisions. Small, meaningful increments limit the next commitment; progressive detail avoids designing distant work prematurely. Absence of architecture grants no unrestricted design authority: consequential direction still needs prior requester consultation unless specifically authorized.
 

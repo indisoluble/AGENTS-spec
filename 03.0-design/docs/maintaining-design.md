@@ -84,7 +84,7 @@ Retain what still works. Where confirmation matters, explain what remains adequa
 
 ### Objectives and trade-offs
 
-[O1 — Control token consumption, first](../../01-discovery/deliverables/objectives-and-rationale.md#established-objectives) favors a bounded next commitment while preserving enough reasoning and validation. [O2 — Requester awareness and consequential control, second](../../01-discovery/deliverables/objectives-and-rationale.md#established-objectives) calls for requester control over consequential direction while permitting routine autonomy.
+The original first priority, [DIS-OBJ-001 — Control token consumption](../../01-discovery/deliverables/objectives-and-rationale.md#dis-obj-001--control-token-consumption), favors a bounded next commitment while preserving enough reasoning and validation. The original second priority, [DIS-OBJ-002 — Requester awareness and control](../../01-discovery/deliverables/objectives-and-rationale.md#dis-obj-002--requester-awareness-and-control), calls for requester control over consequential direction while permitting routine autonomy.
 
 ### Compare mechanisms in use
 

@@ -42,7 +42,7 @@ For discovery and loading claims, compare dated official guidance with observati
 
 ## Reviewing the current guides
 
-Check that the adoption guide presents the established objectives in order and that the practical guide preserves their priority. Token control comes first, then requester awareness and control over consequential decisions. Reliable project knowledge supports both. Avoid promises of savings or compliance. [`01-discovery/deliverables/objectives-and-rationale.md` § Established objectives](../../01-discovery/deliverables/objectives-and-rationale.md#established-objectives)
+Check that the adoption guide presents the two originally ranked objectives in order and that the practical guide preserves their priority. Token control comes first, then requester awareness and control over consequential decisions. Reliable project knowledge supports both. Avoid promises of savings or compliance. [`01-discovery/deliverables/objectives-and-rationale.md` § Original priorities](../../01-discovery/deliverables/objectives-and-rationale.md#original-priorities)
 
 Preserve the contract's method assignments and the limits on consultation and inquiry. Explain the selected practice without importing a whole framework, strengthening a rule or suggesting research into clear rules. [`03.0-design/deliverables/methods-and-references.md` § Principles and reference boundaries](../../03.0-design/deliverables/methods-and-references.md#principles-and-reference-boundaries)
 

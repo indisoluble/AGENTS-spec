@@ -48,7 +48,9 @@ Retain suitable evaluation infrastructure. Work on definitions can begin before 
 
 **The first pass is complete.** The requester accepted the engineering documentation for Shared Documentation, the [Shared Engine](#cumulative-shared-engine-assessment) and all seven numbered stages — Discovery (01), Formulation (02.0), [Acceptance](#acceptance-first-pass-review) (02.1), [Design](#design-first-pass-review) (03.0), [Conformance](#conformance-first-pass-review) (03.1), [Candidate](#candidate-first-pass-review) (04) and [Evaluation](#evaluation-documentation-review) (05). This includes the subsequent consolidation in Shared Methodology and Acceptance. No first-pass correction remains outstanding.
 
-**The second pass has not begun.** Its start, organization and next concrete increment remain to be discussed. The investigations of [decision record growth](#deferred-investigation-of-decision-record-growth) and [cross-stage editorial refinement](#pending-cross-stage-editorial-refinement) remain separate and open. Neither is an established prerequisite for the second pass. The [EV-04 direction](#evaluation-definitions-and-pydantic-evals) stands.
+**The [decision record growth investigation](#deferred-investigation-of-decision-record-growth) is complete.** The requester accepted [DEC-046 — Organizing, identifying and retrieving shared decision records](docs/decisions.md#dec-046--organizing-identifying-and-retrieving-shared-decision-records) and the [initial allocation](#initial-identifier-allocation-for-migration). The documentation changes still await independent verification and requester acceptance. Physical migration requires separate authorization.
+
+**The second pass has not begun.** Its start, organization and next concrete increment remain to be discussed. The separate [cross-stage editorial investigation](#pending-cross-stage-editorial-refinement) remains open. Neither investigation was established as a prerequisite for the second pass. The direction accepted following [EV-04](#evaluation-definitions-and-pydantic-evals) stands. [DEC-045 — Python interface for evaluation definitions](docs/decisions.md#python-interface-for-evaluation-definitions)
 
 Candidate and Evaluation have undergone limited reconciliation for specification-level acceptance. Actual deliverables await the [second pass](#second-pass-references). First-pass acceptance establishes the adequacy of the engineering documentation. It does not establish the completeness, correctness, independent derivation, coverage, effectiveness, product acceptance or release readiness of the deliverables. Closing a first-pass review grants no authority to implement proposals or to resolve, remove, migrate or reassign outstanding knowledge.
 
@@ -597,9 +599,73 @@ The deliberate faults provide no evidence of spontaneous failures in registered 
 
 ### Deferred investigation of decision record growth
 
-The requester raised the long-term cost of growth in Shared Documentation, particularly [`docs/decisions.md`](docs/decisions.md). Investigate whether the current organization remains adequate as accepted, rejected, superseded and withdrawn decisions accumulate. Compare alternatives for selective consultation, historical retrieval, maintenance, reference integrity and cognitive burden for people working with or without AI assistance. Preserve scope, rationale, qualifications and supersession relationships. Consider whether any findings warrant general guidance on managing documentation growth.
+**Completed.** The requester raised the long-term cost of growth in Shared Documentation. The existing collection remained usable. The initial investigations favored improving navigation within one file. In disposable prototypes of all 45 records, the revised single file and individual files offered equivalent routes for questions known when designing the guide. Individual files with a compact guide reduced median simulated whole-file retrieval from about 98,000 to 10,700 bytes. Targeted section reads differed much less. These volume measurements leave inference costs, time, errors, human usability, live agent effectiveness and retrieval for unfamiliar questions unverified.
 
-The accepted recommendation of Nygard's ADR format stands independently of how the records are organized into files. No alternative organization, size threshold or review timing has been selected. [`docs/decisions.md` § Nygard's ADR format for AGENTS-spec](docs/decisions.md#nygards-adr-format-for-agents-spec)
+**Disposition.** External research favored individual descriptive files without a universal identifier scheme. The requester chose individual files with dedicated identifiers, descriptive titles and complementary ways to find records. The choice applies only to shared decisions. [DEC-046 — Organizing, identifying and retrieving shared decision records](docs/decisions.md#dec-046--organizing-identifying-and-retrieving-shared-decision-records) records the rationale and trade-offs. [`docs/conventions.md` § Shared decision collection](docs/conventions.md#shared-decision-collection) defines the conventions. The requester clarified the reading-order provision in [DEC-024 — Progressive shared documentation and organization](docs/decisions.md#progressive-shared-documentation-and-organization).
+
+**Migration outstanding.** Once separately authorized, move the 45 records below and [DEC-046](docs/decisions.md#dec-046--organizing-identifying-and-retrieving-shared-decision-records) to individual files. Preserve record boundaries, scope, qualifications, rationale and historical relationships. Add the short entry guide, update navigation, transitional guidance and affected references throughout the repository, and retire `docs/decisions.md`.
+
+Verify each record's meaning, identifier, filename and heading against the original record, allocation and conventions. Check that affected references, including incoming links, identify and reach the intended records and sections. Confirm that readers can find relevant decisions selectively and still understand current specifications independently.
+
+**Assessment labels.** EV-04 belongs to the [Evaluation assessment](#agreed-direction-for-evaluation). [DEC-045 — Python interface for evaluation definitions](docs/decisions.md#python-interface-for-evaluation-definitions) identifies the accepted direction. Preserve its relationship to the [earlier proposal and evidence](#evaluation-definitions-and-pydantic-evals). Individual label dispositions remain open.
+
+**Open historical terminology question.** [DEC-018 — Redistribution of Authority](docs/decisions.md#redistribution-of-authority) and [DEC-026 — Requester-only engineering decision authority](docs/decisions.md#requester-only-engineering-decision-authority) describe supersession of the earlier delegation allowance. The latter also records that no replacement for delegation was introduced. How to describe that change under the later distinction between supersession and withdrawal in [DEC-043 — Decision withdrawal and historical traceability](docs/decisions.md#decision-withdrawal-and-historical-traceability) remains unresolved. The requester retains sole engineering decision authority.
+
+#### Initial identifier allocation for migration
+
+The requester accepted this complete allocation after historical reconstruction and independent review. The *Position* column counts third-level headings from 1 in [`docs/decisions.md`](docs/decisions.md) at `43e625f1ba600f33a00e96360f5b82c1cde8506e`. Use the assigned identifiers regardless of document position.
+
+The reconstruction examined 36 revisions, considering original choices, earlier representations, later clarifications, retrospective documentation and historical relationships. It distinguished the chronological positions of 32 decisions individually. The other 13 retain their relative document order within four groups (identifier suffixes 016–021, 022–024, 025–026 and 039–040). No unresolved predecessor–successor ordering conflict was found. The ordering is approximate because documentation dates need not be decision or acceptance dates.
+
+This table is a temporary migration reference. Retire it once the migrated records carry the verified identities and consequential history. Retirement of this review record still depends on completing the overall review and [accounting for all consequential knowledge](#review-strategy).
+
+| Identifier | Position | Exact current heading |
+| --- | ---: | --- |
+| [DEC-001](docs/decisions.md#integrated-engineering-architecture-with-focused-detailed-owners) | 39 | Integrated engineering architecture with focused detailed owners |
+| [DEC-002](docs/decisions.md#requirements-led-engineering-and-productinternal-separation) | 40 | Requirements-led engineering and product/internal separation |
+| [DEC-003](docs/decisions.md#engineering-authority-and-the-runtime-contract) | 38 | Engineering authority and the runtime contract |
+| [DEC-004](docs/decisions.md#responsibility-based-bdd-organization) | 41 | Responsibility-based BDD organization |
+| [DEC-005](docs/decisions.md#separate-owners-for-architecture-authority-and-decision-rationale) | 42 | Separate owners for architecture, authority, and decision rationale |
+| [DEC-006](docs/decisions.md#four-numbered-stages-and-their-responsibilities) | 43 | Four numbered stages and their responsibilities |
+| [DEC-007](docs/decisions.md#stage-deliverables-and-the-candidate-staging-exception) | 44 | Stage deliverables and the Candidate staging exception |
+| [DEC-008](docs/decisions.md#documentation-conventions-within-existing-owners) | 45 | Documentation conventions within existing owners |
+| [DEC-009](docs/decisions.md#five-stage-bdd-aligned-engineering-pipeline) | 37 | Five-stage BDD-aligned engineering pipeline |
+| [DEC-010](docs/decisions.md#focused-owners-for-shared-engineering-documentation) | 36 | Focused owners for shared engineering documentation |
+| [DEC-011](docs/decisions.md#shared-guidance-for-writing-and-maintaining-documentation) | 35 | Shared guidance for writing and maintaining documentation |
+| [DEC-012](docs/decisions.md#seven-stage-pipeline-and-shared-evaluation-engine) | 33 | Seven-stage pipeline and shared evaluation engine |
+| [DEC-013](docs/decisions.md#ownership-of-integrated-evaluator-requirements) | 34 | Ownership of integrated evaluator requirements |
+| [DEC-014](docs/decisions.md#conventional-candidate-stage-with-a-five-file-staging-boundary) | 32 | Conventional Candidate stage with a five-file staging boundary |
+| [DEC-015](docs/decisions.md#engineering-and-product-independence) | 22 | Engineering and product independence |
+| [DEC-016](docs/decisions.md#shared-engineering-principles) | 23 | Shared engineering principles |
+| [DEC-017](docs/decisions.md#shared-conventions-and-stage-autonomy) | 24 | Shared conventions and stage autonomy |
+| [DEC-018](docs/decisions.md#redistribution-of-authority) | 25 | Redistribution of Authority |
+| [DEC-019](docs/decisions.md#decision-records-and-historical-retrieval) | 26 | Decision records and historical retrieval |
+| [DEC-020](docs/decisions.md#identification-of-traceable-knowledge) | 29 | Identification of traceable knowledge |
+| [DEC-021](docs/decisions.md#methodology-document-name) | 30 | Methodology document name |
+| [DEC-022](docs/decisions.md#complete-solution-specification-and-evaluation-independence) | 18 | Complete solution specification and evaluation independence |
+| [DEC-023](docs/decisions.md#engineering-relationships-and-transitional-indexes) | 20 | Engineering relationships and transitional indexes |
+| [DEC-024](docs/decisions.md#progressive-shared-documentation-and-organization) | 21 | Progressive shared documentation and organization |
+| [DEC-025](docs/decisions.md#conceptual-integration-of-shared-engineering-documentation) | 16 | Conceptual integration of shared engineering documentation |
+| [DEC-026](docs/decisions.md#requester-only-engineering-decision-authority) | 17 | Requester-only engineering decision authority |
+| [DEC-027](docs/decisions.md#documentation-roles-within-numbered-stages) | 15 | Documentation roles within numbered stages |
+| [DEC-028](docs/decisions.md#technical-writing-and-levels-of-detail) | 14 | Technical writing and levels of detail |
+| [DEC-029](docs/decisions.md#person-led-engineering-and-documentation-readership) | 13 | Person-led engineering and documentation readership |
+| [DEC-030](docs/decisions.md#individual-and-collaborative-engineering-work) | 12 | Individual and collaborative engineering work |
+| [DEC-031](docs/decisions.md#proportionate-application-of-engineering-practices) | 7 | Proportionate application of engineering practices |
+| [DEC-032](docs/decisions.md#stage-identifiers-and-references-to-identified-knowledge) | 5 | Stage identifiers and references to identified knowledge |
+| [DEC-033](docs/decisions.md#consistency-across-stage-documentation) | 4 | Consistency across stage documentation |
+| [DEC-034](docs/decisions.md#specification-level-acceptance) | 3 | Specification-level acceptance |
+| [DEC-035](docs/decisions.md#progressive-refinement-of-engineering-knowledge) | 2 | Progressive refinement of engineering knowledge |
+| [DEC-036](docs/decisions.md#reliance-on-established-engineering-knowledge) | 1 | Reliance on established engineering knowledge |
+| [DEC-037](docs/decisions.md#selection-of-complementary-engineering-practices) | 6 | Selection of complementary engineering practices |
+| [DEC-038](docs/decisions.md#nygards-adr-format-for-agents-spec) | 28 | Nygard's ADR format for AGENTS-spec |
+| [DEC-039](docs/decisions.md#explanatory-pattern-for-recurring-engineering-concerns) | 8 | Explanatory pattern for recurring engineering concerns |
+| [DEC-040](docs/decisions.md#consolidation-as-part-of-completing-engineering-increments) | 9 | Consolidation as part of completing engineering increments |
+| [DEC-041](docs/decisions.md#upstream-dependency-paths-between-numbered-stages) | 19 | Upstream dependency paths between numbered stages |
+| [DEC-042](docs/decisions.md#evaluation-definition-practices-in-acceptance-and-conformance) | 10 | Evaluation definition practices in Acceptance and Conformance |
+| [DEC-043](docs/decisions.md#decision-withdrawal-and-historical-traceability) | 27 | Decision withdrawal and historical traceability |
+| [DEC-044](docs/decisions.md#distribution-adoption-and-repository-attribution) | 31 | Distribution, adoption and repository attribution |
+| [DEC-045](docs/decisions.md#python-interface-for-evaluation-definitions) | 11 | Python interface for evaluation definitions |
 
 ### Pending cross-stage editorial refinement
 

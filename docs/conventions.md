@@ -56,6 +56,8 @@ The numbered-stage layout does not apply to the shared engine. It applies to Can
 
 Engineering knowledge that people need to reference or trace independently must be identifiable unambiguously. Each owner chooses a means of identification that stays stable wherever reasonably possible. For executable and non-executable knowledge alike, a stable path, heading or qualified name may suffice. Use a dedicated identifier only when these or other existing means are insufficient.
 
+The [shared decision collection](#shared-decision-collection) needs identifiers that remain recognizable even when both the title and the location of a record change.
+
 When a numbered stage assigns a dedicated identifier, it must use `<STAGE>-<LOCAL-ID>`. The prefix identifies the stage that first assigned the identifier, wherever the knowledge is maintained.
 
 | Originating stage | Prefix |
@@ -126,7 +128,7 @@ This restriction does not apply to temporary working records, implementation rep
 
 Significant decisions must be discoverable with their scope, rationale, material alternatives, consequences and status. Record sources and qualifications where material. Identify gaps in the historical record without inventing missing details. Preserve events and dates where they establish decision provenance, compatibility or evidence validity.
 
-System-wide decisions belong in shared documentation, currently [`docs/decisions.md`](decisions.md). Local decisions belong with their responsible scope, including the shared engine. Each scope can organize its records and choose filenames to suit its work. [`docs/methodology.md` § Recording and respecting decisions](methodology.md#recording-and-respecting-decisions)
+System-wide decisions belong in the [shared decision collection](#shared-decision-collection). Local decisions belong with their responsible scope, including the shared engine. Each local owner chooses how to organize and name its records and whether they need dedicated identifiers under [Identification of engineering knowledge](#identification-of-engineering-knowledge). [`docs/methodology.md` § Recording and respecting decisions](methodology.md#recording-and-respecting-decisions)
 
 Apply these AGENTS-spec statuses to the provisions each engineering decision covers.
 
@@ -148,6 +150,28 @@ Retain consequential rejected, superseded and withdrawn decisions, their rationa
 
 Organize records so contributors can find and consult those relevant to the work without processing the whole collection. Consult the applicable records, keeping current specifications understandable without reconstructing past decisions. Collections can be reorganized to ease retrieval while retaining consequential history. No particular archive or index is required. See [Decision representation](#decision-representation) for the recommended format and alternatives.
 
+#### Shared decision collection
+
+**Current location.** Use [`docs/decisions.md`](decisions.md) until migration. The original 45 records have assigned identifiers but retain their existing headings. For new references, follow [Internal references](#internal-references) and link the identifier to the current decision heading. [DEC-046 — Organizing, identifying and retrieving shared decision records](decisions.md#dec-046--organizing-identifying-and-retrieving-shared-decision-records) explains the choice.
+
+**Organization after migration.** Keep one Markdown file per independently meaningful record in the flat `docs/decisions/` directory. Related provisions, clarifications and later events such as partial supersession or withdrawal can stay in the same record.
+
+**Identifiers.** Give each record a dedicated identifier of the form `DEC-NNN`. The prefix `DEC` alone identifies the shared collection. Allocate identifiers sequentially from [DEC-001](decisions.md#integrated-engineering-architecture-with-focused-detailed-owners), using at least three decimal digits with leading zeroes as needed. Determine the next number from the collection's current and historical identifiers. Never reuse a retired identifier. Resolve competing allocations before merging.
+
+Keep the identifier when you rename, move, clarify or revise the same record. Give distinct decisions distinct identities. Preserve the [meaning and scope of earlier decisions through consequential revisions](#identification-of-engineering-knowledge).
+
+Use the identifier to locate the record. You cannot infer acceptance, implementation, applicability or revision from it. The numbers prescribe no reading order and establish no chronology. The initial allocation approximates historical decision order, but future allocations require no historical reconstruction.
+
+Temporary investigation and assessment labels do not automatically become decision identifiers. Preserve consequential relationships between findings, proposals and decisions without having to retain every label.
+
+**Filenames and headings.** Start both with the uppercase identifier and follow it with a descriptive title that distinguishes the choice. For the filename, append a hyphen and a lowercase, hyphen-separated form of the initial title, then `.md`. For example, after migration [DEC-045](decisions.md#python-interface-for-evaluation-definitions) will have the filename `DEC-045-python-interface-for-evaluation-definitions.md` and the heading `# DEC-045 — Python interface for evaluation definitions`.
+
+Keep the filename through ordinary editorial changes while it remains recognizable. When a rename or move is warranted, update affected references and preserve consequential historical relationships. [`docs/methodology.md` § Preserving historical relationships](methodology.md#preserving-historical-relationships)
+
+**Retrieval.** After migration, `docs/decisions/README.md` will provide a short, practical guide to finding and interpreting records. Browse descriptive filenames, search the repository for an identifier or search the text for relevant terms. Link selectively from current specifications to the rationale behind them. Make relationships between decisions explicit, including material later qualifications and successors. Add targeted navigation for important questions that terminology or history makes hard to discover.
+
+Use difficulties encountered in ordinary work to guide improvements. No comprehensive manual inventory, keyword taxonomy, metadata registry, special tooling or universal reciprocal links are required.
+
 ## Recommended conventions
 
 ### Requirements notation
@@ -164,7 +188,7 @@ Prefer architecture decision records (ADRs) for significant engineering decision
 - **Status** — Use the [project's decision statuses](#decision-records) to show where the choice stands, including any differences between provisions.
 - **Consequences** — Explain what follows from the choice, including benefits, costs, risks and neutral effects.
 
-Adapt the presentation and level of detail to the decision. Related choices can share a record without a separate file or prescribed template. The decision to adopt this format illustrates how a heading and short paragraphs can serve as an ADR. [`docs/decisions.md` § Nygard's ADR format for AGENTS-spec](decisions.md#nygards-adr-format-for-agents-spec)
+Adapt the presentation and level of detail to the decision. Related choices can share a record. The format itself requires neither a separate file nor a prescribed template. The [shared collection's file organization](#shared-decision-collection) applies independently of the representation. [DEC-038 — Nygard's ADR format for AGENTS-spec](decisions.md#nygards-adr-format-for-agents-spec) illustrates how a heading and short paragraphs can serve as an ADR.
 
 The [decision-record requirements](#decision-records) apply to every representation. Alternatives to an ADR include a durable account alongside a specification or within a scope's architecture.
 

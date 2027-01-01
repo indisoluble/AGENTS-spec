@@ -28,7 +28,7 @@ Compare the directory and its contents with the [five files and their roles](#st
 
 Check that the Copilot header matches the contract's release date and upstream URL. Different versions can share both values. Claude's import needs no corresponding header.
 
-The URL identifies the source for attribution, provenance and publicity. It supplies no operating knowledge. Check that readers can adopt and use the package without following it. Even optional navigation into engineering documentation is excluded. [`docs/decisions.md` § Distribution, adoption and repository attribution](../../docs/decisions.md#distribution-adoption-and-repository-attribution)
+The URL identifies the source for attribution, provenance and publicity. It supplies no operating knowledge. Check that readers can adopt and use the package without following it. Even optional navigation into engineering documentation is excluded. [DEC-044 — Distribution, adoption and repository attribution](../../docs/decisions/DEC-044-distribution-adoption-and-repository-attribution.md#dec-044--distribution-adoption-and-repository-attribution)
 
 For [PR1](../../02.0-formulation/deliverables/baseline.md#established-product-requirement), read the delivered contract on its own. Under the current [R5](../../02.0-formulation/deliverables/baseline.md#r5) explanation, check that every generic operating duty is recoverable without a guide, bridge policy or the engineering tree. This inspection alone cannot establish loading or behavior.
 
@@ -61,7 +61,7 @@ When revising a bridge, check the [staged content and provenance](#engineering-s
 
 ## Known delivery defects
 
-Checking all five files under the former installation mapping exposed two defects. The guide destinations in that mapping no longer govern adoption. The results establish no failure count for a future distribution. [`docs/decisions.md` § Conventional Candidate stage with a five-file staging boundary](../../docs/decisions.md#conventional-candidate-stage-with-a-five-file-staging-boundary)
+Checking all five files under the former installation mapping exposed two defects. The guide destinations in that mapping no longer govern adoption. The results establish no failure count for a future distribution. [DEC-014 — Conventional Candidate stage with a five-file staging boundary](../../docs/decisions/DEC-014-conventional-candidate-stage-with-a-five-file-staging-boundary.md#dec-014--conventional-candidate-stage-with-a-five-file-staging-boundary)
 
 - **Guide links — open.** Both guides linked to `pre_*` filenames. All 46 occurrences resolved in staging. The mapped package lacked those names, so 15 occurrences in the adoption guide and 31 in the practical guide failed.
 - **License reference — open.** Separately, the adoption guide's `../../LICENSE` reached the engineering repository's [`LICENSE`](../../LICENSE) in staging and escaped the mapped package. It is outside the count of 46.

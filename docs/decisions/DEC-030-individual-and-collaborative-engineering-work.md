@@ -1,0 +1,5 @@
+# DEC-030 — Individual and collaborative engineering work
+
+**Accepted.** On 2026-12-08, the requester clarified how the person-led engineering decision applies to individual and collaborative work. Tying Discovery to the project's contributor count made individual work appear to be an exception. The same practices apply whether people work individually or together, with or without AI assistance. In Discovery, discussion is one way to explore concrete examples and resolve ambiguities about desired behavior. [DEC-029 — Person-led engineering and documentation readership](DEC-029-person-led-engineering-and-documentation-readership.md#dec-029--person-led-engineering-and-documentation-readership) · [`docs/methodology.md` § Discovery (01)](../methodology.md#discovery-01)
+
+The requester retains sole engineering decision authority in both settings. Existing authorization can cover implementation choices. [DEC-026 — Requester-only engineering decision authority](DEC-026-requester-only-engineering-decision-authority.md#dec-026--requester-only-engineering-decision-authority)

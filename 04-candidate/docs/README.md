@@ -28,4 +28,4 @@ For an introduction and links to the five staged files, see [`04-candidate/READM
 
 - Why use one practice? Which test-driven development (TDD) techniques apply? [`04-candidate/docs/maintaining-candidate.md` § One practice with selected TDD techniques](maintaining-candidate.md#one-practice-with-selected-tdd-techniques)
 - What changed about requester review of wording compromises? [`03.0-design/docs/decisions.md` § Selected design and retained decisions](../../03.0-design/docs/decisions.md#selected-design-and-retained-decisions)
-- Why distribute five files and retain the origin URL? [`docs/decisions.md` § Distribution, adoption and repository attribution](../../docs/decisions.md#distribution-adoption-and-repository-attribution)
+- Why distribute five files and retain the origin URL? [DEC-044 — Distribution, adoption and repository attribution](../../docs/decisions/DEC-044-distribution-adoption-and-repository-attribution.md#dec-044--distribution-adoption-and-repository-attribution)

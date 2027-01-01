@@ -23,5 +23,5 @@ After the introductory model in [`README.md` § Development pipeline](../README.
 | Investigate a finding, including a pass that leaves the intended conclusion unverified | [`docs/methodology.md` § Investigating and addressing findings](methodology.md#investigating-and-addressing-findings) |
 | Select a convention or reconsider a shared recommendation | [`docs/conventions.md` § Selecting and evolving conventions](conventions.md#selecting-and-evolving-conventions) |
 | Resolve a methodological question or propose a departure | [`docs/methodology.md` § Resolving methodological questions](methodology.md#resolving-methodological-questions) |
-| Investigate relevant decisions and their rationale | [`docs/decisions.md`](decisions.md) |
+| Find shared decisions, their rationale and later changes | [`docs/decisions/README.md`](decisions/README.md) |
 | Consult the existing, transitional contract mappings and example sources | [`docs/contract-traces.md`](contract-traces.md) |

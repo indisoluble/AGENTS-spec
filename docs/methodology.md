@@ -32,7 +32,7 @@ When choosing and applying practices, respect established decisions, mandatory c
 
 In reference BDD, people explore what a system *could* do through structured conversations about concrete examples. The purpose is to understand user needs, identify behavioral rules, clarify the scope of the work and expose gaps in understanding.
 
-In AGENTS-spec, explore what behavior the contract should promote in coding agents and why. You can reason through cases individually or discuss them with others to develop a shared understanding and resolve differences in interpretation. Questions can emerge from examples, investigation or feedback from later work. Take unsettled product choices to the requester.
+In AGENTS-spec, explore what behavior the contract should promote in coding agents and why. You can reason through cases individually or discuss them with others to develop a shared understanding and resolve differences in interpretation. Questions can emerge from examples, investigation or feedback from later work. Take unsettled product choices to the requester. [DEC-030 — Individual and collaborative engineering work](decisions/DEC-030-individual-and-collaborative-engineering-work.md#dec-030--individual-and-collaborative-engineering-work)
 
 Discovery gives Formulation a basis for specifying the product. A requester conclusion can settle a question in Discovery while acceptance of the corresponding specification is still pending. [`01-discovery/README.md`](../01-discovery/README.md)
 
@@ -42,7 +42,7 @@ In reference BDD, Formulation establishes what the system *should* do. People do
 
 In AGENTS-spec, specify the intended behavior, product properties and applicable constraints independently of the solution. Use examples from Discovery or develop them during Formulation to test what a requirement means in practice. State the facts that affect the outcome, preserve permitted alternatives and review conditions and exceptions beyond the examples. Return unsettled questions about product intent to Discovery.
 
-The requester decides what to accept. A decision can cover one or more requirements, a constraint or a revision of the specification. Examples within its scope specify how the requirements apply in those circumstances. Recording, moving or linking a proposal, wording it as a duty, implementing it or obtaining a passing evaluation cannot establish or extend acceptance.
+The requester decides what to accept. A decision can cover one or more requirements, a constraint or a revision of the specification. Examples within its scope specify how the requirements apply in those circumstances. Recording, moving or linking a proposal, wording it as a duty, implementing it or obtaining a passing evaluation cannot establish or extend acceptance. [DEC-034 — Specification-level acceptance](decisions/DEC-034-specification-level-acceptance.md#dec-034--specification-level-acceptance)
 
 Formulation maintains the accepted product specification. Preserve the scope, strength, conditions, exceptions and qualifications of each decision so readers can tell from the current specification what applies and what remains open without reconstructing its history. [`02.0-formulation/README.md`](../02.0-formulation/README.md)
 
@@ -113,7 +113,7 @@ Never weaken requirements or evaluation criteria merely to obtain a pass. A fail
 
 ## Developing and maintaining evaluation definitions
 
-Acceptance and Conformance share two practices, **Develop evaluation definitions** and **Maintain evaluation definitions and coverage**. You can start with either and use them together. Maintaining coverage includes establishing it initially. A gap can suggest a new case, and developing that case can reveal what existing checks already cover. [`docs/architecture.md` § Evaluation definitions](architecture.md#evaluation-definitions)
+Acceptance and Conformance share two practices, **Develop evaluation definitions** and **Maintain evaluation definitions and coverage**. You can start with either and use them together. Maintaining coverage includes establishing it initially. A gap can suggest a new case, and developing that case can reveal what existing checks already cover. [`docs/architecture.md` § Evaluation definitions](architecture.md#evaluation-definitions) · [DEC-042 — Evaluation definition practices in Acceptance and Conformance](decisions/DEC-042-evaluation-definition-practices-in-acceptance-and-conformance.md#dec-042--evaluation-definition-practices-in-acceptance-and-conformance)
 
 ### Choosing observations and criteria
 
@@ -143,7 +143,7 @@ Work in the stages, shared documentation and engine can establish or change engi
 
 As you develop more specific knowledge, check that its foundations are sufficiently complete and precise for the work at hand. This applies within a single responsibility as well as across owners.
 
-Distinguish details you can legitimately determine from gaps, ambiguities or inconsistencies in those foundations. Investigate and address consequential deficiencies with the responsible owner, following them upstream as far as necessary. A downstream assumption cannot resolve an unsettled upstream question.
+Distinguish details you can legitimately determine from gaps, ambiguities or inconsistencies in those foundations. Investigate and address consequential deficiencies with the responsible owner, following them upstream as far as necessary. A downstream assumption cannot resolve an unsettled upstream question. [DEC-035 — Progressive refinement of engineering knowledge](decisions/DEC-035-progressive-refinement-of-engineering-knowledge.md#dec-035--progressive-refinement-of-engineering-knowledge)
 
 Preserve open questions and their consequences. Continue independent work where possible and explore alternatives to inform a decision without presuming its outcome. When a foundation changes, reconsider the affected knowledge and its relationships.
 
@@ -151,7 +151,7 @@ Preserve open questions and their consequences. Continue independent work where 
 
 The *canonical owner* of a piece of knowledge is the scope responsible for maintaining it. Identify that scope by responsibility, whether the knowledge appears in documentation, code, tests, fixtures, configuration or another artifact. No artifact type has universal precedence. Neither location nor ownership confers decision authority. Formulation, for example, maintains the specification the requester accepts. [`docs/architecture.md` § Stage interfaces](architecture.md#stage-interfaces)
 
-Make clear what is established, within what scope and under which conditions and qualifications. Distinguish it from proposals, open questions, provisional conclusions, withdrawn decisions and superseded knowledge. You can ordinarily rely on what the canonical owner maintains as established without a separate record attesting to each item. Investigate consequential uncertainty about status or authority before relying on it.
+Make clear what is established, within what scope and under which conditions and qualifications. Distinguish it from proposals, open questions, provisional conclusions, withdrawn decisions and superseded knowledge. You can ordinarily rely on what the canonical owner maintains as established without a separate record attesting to each item. Investigate consequential uncertainty about status or authority before relying on it. [DEC-036 — Reliance on established engineering knowledge](decisions/DEC-036-reliance-on-established-engineering-knowledge.md#dec-036--reliance-on-established-engineering-knowledge)
 
 A requirement, an evaluation expectation, a mechanism specification and an implementation can serve distinct purposes even when closely related. Prefer reuse, references or derivation to independently maintained copies that could diverge. Keep canonical ownership and maintenance relationships clear for necessary copies. Do not introduce abstractions solely because artifacts resemble one another or create Markdown merely to duplicate knowledge already maintained adequately elsewhere.
 
@@ -207,7 +207,7 @@ Where a demonstrated practical need warrants an integrated index, organize it fo
 
 The requester retains sole engineering decision authority. Requirement acceptance, mechanism selection, implementation authorization and release permission are distinct decisions. Existing authorization can leave implementation choices to those doing the work. Respect decisions as made. Extending, restricting or reinterpreting them requires explicit direction or existing authorization covering the change.
 
-Keep a durable record of significant engineering decisions and their rationale, even when implementation is deferred. A description of the current solution alone may omit why it was chosen and the conditions under which the choice holds. If recording a proposal would support an informed decision or preserve consequential engineering knowledge, do so before the decision is made. Routine implementation choices and exploratory discussions need no separate record as a matter of course. [`docs/conventions.md` § Decision records](conventions.md#decision-records)
+Keep a durable record of significant engineering decisions and their rationale, even when implementation is deferred. A description of the current solution alone may omit why it was chosen and the conditions under which the choice holds. If recording a proposal would support an informed decision or preserve consequential engineering knowledge, do so before the decision is made. Routine implementation choices and exploratory discussions need no separate record as a matter of course. [`docs/conventions.md` § Decision records](conventions.md#decision-records) · [DEC-016 — Shared engineering principles](decisions/DEC-016-shared-engineering-principles.md#dec-016--shared-engineering-principles)
 
 ## Investigating and addressing findings
 

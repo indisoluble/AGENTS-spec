@@ -174,7 +174,7 @@ Preserve the execution callable and result semantics, grading, `smoke.evaluate` 
 
 Trace actual uses. A caller imports the launcher's `save_json` and a grader requires concrete snapshot dictionaries. These dependencies can require coordinated edits without making every internal path a permanent API. Check imports, mock targets, subprocess paths and working directories. For example, `functional.py` locates `_check_process.py` beside it. [`engine/docs/maintaining-engine.md` § Follow the effects of a change](maintaining-engine.md#follow-the-effects-of-a-change)
 
-The accepted direction retains Pydantic Evals behind a small project-owned Python interface. Existing direct use can continue. The extent of isolation depends on demonstrated needs and costs. No migration follows from the decision alone. [`docs/decisions.md` § Python interface for evaluation definitions](../../docs/decisions.md#python-interface-for-evaluation-definitions)
+The accepted direction retains Pydantic Evals behind a small project-owned Python interface. Existing direct use can continue. The extent of isolation depends on demonstrated needs and costs. No migration follows from the decision alone. [DEC-045 — Python interface for evaluation definitions](../../docs/decisions/DEC-045-python-interface-for-evaluation-definitions.md#dec-045--python-interface-for-evaluation-definitions)
 
 ## Architecture decisions
 

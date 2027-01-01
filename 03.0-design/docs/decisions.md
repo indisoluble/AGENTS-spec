@@ -12,7 +12,7 @@ For both kinds of decision, use the shared engineering decision statuses. [`docs
 
 **Accepted.** The requester chose a single practice, *Develop and specify the solution*, for new work and reconsideration alike. A separate reassessment practice would repeat the same reasoning about requirements, alternatives and interactions, as well as the shared guidance on findings and change. Reconsideration can confirm a choice without a revision or leave a question open. [`03.0-design/docs/maintaining-design.md` § Develop and specify the solution](maintaining-design.md#develop-and-specify-the-solution)
 
-The responsibility covers direct realization as well as mechanisms. Make reliance on Formulation discoverable without duplicating the specification or prescribing a record for every provision. The shared decision establishes the boundary between solution choices and realization discretion. [`docs/decisions.md` § Complete solution specification and evaluation independence](../../docs/decisions.md#complete-solution-specification-and-evaluation-independence)
+The responsibility covers direct realization as well as mechanisms. Make reliance on Formulation discoverable without duplicating the specification or prescribing a record for every provision. The shared decision establishes the boundary between solution choices and realization discretion. [DEC-022 — Complete solution specification and evaluation independence](../../docs/decisions/DEC-022-complete-solution-specification-and-evaluation-independence.md#dec-022--complete-solution-specification-and-evaluation-independence)
 
 ### Quick Design Session for solution choices
 
@@ -34,7 +34,7 @@ Neither account specifies a fee or restriction on applying the method. Under [Ar
 
 **Decision.** The requester approved separate owners for the contract architecture, detailed specifications, decisions and alternatives, and editorial review with non-normative illustrations. Keep prescriptions with the rationale needed to apply them. Use direct references to connect these accounts.
 
-**Status.** Accepted. The requester authorized local implementation. The approval and independent review concerned documentation ownership, not acceptance of mechanisms or evidence of agent behavior. [`docs/decisions.md` § Separate owners for architecture, authority, and decision rationale](../../docs/decisions.md#separate-owners-for-architecture-authority-and-decision-rationale)
+**Status.** Accepted. The requester authorized local implementation. The approval and independent review concerned documentation ownership, not acceptance of mechanisms or evidence of agent behavior. [DEC-005 — Separate owners for architecture, authority, and decision rationale](../../docs/decisions/DEC-005-separate-owners-for-architecture-authority-and-decision-rationale.md#dec-005--separate-owners-for-architecture-authority-and-decision-rationale)
 
 **Consequences.** Readers can go directly to the owner of a question. Moving an owner requires maintaining those references. [`03.0-design/deliverables/contract-design.md`](../deliverables/contract-design.md) now leads to five mechanism specifications, delivery and portability, and methods and references. Two subsequent changes qualify the original arrangement:
 

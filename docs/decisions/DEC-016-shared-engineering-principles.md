@@ -1,0 +1,5 @@
+# DEC-016 — Shared engineering principles
+
+**Accepted.** Canonical engineering knowledge is owned according to responsibility and scope across artifact types. Appropriate documentation, recording significant decisions and preserving their rationale, and respecting established decisions are general methodology. An established significant decision requires a durable record even when implementation is deferred. [`docs/methodology.md` § Canonical knowledge ownership](../methodology.md#canonical-knowledge-ownership) · [`docs/methodology.md` § Appropriate documentation](../methodology.md#appropriate-documentation) · [`docs/methodology.md` § Recording and respecting decisions](../methodology.md#recording-and-respecting-decisions)
+
+Requirements, expectations, specifications and implementations can serve distinct responsibilities. Necessary copies and justified multiple representations are compatible with canonical ownership when maintenance relationships are clear. A universal artifact precedence, independently maintained duplication or Markdown created merely to repeat adequate existing knowledge would not preserve those distinctions.
